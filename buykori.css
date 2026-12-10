@@ -39,7 +39,7 @@
     --border-color: #e2e8f0;
 
     /* Fonts Setup */
-    --font-primary: 'SolaimanLipi', Arial, sans-serif;
+    --font-primary: 'Hind Siliguri', 'Inter', 'SolaimanLipi', sans-serif;
     
     /* Flat E-commerce Setup (No Shadows) */
     --shadow-sm: none;
@@ -4693,4 +4693,430 @@ body.is-product-page .bk-mobile-bnav { display: none !important; }
     color: #92400E !important;
     border-color: #FDE047 !important;
     background: var(--bk-gold-grad-soft) !important;
+}
+
+/* ==========================================================================
+   PRODUCT DETAIL PAGE — ULTRA CLEAN, EYE-SOOTHING & THIN TYPOGRAPHY
+========================================================================== */
+.single-post-wrapper {
+    max-width: 1240px !important;
+    padding: 0 12px !important;
+    margin: 8px auto 2rem auto !important;
+}
+@media (min-width: 768px) {
+    .single-post-wrapper { padding: 0 20px !important; }
+}
+
+/* Breadcrumb & Top Spacing */
+.single-post-wrapper .breadcrumb {
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+    color: #64748B !important;
+    margin-bottom: 12px !important;
+    gap: 5px !important;
+}
+
+/* Main 2-Column Product Grid */
+.product-page-layout {
+    gap: 1.5rem !important;
+    margin-top: 0.5rem !important;
+    margin-bottom: 2.25rem !important;
+}
+@media (min-width: 992px) {
+    .product-page-layout {
+        gap: 2.75rem !important;
+        align-items: flex-start !important;
+    }
+    .product-gallery {
+        width: 44% !important;
+        top: 106px !important;
+    }
+}
+
+/* Soft Rounded Gallery & Thumbnails */
+.main-image-container {
+    border-radius: 12px !important;
+    border: 1px solid #EAECEF !important;
+    background: #FAFAFA !important;
+    margin-bottom: 10px !important;
+}
+.thumbnail-gallery {
+    gap: 8px !important;
+}
+.p-thumb {
+    border-radius: 8px !important;
+    border: 1px solid #EAECEF !important;
+    opacity: 0.6 !important;
+    transition: opacity 0.2s ease, border-color 0.2s ease !important;
+}
+.p-thumb.active-thumb,
+.p-thumb:hover {
+    opacity: 1 !important;
+    border-color: #EAB308 !important;
+}
+
+/* Eye-Soothing Thin Product Title & Rating */
+.product-title-eco {
+    font-size: 19px !important;
+    font-weight: 500 !important;
+    color: #1E293B !important;
+    line-height: 1.48 !important;
+    letter-spacing: -0.01em !important;
+    margin-bottom: 8px !important;
+}
+@media (min-width: 768px) {
+    .product-title-eco {
+        font-size: 24px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+.product-reviews-mini {
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    color: #64748B !important;
+    margin-bottom: 1.1rem !important;
+}
+
+/* Clean, Non-Glaring Pricing Row (Responsive Wrap on Small Phones) */
+.product-pricing {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px 10px !important;
+    margin-bottom: 1.2rem !important;
+    padding-bottom: 1.1rem !important;
+    border-bottom: 1px solid #F1F5F9 !important;
+    overflow: visible !important;
+    white-space: normal !important;
+}
+.product-pricing .new-p {
+    font-size: 24px !important;
+    font-weight: 600 !important;
+    color: #0F172A !important;
+    letter-spacing: -0.02em !important;
+}
+@media (min-width: 768px) {
+    .product-pricing .new-p { font-size: 29px !important; }
+}
+.product-pricing .new-p span.currency {
+    font-size: 18px !important;
+    font-weight: 400 !important;
+    color: #64748B !important;
+    margin-right: 3px !important;
+}
+.product-pricing .old-p {
+    font-size: 14.5px !important;
+    font-weight: 400 !important;
+    color: #94A3B8 !important;
+}
+.product-pricing .price-divider {
+    height: 16px !important;
+    background-color: #E2E8F0 !important;
+}
+.product-pricing .save-amount {
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    color: #0D9488 !important;
+    background: #F0FDFA !important;
+    padding: 3px 8px !important;
+    border-radius: 6px !important;
+}
+.product-pricing .discount-tag {
+    background: #FEF9C3 !important;
+    color: #854D0E !important;
+    border: 1px solid #FDE047 !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    padding: 4px 10px !important;
+    border-radius: 6px !important;
+}
+
+/* Soft Short Description */
+.product-short-desc {
+    font-size: 14.5px !important;
+    font-weight: 400 !important;
+    color: #475569 !important;
+    line-height: 1.75 !important;
+    margin-bottom: 1.25rem !important;
+}
+
+/* Subtle Live Viewers & Stock Pill */
+.live-stock-wrapper {
+    background: #FAFAFA !important;
+    border: 1px solid #F1F5F9 !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    margin-top: 0 !important;
+    margin-bottom: 1.25rem !important;
+    font-size: 12.5px !important;
+    font-weight: 400 !important;
+    color: #475569 !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+    white-space: normal !important;
+}
+@media (min-width: 640px) {
+    .live-stock-wrapper { font-size: 13.5px !important; }
+}
+.live-viewers-plain strong,
+.stock-left-plain strong {
+    font-weight: 600 !important;
+    font-size: 13.5px !important;
+}
+
+/* Variants, Quantity & Action Buttons (1-Row Mobile Fit + Golden Theme) */
+.variant-label {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: #64748B !important;
+    letter-spacing: 0.03em !important;
+    margin-bottom: 8px !important;
+}
+.size-options {
+    gap: 8px !important;
+    margin-bottom: 1.25rem !important;
+}
+.size-btn {
+    padding: 7px 14px !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #334155 !important;
+    transition: all 0.15s ease !important;
+}
+.size-btn:hover {
+    border-color: #CBD5E1 !important;
+    background: #F8FAFC !important;
+}
+.size-btn.active {
+    background: var(--bk-gold-grad-soft, #FEFCE8) !important;
+    color: #78350F !important;
+    border-color: #EAB308 !important;
+    font-weight: 600 !important;
+}
+
+.action-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+}
+.qty-selector {
+    width: 108px !important;
+    height: 44px !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+}
+.qty-btn {
+    width: 34px !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    color: #475569 !important;
+}
+.qty-input {
+    width: 40px !important;
+    font-size: 14.5px !important;
+    font-weight: 500 !important;
+    color: #1E293B !important;
+}
+.btn-add-cart {
+    min-width: 0 !important;
+    height: 44px !important;
+    border-radius: 8px !important;
+    border: 1px solid #CBD5E1 !important;
+    background: #FFFFFF !important;
+    color: #1E293B !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.01em !important;
+}
+.btn-add-cart:hover {
+    background: #FEFCE8 !important;
+    border-color: #EAB308 !important;
+    color: #78350F !important;
+}
+
+.buy-action-grid {
+    display: grid !important;
+    grid-template-columns: auto 1fr !important;
+    gap: 10px !important;
+    margin-bottom: 1.25rem !important;
+}
+@media (min-width: 640px) {
+    .buy-action-grid { grid-template-columns: 1fr 1.8fr !important; }
+}
+.btn-wa-contact {
+    height: 46px !important;
+    padding: 0 16px !important;
+    border-radius: 8px !important;
+    background: #F0FDF4 !important;
+    color: #15803D !important;
+    border: 1px solid #BBF7D0 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+}
+.btn-wa-contact:hover {
+    background: #DCFCE7 !important;
+}
+.btn-buy-now {
+    height: 46px !important;
+    border-radius: 8px !important;
+    background: var(--bk-gold-grad, linear-gradient(135deg, #FEF08A 0%, #FACC15 52%, #F59E0B 100%)) !important;
+    color: #1C1917 !important;
+    border: 1px solid #EAB308 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+    transform: none !important;
+}
+.btn-buy-now:hover {
+    background: var(--bk-gold-grad-hover, linear-gradient(135deg, #FDE047 0%, #EAB308 55%, #D97706 100%)) !important;
+}
+
+/* Calm & Minimal Offer Timer Box */
+.fomo-offer-box {
+    background: #FFFDF7 !important;
+    border: 1px solid #FDE68A !important;
+    border-radius: 10px !important;
+    padding: 14px 12px !important;
+    gap: 10px !important;
+}
+.fomo-offer-text {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #78350F !important;
+}
+.fomo-time-block {
+    border-radius: 6px !important;
+    border: 1px solid #FDE68A !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    color: #78350F !important;
+}
+.fomo-time-block b {
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    color: #92400E !important;
+}
+
+/* Clean Description Tabs & Comfortable Reading Typography */
+.tab-headers {
+    gap: 1.5rem !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    white-space: nowrap !important;
+    margin-bottom: 1.25rem !important;
+}
+.tab-headers::-webkit-scrollbar { display: none; }
+.tab-head {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: #64748B !important;
+    padding-bottom: 10px !important;
+    border-bottom-width: 2px !important;
+}
+.tab-head.active {
+    color: #0F172A !important;
+    border-bottom-color: #EAB308 !important;
+    font-weight: 600 !important;
+}
+
+#rendered-full-desc,
+#rendered-specs,
+.tab-body p,
+.tab-body li {
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    color: #334155 !important;
+    line-height: 1.85 !important;
+}
+#rendered-full-desc h2,
+#rendered-full-desc h3,
+#rendered-specs h2,
+#rendered-specs h3 {
+    font-size: 16.5px !important;
+    font-weight: 600 !important;
+    color: #1E293B !important;
+    border-left: 3px solid #EAB308 !important;
+}
+.product-short-desc ul li,
+#rendered-full-desc ul li,
+#rendered-specs ul li {
+    font-weight: 400 !important;
+    color: #334155 !important;
+}
+
+/* Softened Review Summary & Related Section */
+.review-static-ui {
+    border-top: 1px solid #F1F5F9 !important;
+    padding-top: 1.25rem !important;
+}
+.review-header h3 {
+    font-size: 17px !important;
+    font-weight: 500 !important;
+    color: #1E293B !important;
+}
+.write-review-btn {
+    border-radius: 6px !important;
+    border: 1px solid #CBD5E1 !important;
+    color: #334155 !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+.write-review-btn:hover {
+    background: #FEFCE8 !important;
+    border-color: #EAB308 !important;
+    color: #78350F !important;
+}
+.review-score-big {
+    font-size: 48px !important;
+    font-weight: 500 !important;
+    color: #1E293B !important;
+}
+.bar-row {
+    font-weight: 400 !important;
+    color: #475569 !important;
+}
+.related-bottom-title {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    color: #1E293B !important;
+    border-left: 3px solid #EAB308 !important;
+}
+
+/* Mobile Floating Bottom Buy Bar (Clean & Soft) */
+@media (max-width: 768px) {
+    .mobile-floating-bar {
+        background: rgba(255, 255, 255, 0.96) !important;
+        backdrop-filter: blur(8px) !important;
+        border-top: 1px solid #EAECEF !important;
+        padding: 8px 12px !important;
+    }
+    .mfb-info h4 {
+        font-weight: 500 !important;
+        color: #1E293B !important;
+    }
+    .mfb-info span {
+        font-weight: 600 !important;
+        color: #92400E !important;
+    }
+    .mfb-wa {
+        border-radius: 8px !important;
+        background: #F0FDF4 !important;
+        color: #15803D !important;
+        border: 1px solid #BBF7D0 !important;
+    }
+    .mfb-buy {
+        border-radius: 8px !important;
+        background: var(--bk-gold-grad, linear-gradient(135deg, #FEF08A 0%, #FACC15 52%, #F59E0B 100%)) !important;
+        color: #1C1917 !important;
+        border: 1px solid #EAB308 !important;
+        font-weight: 600 !important;
+        text-transform: none !important;
+    }
 }
