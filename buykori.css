@@ -3724,11 +3724,14 @@ article.group .search-card-meta {
    Zero Shadow, Ultra-Fast Content-Visibility, Mobile & PC Responsive
 ========================================================================== */
 :root {
-    --bk-brand: #0D6E4C;
-    --bk-brand-hover: #095339;
-    --bk-brand-light: #ECFDF5;
-    --bk-brand-border: #A7F3D0;
-    --bk-brand-accent: #10B981;
+    --bk-brand: #B45309;
+    --bk-brand-hover: #92400E;
+    --bk-brand-light: #FEFCE8;
+    --bk-brand-border: #FDE047;
+    --bk-brand-accent: #EAB308;
+    --bk-gold-grad: linear-gradient(135deg, #FEF08A 0%, #FACC15 52%, #F59E0B 100%);
+    --bk-gold-grad-hover: linear-gradient(135deg, #FDE047 0%, #EAB308 55%, #D97706 100%);
+    --bk-gold-grad-soft: linear-gradient(135deg, #FFFDF5 0%, #FEF9C3 55%, #FEF3C7 100%);
     --bk-crimson: #DC2626;
     --bk-crimson-light: #FEF2F2;
     --bk-crimson-border: #FECACA;
@@ -3892,9 +3895,8 @@ body {
     flex-shrink: 0;
 }
 .bk-brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-.bk-brand-name { font-size: 17px; font-weight: 800; color: var(--bk-text); letter-spacing: -0.025em; white-space: nowrap; }
-.bk-brand-sub { font-size: 10px; font-weight: 600; color: var(--bk-brand); display: none; }
-@media (min-width: 560px) { .bk-brand-sub { display: block; } }
+.bk-brand-name { font-size: 18px; font-weight: 800; color: var(--bk-text); letter-spacing: -0.025em; white-space: nowrap; }
+.bk-brand-sub { display: none !important; }
 
 /* PC Inline Search */
 .bk-pc-search { display: none; flex: 1; max-width: 500px; min-width: 0; }
@@ -3912,8 +3914,8 @@ body {
 }
 .bk-pc-search form:focus-within { background: #FFFFFF; border-color: var(--bk-brand); }
 .bk-pc-search input { flex: 1; height: 100%; border: none; background: transparent; outline: none; font-size: 13.5px; padding: 0 8px; color: var(--bk-text); }
-.bk-pc-search button { height: 28px; padding: 0 14px; background: var(--bk-brand); color: #fff; border: none; border-radius: 4px; font-size: 12px; font-weight: 700; flex-shrink: 0; }
-.bk-pc-search button:hover { background: var(--bk-brand-hover); }
+.bk-pc-search button { height: 28px; padding: 0 14px; background: var(--bk-gold-grad); color: #1C1917; border: 1px solid #FACC15; border-radius: 4px; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+.bk-pc-search button:hover { background: var(--bk-gold-grad-hover); }
 
 /* Right Actions */
 .bk-hdr-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
@@ -3944,16 +3946,16 @@ body {
     gap: 5px;
     height: 36px;
     padding: 0 12px;
-    background: var(--bk-brand-light);
+    background: var(--bk-gold-grad-soft);
     border: 1px solid var(--bk-brand-border);
     border-radius: 6px;
-    color: var(--bk-brand);
+    color: #78350F;
     font-size: 12.5px;
-    font-weight: 700;
+    font-weight: 800;
     white-space: nowrap;
     flex-shrink: 0;
 }
-.bk-cart-pill:hover { background: #D1FAE5; }
+.bk-cart-pill:hover { background: var(--bk-gold-grad); color: #1C1917; }
 .bk-badge-num {
     position: absolute;
     top: -4px;
@@ -4068,8 +4070,8 @@ body {
     flex-shrink: 0;
     transition: all 0.15s;
 }
-.bk-cat-pill:hover { color: var(--bk-brand); border-color: var(--bk-brand-border); background: var(--bk-brand-light); }
-.bk-cat-pill.active { background: var(--bk-slate); color: #FFFFFF; border-color: var(--bk-slate); font-weight: 700; }
+.bk-cat-pill:hover { color: #78350F; border-color: var(--bk-brand-border); background: var(--bk-gold-grad-soft); }
+.bk-cat-pill.active { background: var(--bk-gold-grad); color: #1C1917; border-color: #EAB308; font-weight: 800; }
 
 /* Slide-Out Drawer */
 .mobile-menu-header {
@@ -4543,3 +4545,152 @@ body.is-product-page .bk-mobile-bnav { display: none !important; }
 }
 .bk-bnav-btn i { font-size: 16px; }
 .bk-bnav-btn.active, .bk-bnav-btn:hover { color: var(--bk-brand); }
+
+/* ================= MINIMAL CLEANUP & AUTO-SLIDE IMAGE HERO ================= */
+/* অতিরিক্ত টেক্সট ও অপ্রয়োজনীয় ব্যাজ হাইড (প্রোডাক্ট ডিটেইলস পেজ বাদে) */
+.bk-offer-strip,
+.bk-hero-strip,
+.eco-rating-row,
+.bk-footer-cols p {
+    display: none !important;
+}
+
+.bk-emblem {
+    background: var(--bk-gold-grad) !important;
+    color: #1C1917 !important;
+    border: 1px solid #FACC15 !important;
+}
+
+.bk-btn-brand {
+    background: var(--bk-gold-grad) !important;
+    color: #1C1917 !important;
+    border-color: #EAB308 !important;
+    font-weight: 800 !important;
+}
+.bk-btn-brand:hover {
+    background: var(--bk-gold-grad-hover) !important;
+}
+
+/* Responsive Auto-Slide Image Hero Section */
+.bk-auto-hero {
+    position: relative;
+    width: 100%;
+    margin: 6px 0 16px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bk-gold-grad-soft);
+    border: 1px solid var(--bk-brand-border);
+    aspect-ratio: 16 / 9;
+    user-select: none;
+}
+
+@media (min-width: 768px) {
+    .bk-auto-hero {
+        aspect-ratio: 21 / 8;
+        max-height: 380px;
+        margin: 8px 0 20px 0;
+    }
+}
+
+.bk-auto-slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.bk-auto-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.65s ease-in-out, visibility 0.65s ease-in-out;
+    display: block;
+}
+
+.bk-auto-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+.bk-auto-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Slider Arrows (PC Only for Ultra Clean Mobile) */
+.bk-hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--bk-brand-border);
+    color: #1C1917;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+@media (min-width: 768px) {
+    .bk-hero-arrow { display: flex; }
+    .bk-auto-hero:hover .bk-hero-arrow { opacity: 1; }
+}
+
+.bk-hero-arrow:hover {
+    background: var(--bk-gold-grad);
+}
+.bk-hero-prev { left: 12px; }
+.bk-hero-next { right: 12px; }
+
+/* Minimal Pill Dots */
+.bk-hero-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 99px;
+    background: rgba(15, 23, 42, 0.35);
+    backdrop-filter: blur(4px);
+}
+
+.bk-hero-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.bk-hero-dot.active {
+    width: 22px;
+    background: var(--bk-gold-grad);
+}
+
+/* ১১টি ক্যাটাগরি বক্স ও আইকনে প্রিমিয়াম হলুদাভ লুক */
+.bk-cat-box:hover {
+    border-color: #EAB308 !important;
+    background: var(--bk-gold-grad-soft) !important;
+}
+.bk-cat-ico {
+    color: #92400E !important;
+    border-color: #FDE047 !important;
+    background: var(--bk-gold-grad-soft) !important;
+}
