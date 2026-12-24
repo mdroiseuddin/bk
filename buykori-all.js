@@ -1,0 +1,2163 @@
+/* BuyKori.com - all CSS + JavaScript in one file.
+   Generated 2026-12-24 by verbatim extraction from the Blogger theme
+   (186,348-byte backup) plus pinned buykori.css@b8f1db5 and
+   buykori.js@6ecb889 from github.com/mdroiseuddin/bk.
+   Nothing shortened. CSS order and JS execution order preserved.
+   JSON-LD schema and Blogger comment scripts stay in Blogger. */
+(function(){var css=[/*CSS:checkout-override-1*/"@media(min-width:992px){#tepCheckoutOverlay{align-items:center!important;padding:24px!important}#ecoCheckoutWrap{max-width:1100px!important;width:92vw!important;font-size:16px!important}.chk-grid{grid-template-columns:1.15fr .85fr!important;gap:28px!important}.chk-input{padding:13px!important;font-size:16px!important}.chk-btn-main{padding:16px!important;font-size:17px!important}}.eco-title{min-height:44px!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important}.eco-img-wrap{background:#f8fafc!important}.eco-img-wrap img{object-fit:contain!important}@media(min-width:992px){.chk-grid{min-height:68vh!important;align-content:space-between!important}}",/*CSS:checkout-overrides-2-7*/"@media(min-width:992px){#tepCheckoutOverlay{align-items:center!important;justify-content:center!importantpadding:18px!important}#tepCheckoutOverlay #ecoCheckoutWrap.chk-container{max-width:1150px!important;height:90vh!important;overflow-y:auto!important}}#bkAutoHero{display:none!important}</style>  <!-- ======================================================= -->\n@media(min-width:992px){#tepCheckoutOverlay #ecoCheckoutWrap.chk-container{display:flex!important;flex-direction:column!important;height:90vh!important;padding:28px 34px!important;box-sizing:border-box!important}#ecoCheckoutWrap .chk-grid{flex:1 1 auto!important;min-height:0!important;align-items:stretch!important;gap:36px!important;padding-top:18px!important}#ecoCheckoutWrap .chk-grid>*{display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:18px!important;height:100%!important}#ecoCheckoutWrap .chk-input{min-height:58px!important;padding:16px!important}#ecoCheckoutWrap .chk-btn-main{min-height:60px!important;margin-top:auto!important}}\n@media(min-width:992px){#ecoCheckoutWrap .chk-grid{min-height:calc(90vh - 150px)!important;height:calc(90vh - 150px)!important}}\n@media(min-width:992px){#ecoCheckoutWrap .chk-grid{grid-template-rows:1fr!important;align-content:stretch!important;align-items:stretch!important}#ecoCheckoutWrap .chk-grid>*{display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:20px!important;height:100%!important}#ecoCheckoutWrap .chk-input{min-height:64px!important;margin-bottom:14px!important}#ecoCheckoutWrap .chk-btn-main{min-height:64px!important;margin-top:auto!important}}\n@media(min-width:992px){#ecoCheckoutWrap .chk-split{min-height:calc(90vh - 170px)!important}#ecoCheckoutWrap .chk-right,#ecoCheckoutWrap .chk-left{min-height:calc(90vh - 190px)!important}#ecoCheckoutForm{min-height:calc(90vh - 250px)!important}}\n@media(min-width:992px){#ecoCheckoutWrap .chk-step.active{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important}#ecoCheckoutWrap .chk-split{flex:1 1 auto!important;height:100%!important;align-items:stretch!important;gap:40px!important;padding-top:20px!important}#ecoCheckoutWrap .chk-right,#ecoCheckoutWrap .chk-left{display:flex!important;flex-direction:column!important;height:100%!important}#ecoCheckoutWrap .chk-left{justify-content:space-between!important;gap:20px!important}#ecoCheckoutForm{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:24px!important;height:100%!important}#ecoCheckoutWrap .chk-input-group input,#ecoCheckoutWrap .chk-input-group select,#ecoCheckoutWrap .chk-input-group textarea{min-height:64px!important;padding:16px!important;font-size:16px!important}#ecoCheckoutWrap .chk-btn{min-height:64px!important;margin-top:auto!important;font-size:17px!important}}",/*CSS:solaimanlipi-font-face*/"        @font-face { font-family: 'SolaimanLipi'; font-display: swap; }\n    ",/*CSS:buykori.css-pinned-b8f1db5*/"/* \n==========================================================================\n   TEPLIVE.COM - PREMIUM BLOGGER THEME (NO TAILWIND)\n   Fully Responsive, AdSense Optimized, Ultra Fast Loading\n========================================================================== \n*/\n\n/* \n--------------------------------------------------------------------------\n   1. CSS VARIABLES (COLORS, FONTS, SHADOWS)\n   - Change these variables to completely alter the look of your site.\n--------------------------------------------------------------------------\n*/\n:root {\n    /* Brand Primary Colors */\n    --brand-50: #f8fafc;\n    --brand-100: #f1f5f9;\n    --brand-200: #e2e8f0;\n    --brand-300: #cbd5e1;\n    --brand-400: #94a3b8;\n    --brand-500: #64748b;\n    --brand-600: #0f172a;\n    --brand-700: #020617;\n    --brand-800: #000000;\n    --brand-900: #000000;\n    \n    /* Accent & Alert Colors */\n    --brand-accent: #1d4ed8;\n    --brand-accent-hover: #1e3a8a;\n    --brand-red: #dc2626;\n    --brand-green: #16a34a;\n\n    /* Base Website Colors */\n    --bg-main: #f8fafc;\n    --bg-white: #ffffff;\n    --text-main: #1e293b;\n    --text-muted: #64748b;\n    --text-dark: #0f172a;\n    --border-color: #e2e8f0;\n\n    /* Fonts Setup */\n    --font-primary: 'Hind Siliguri', 'Inter', 'SolaimanLipi', sans-serif;\n    \n    /* Flat E-commerce Setup (No Shadows) */\n    --shadow-sm: none;\n    --shadow-md: none;\n    --shadow-lg: none;\n    --shadow-nav: none;\n    \n    /* Transitions */\n    --transition-fast: 0.2s ease;\n    --transition-normal: 0.3s ease;\n}\n\n/* \n--------------------------------------------------------------------------\n   2. GLOBAL RESET & BASE HTML STYLES\n--------------------------------------------------------------------------\n*/\n* {\n    box-sizing: border-box;\n    margin: 0;\n    padding: 0;\n}\n\nhtml {\n    scroll-behavior: smooth;\n    overflow-x: clip;\n    width: 100%;\n}\n\nbody {\n    background-color: var(--bg-main);\n    color: var(--text-main);\n    font-family: var(--font-primary);\n    line-height: 1.6;\n    -webkit-font-smoothing: antialiased;\n    -moz-osx-font-smoothing: grayscale;\n    overflow-x: clip;\n    width: 100%;\n    display: flex;\n    flex-direction: column;\n    min-height: 100vh;\n    top: 0 !important;\n    position: static !important;\n}\n\na {\n    text-decoration: none;\n    color: inherit;\n    background-color: transparent;\n}\n\nul, ol {\n    list-style: none;\n    margin: 0;\n    padding: 0;\n}\n\nbutton, input, select, textarea {\n    font-family: inherit;\n    font-size: 100%;\n    line-height: 1.15;\n    margin: 0;\n}\n\nbutton {\n    text-transform: none;\n    cursor: pointer;\n}\n\nimg {\n    max-width: 100%;\n    height: auto;\n    border-style: none;\n}\n\np, h1, h2, h3, h4, h5, h6, a, span {\n    word-break: break-word;\n    overflow-wrap: break-word;\n}\n\n/* Google Translate Fixes & Hide Default Blogger Elements */\n.goog-te-banner-frame,\n.skiptranslate,\n#hidden_google_translate {\n    display: none !important;\n}\n\n/* =========================================\n   PREMIUM E-COMMERCE HEADER CSS\n========================================= */\n.eco-header { background: #ffffff; border-bottom: 1px solid #eaeaea; position: sticky; top: 0; z-index: 999; box-shadow: 0 2px 10px rgba(0,0,0,0.03); width: 100%; }\n.eco-header-top { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; gap: 20px; position: relative; }\n.eco-logo { font-size: 30px; font-weight: 800; color: #000; letter-spacing: -0.5px; flex-shrink: 0; text-decoration: none; }\n.eco-logo span { font-weight: 400; color: #16a34a; font-size: 16px; }\n\n.eco-search-container { flex-grow: 1; max-width: 700px; display: flex; transition: all 0.3s ease; }\n.eco-search-container form { display: flex; width: 100%; border: 2px solid #16a34a; border-radius: 6px; overflow: hidden; background: #fff; }\n.eco-search-container input { width: 100%; padding: 10px 16px; border: none; outline: none; font-size: 15px; }\n.eco-search-container button { background: #16a34a; color: #fff; border: none; padding: 0 20px; cursor: pointer; font-size: 16px; transition: background 0.2s; }\n.eco-search-container button:hover { background: #15803d; }\n\n.eco-header-actions { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }\n.action-btn { background: none; border: none; font-size: 22px; color: #333; cursor: pointer; position: relative; display: flex; align-items: center; transition: color 0.2s; }\n.action-btn:hover { color: #16a34a; }\n\n.mobile-search-btn { display: none; }\n\n@media (max-width: 768px) {\n    .eco-header-top { padding: 10px 12px; gap: 10px; }\n    .eco-logo { font-size: 24px; }\n    .eco-header-actions { gap: 12px; }\n    .mobile-search-btn { display: flex; }\n    \n    /* Mobile Search Collapse Logic */\n    .eco-search-container { \n        position: absolute; \n        top: 100%; \n        left: 0; \n        width: 100%; \n        padding: 10px 15px; \n        background: #ffffff; \n        box-shadow: 0 4px 6px rgba(0,0,0,0.05); \n        z-index: 99; \n        border-top: 1px solid #eaeaea;\n        opacity: 0;\n        visibility: hidden;\n        transform: translateY(-10px);\n        max-width: 100%;\n    }\n    .eco-search-container.show-mobile { \n        opacity: 1; \n        visibility: visible; \n        transform: translateY(0); \n    }\n}\n\n\n/* \n--------------------------------------------------------------------------\n   3. REUSABLE UTILITY CLASSES\n--------------------------------------------------------------------------\n*/\n.hidden {\n    display: none !important;\n}\n\n.block {\n    display: block;\n}\n\n.flex {\n    display: flex;\n}\n\n.flex-col {\n    display: flex;\n    flex-direction: column;\n}\n\n.items-center {\n    align-items: center;\n}\n\n.justify-between {\n    justify-content: space-between;\n}\n\n.justify-center {\n    justify-content: center;\n}\n\n.relative {\n    position: relative;\n}\n\n.w-full {\n    width: 100%;\n}\n\n.h-full {\n    height: 100%;\n}\n\n.text-center {\n    text-align: center;\n}\n\n.text-left {\n    text-align: left;\n}\n\n.font-bold {\n    font-weight: 700;\n}\n\n.text-white {\n    color: #ffffff;\n}\n\n/* Clamp Text Helpers */\n.line-clamp-2 {\n    display: -webkit-box;\n    -webkit-line-clamp: 2;\n    -webkit-box-orient: vertical;\n    overflow: hidden;\n}\n\n.line-clamp-3 {\n    display: -webkit-box;\n    -webkit-line-clamp: 3;\n    -webkit-box-orient: vertical;\n    overflow: hidden;\n}\n\n/* Image Zoom Helper */\n.img-hover-zoom {\n    transition: none; /* Removed hover effect for minimalism */\n}\n/* Removed scale on hover */\n\n.img-fit-contain {\n    object-fit: contain !important;\n    background-color: var(--brand-50);\n}\n\n/* Changed to 1:1 for Product Images */\n.aspect-16-9 {\n    aspect-ratio: 1 / 1; \n    background-color: #f8fafc; /* Subtle background for products */\n}\n\n.aspect-4-3 {\n    aspect-ratio: 4 / 3;\n}\n\n/* Custom Scrollbar */\n::-webkit-scrollbar {\n    width: 8px;\n    height: 8px;\n}\n\n::-webkit-scrollbar-track {\n    background: var(--brand-100);\n}\n\n::-webkit-scrollbar-thumb {\n    background: var(--brand-300);\n    border-radius: 4px;\n}\n\n::-webkit-scrollbar-thumb:hover {\n    background: var(--brand-400);\n}\n\n.no-scrollbar::-webkit-scrollbar {\n    display: none;\n}\n\n.no-scrollbar {\n    -ms-overflow-style: none;\n    scrollbar-width: none;\n}\n\n/* Animations */\n@keyframes pulse {\n    0%, 100% { opacity: 1; }\n    50% { opacity: .5; }\n}\n\n.animate-pulse {\n    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;\n}\n\n/* \n--------------------------------------------------------------------------\n   4. LAYOUT CONTAINERS\n--------------------------------------------------------------------------\n*/\n.container {\n    width: 100%;\n    margin: 0 auto;\n    padding: 0px; /* মোবাইলের জন্য ন্যারো প্যাডিং */\n}\n\n@media (min-width: 768px) {\n    .container {\n        padding: 0 12px; /* পিসির জন্য ন্যারো প্যাডিং */\n    }\n}\n\n.max-w-1440 {\n    max-width: 98%; /* বড় স্ক্রিনের ৯৮% জায়গা নিবে */\n}\n\n.max-w-1240 {\n    max-width: 96%; /* ভেতরের কন্টেন্ট ৯৬% জায়গা নিবে */\n}\n\n.max-w-800 {\n    max-width: 800px;\n}\n\n.main-wrapper {\n    flex-grow: 1;\n    width: 100%;\n    background: var(--bg-white);\n}\n\n/* \n--------------------------------------------------------------------------\n   5. TOP BAR (Date & Quick Links)\n--------------------------------------------------------------------------\n*/\n.site-topbar {\n    background-color: var(--brand-900);\n    padding: 6px 0;\n    font-size: 14px;\n    width: 100%;\n    display: none;\n}\n\n@media (min-width: 768px) {\n    .site-topbar {\n        display: block;\n    }\n}\n\n.topbar-inner {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    color: #d1d5db;\n}\n\n.topbar-date {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    flex-shrink: 0;\n    letter-spacing: 0.025em;\n}\n\n.topbar-links {\n    display: flex;\n    gap: 20px;\n    flex-wrap: wrap;\n    justify-content: flex-end;\n}\n\n.topbar-links a {\n    transition: color var(--transition-normal);\n    white-space: nowrap;\n}\n\n.topbar-links a:hover {\n    color: var(--bg-white);\n}\n\n/* \n--------------------------------------------------------------------------\n   6. MAIN HEADER & LOGO\n--------------------------------------------------------------------------\n*/\n.site-header {\n    background-color: var(--bg-white);\n    padding: 1rem 0;\n    width: 100%;\n    display: none;\n    box-shadow: var(--shadow-sm);\n}\n\n@media (min-width: 1024px) {\n    .site-header {\n        display: block;\n    }\n}\n\n.header-inner {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    gap: 1.5rem;\n}\n\n.site-logo {\n    display: block;\n    flex-shrink: 0;\n}\n\n.site-logo h1 {\n    font-size: 48px;\n    font-weight: 800;\n    color: var(--brand-900);\n    letter-spacing: -0.025em;\n    line-height: 1;\n}\n\n.site-logo h1 span {\n    font-size: 24px;\n    font-weight: 400;\n    color: var(--brand-accent);\n}\n\n/* Header Dynamic Posts Wrapper */\n.header-dynamic-posts {\n    display: flex;\n    align-items: center;\n    gap: 1rem;\n    justify-content: flex-end;\n    flex-grow: 1;\n    min-width: 0;\n}\n\n.header-post-skeleton {\n    display: flex;\n    gap: 8px;\n    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;\n}\n\n.header-post-skeleton.bordered {\n    border-left: 1px solid var(--border-color);\n    padding-left: 1rem;\n}\n\n.header-post-img-skel {\n    width: 75px;\n    height: 55px;\n    background: var(--border-color);\n    border-radius: 2px;\n}\n\n.header-post-txt-skel {\n    width: 128px;\n    height: 16px;\n    background: var(--border-color);\n    border-radius: 4px;\n    margin-top: 8px;\n}\n\n.header-article-link {\n    display: flex;\n    align-items: center;\n    gap: 12px;\n    max-width: 280px;\n    min-width: 0;\n}\n\n.header-article-link.bordered {\n    border-left: 1px solid var(--brand-100);\n    padding-left: 1.25rem;\n}\n\n.header-article-img {\n    width: 75px;\n    height: 55px;\n    object-fit: cover;\n    flex-shrink: 0;\n    border-radius: 2px;\n    box-shadow: var(--shadow-sm);\n}\n\n.header-article-title {\n    font-size: 15px;\n    font-weight: 700;\n    color: var(--text-dark);\n    line-height: 1.3;\n    transition: color var(--transition-normal);\n    display: -webkit-box;\n    -webkit-line-clamp: 2;\n    -webkit-box-orient: vertical;\n    overflow: hidden;\n}\n\n.header-article-link:hover .header-article-title {\n    color: var(--brand-accent);\n}\n\n.red-dot {\n    margin-top: 8px;\n    flex-shrink: 0;\n    width: 8px;\n    height: 8px;\n    background: var(--brand-red);\n    border-radius: 50%;\n    display: inline-block;\n}\n\n/* \n--------------------------------------------------------------------------\n   7. MAIN NAVIGATION BAR (STICKY)\n--------------------------------------------------------------------------\n*/\n.main-nav {\n    background: var(--bg-white);\n    border-top: 1px solid var(--border-color);\n    border-bottom: 1px solid var(--border-color);\n    position: sticky;\n    top: 0;\n    z-index: 50;\n    transition: box-shadow var(--transition-normal);\n    width: 100%;\n}\n\n.shadow-nav-active {\n    box-shadow: var(--shadow-nav) !important;\n}\n\n.nav-inner {\n    display: flex;\n    align-items: stretch;\n    height: 54px;\n}\n\n/* Mobile Nav Header Elements */\n.mobile-nav-header {\n    display: flex;\n    width: 100%;\n    align-items: center;\n    justify-content: space-between;\n    padding: 0 4px; /* একদম বর্ডারের কাছে নিয়ে যাবে */\n}\n\n@media (min-width: 1024px) {\n    .mobile-nav-header {\n        display: none;\n    }\n}\n\n.mobile-logo {\n    font-size: 32px;\n    font-weight: 800;\n    color: var(--brand-900);\n    letter-spacing: -0.025em;\n    line-height: 1;\n    margin-top: 4px;\n}\n\n.mobile-logo span {\n    font-size: 18px;\n    font-weight: 400;\n    color: var(--brand-accent);\n}\n\n.icon-btn {\n    color: var(--text-dark);\n    font-size: 1.35rem; /* আইকন সামান্য বড় করা হলো */\n    background: none;\n    border: none;\n    cursor: pointer;\n    padding: 8px 12px;\n    transition: color var(--transition-normal);\n}\n\n/* Desktop Nav Links Wrapper */\n.desktop-nav-links {\n    display: none;\n    flex-grow: 1;\n    align-items: center;\n    overflow-x: auto;\n    padding: 0 1rem;\n    scrollbar-width: none;\n}\n\n.desktop-nav-links::-webkit-scrollbar {\n    display: none;\n}\n\n@media (min-width: 1024px) {\n    .desktop-nav-links {\n        display: flex;\n    }\n}\n\n/* The actual ul menu */\n.nav-menu {\n    display: flex;\n    gap: 1.5rem;\n    font-size: 19px;\n    font-weight: 700;\n    color: var(--text-dark);\n    height: 100%;\n    align-items: center;\n    white-space: nowrap;\n}\n\n@media (min-width: 1280px) {\n    .nav-menu {\n        gap: 2rem;\n    }\n}\n\n.nav-menu li {\n    height: 100%;\n    display: flex;\n    align-items: center;\n}\n\n.nav-menu a {\n    transition: color var(--transition-normal), border-color var(--transition-normal);\n    height: 100%;\n    display: flex;\n    align-items: center;\n    border-bottom: 3px solid transparent;\n}\n\n.nav-menu a:hover {\n    color: var(--brand-accent);\n    border-color: var(--brand-accent);\n}\n\n/* Desktop Nav Actions (Search, Translate, Hamburger) */\n.desktop-nav-actions {\n    display: none;\n    align-items: stretch;\n    flex-shrink: 0;\n}\n\n@media (min-width: 1024px) {\n    .desktop-nav-actions {\n        display: flex;\n    }\n}\n\n.search-btn, .menu-btn {\n    padding: 0 1rem;\n    border: none; outline: none;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    color: var(--text-dark);\n    cursor: pointer;\n    transition: all var(--transition-normal);\n    background: none;\n}\n\n.menu-btn {\n    border: none; outline: none;\n    font-size: 20px;\n    padding: 0 1.5rem;\n}\n\n.search-btn:hover, .menu-btn:hover {\n    color: var(--brand-accent);\n    background: var(--brand-50);\n}\n\n/* Language Dropdown Customization */\n.custom-lang-dropdown {\n    padding: 0 1rem;\n    border: none; outline: none;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    position: relative;\n    height: 100%;\n}\n\n.lang-btn {\n    display: flex;\n    align-items: center;\n    gap: 0.5rem;\n    font-size: 16px;\n    font-weight: 700;\n    color: var(--text-dark);\n    background: none;\n    border: none;\n    cursor: pointer;\n    transition: color var(--transition-normal);\n}\n\n.lang-btn:hover {\n    color: var(--brand-accent);\n}\n\n/* Ultra Minimal Language Dropdown - No Shadow, No Hover Effects */\n.lang-menu {\n    position: absolute;\n    top: 54px;\n    right: 0;\n    width: 150px;\n    background: var(--bg-white);\n    border: 1px solid var(--border-color); /* Flat clean border */\n    border-radius: 4px;\n    box-shadow: none; /* Completely shadowless */\n    display: none;\n    z-index: 100;\n}\n\n.lang-menu.show {\n    display: block !important;\n}\n\n.lang-menu-inner {\n    display: flex;\n    flex-direction: column;\n    padding: 0;\n}\n\n.lang-title {\n    font-size: 11px;\n    text-transform: uppercase;\n    color: var(--brand-400);\n    font-weight: 800;\n    letter-spacing: 0.5px;\n    padding: 10px 16px 6px 16px;\n    border-bottom: 1px solid var(--border-color);\n}\n\n.lang-menu button {\n    display: flex;\n    align-items: center;\n    width: 100%;\n    text-align: left;\n    padding: 10px 16px;\n    font-size: 14px;\n    font-weight: 600;\n    color: var(--text-dark);\n    background: transparent;\n    border: none;\n    cursor: pointer;\n    transition: none; /* strictly no animation/hover effects */\n}\n\n.lang-menu button .flag-img {\n    width: 20px;\n    height: 14px;\n    object-fit: cover;\n    border-radius: 2px;\n    margin-right: 12px;\n    border: 1px solid var(--brand-100);\n}\n\n.lang-menu button:hover {\n    background: transparent;\n    color: var(--brand-accent); /* Only text color changes to indicate link */\n    padding-left: 16px; /* Prevents jumping */\n}\n\n.lang-menu .reset-btn {\n    font-size: 13px;\n    color: var(--brand-red);\n    border-top: 1px solid var(--border-color);\n    padding-top: 10px;\n    padding-bottom: 10px;\n}\n\n.lang-menu .reset-btn:hover {\n    background: transparent;\n    color: #b91c1c;\n}\n\n/* Search Box Dropdown Animation & Layout */\n.search-box-dropdown {\n    display: none;\n    position: absolute;\n    top: 54px;\n    left: 0;\n    width: 100%;\n    background: var(--bg-white);\n    border-bottom: 1px solid var(--border-color);\n    padding: 1rem;\n    box-shadow: var(--shadow-md);\n    z-index: 40;\n}\n\n.search-box-dropdown.show {\n    display: block !important;\n}\n\n.search-form {\n    position: relative;\n    width: 100%;\n    display: flex;\n    align-items: center;\n}\n\n.search-input {\n    width: 100%;\n    background: var(--brand-50);\n    border: 1px solid var(--brand-200);\n    border-radius: 2px;\n    padding: 12px 16px;\n    font-size: 18px;\n    transition: background var(--transition-normal), border-color var(--transition-normal);\n    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);\n    outline: none;\n}\n\n.search-input:focus {\n    border-color: var(--brand-accent);\n    background: var(--bg-white);\n}\n\n.search-submit {\n    position: absolute;\n    right: 0;\n    background: var(--brand-900);\n    color: var(--bg-white);\n    padding: 12px 32px;\n    border-radius: 0 2px 2px 0;\n    font-weight: 700;\n    font-size: 18px;\n    border: none;\n    cursor: pointer;\n    transition: background var(--transition-normal);\n}\n\n.search-submit:hover {\n    background: var(--brand-accent);\n}\n\n/* \n--------------------------------------------------------------------------\n   8. MOBILE MENU OVERLAY & SIDEBAR\n--------------------------------------------------------------------------\n*/\n.mobile-menu-overlay {\n    position: fixed;\n    inset: 0;\n    background: rgba(0,0,0,0.7);\n    z-index: 9999; /* Z-index বাড়ানো হয়েছে যাতে হেডারের নিচে ঢাকা না পড়ে */\n    backdrop-filter: blur(4px);\n    display: none;\n    width: 100%;\n    height: 100%;\n}\n\n/* Buykori Style Sidebar Categories */\n.m-sidebar-cat-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border-color); color: var(--text-dark); text-decoration: none; transition: background 0.2s; }\n.m-sidebar-cat-item:hover { background: var(--brand-50); }\n.m-sidebar-cat-img { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }\n.m-sidebar-cat-text { font-size: 14px; font-weight: 700; color: var(--text-main); }\n.m-sidebar-hidden { display: none !important; }\n.m-sidebar-hidden.show { display: flex !important; animation: fadeIn 0.3s ease; }\n.m-sidebar-toggle-btn { width: 100%; text-align: center; padding: 14px; background: transparent; border: none; border-bottom: 1px solid var(--border-color); color: var(--text-muted); font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s; }\n.m-sidebar-toggle-btn:hover { color: var(--brand-accent); background: var(--brand-50); }\n\n.mobile-menu-overlay.show {\n    display: block !important;\n}\n\n.mobile-menu-content {\n    background: var(--bg-white);\n    width: 85%;\n    max-width: 320px;\n    height: 100%;\n    box-shadow: var(--shadow-lg);\n    overflow-y: auto;\n    transform: translateX(-100%);\n    transition: transform 0.3s ease-in-out;\n    display: flex;\n    flex-direction: column;\n}\n\n.mobile-menu-content.open {\n    transform: translateX(0);\n}\n\n.mobile-menu-header {\n    padding: 1.25rem;\n    border-bottom: 1px solid var(--border-color);\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    background: var(--brand-50);\n}\n\n.mobile-menu-header h2 {\n    font-size: 1.875rem;\n    font-weight: 800;\n    color: var(--brand-900);\n    letter-spacing: -0.025em;\n}\n\n.mobile-menu-header h2 span {\n    color: var(--brand-accent);\n    font-size: 1.25rem;\n    font-weight: 400;\n}\n\n.mobile-close-btn {\n    color: var(--text-muted);\n    font-size: 1.5rem;\n    background: none;\n    border: none;\n    cursor: pointer;\n    padding: 0.25rem;\n    transition: color var(--transition-normal);\n}\n\n.mobile-close-btn:hover {\n    color: var(--brand-red);\n}\n\n.mobile-lang-bar {\n    padding: 0.75rem 1.5rem;\n    border-bottom: 1px solid var(--border-color);\n    background: var(--bg-white);\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    position: relative;\n    height: auto !important; /* অতিরিক্ত ফাঁকা স্পেস দূর করবে */\n    flex-shrink: 0; /* মেনুকে বড় হওয়া থেকে আটকে রাখবে */\n}\n\n.mobile-nav-list {\n    padding: 0;\n    margin: 0;\n    display: block;\n    width: 100%;\n    font-size: 16px;\n    overflow-x: hidden;\n}\n\n.mobile-nav-list a {\n    display: flex;\n    align-items: center;\n    padding: 12px 20px; /* প্যাডিং কমিয়ে সুন্দর করা হয়েছে */\n    border-bottom: 1px solid var(--border-color);\n    font-weight: 700;\n    color: var(--text-dark);\n    transition: color var(--transition-normal), background var(--transition-normal);\n}\n\n.mobile-nav-list a:hover {\n    color: var(--brand-accent);\n    background: var(--brand-50);\n}\n\n.mobile-nav-list .active-nav {\n    color: var(--brand-accent);\n    background: rgba(239, 246, 255, 0.5);\n}\n\n/* \n--------------------------------------------------------------------------\n   9. TICKER (BREAKING NEWS)\n--------------------------------------------------------------------------\n*/\n.ticker-section {\n    width: 100%;\n    background: var(--bg-white);\n    border-bottom: 1px solid var(--border-color);\n    box-shadow: var(--shadow-sm);\n    display: flex;\n    align-items: center;\n    overflow: hidden;\n    margin-bottom: 2rem;\n}\n\n.ticker-label {\n    background: var(--brand-red);\n    color: var(--bg-white);\n    padding: 10px 16px;\n    font-weight: 700;\n    white-space: nowrap;\n    z-index: 10;\n    flex-shrink: 0;\n    font-size: 16px;\n    letter-spacing: 0.025em;\n}\n\n@media (min-width: 768px) {\n    .ticker-label {\n        padding: 10px 24px;\n        font-size: 17px;\n    }\n}\n\n.ticker-content {\n    flex-grow: 1;\n    overflow: hidden;\n    position: relative;\n    width: 100%;\n    height: 45px;\n    display: flex;\n    align-items: center;\n    background: var(--brand-50);\n}\n\n.ticker-wrap {\n    width: 100%;\n    overflow: hidden;\n    white-space: nowrap;\n}\n\n.ticker {\n    display: inline-block;\n    animation: ticker 40s linear infinite;\n    font-size: 16px;\n    font-weight: 700;\n    color: var(--text-main);\n}\n\n@media (min-width: 768px) {\n    .ticker {\n        font-size: 18px;\n    }\n}\n\n.ticker:hover {\n    animation-play-state: paused;\n}\n\n@keyframes ticker {\n    0% { transform: translate3d(0, 0, 0); }\n    100% { transform: translate3d(-100%, 0, 0); }\n}\n\n.ticker-item {\n    display: inline-block;\n    position: relative;\n    padding-right: 20px;\n    margin-right: 10px;\n    transition: color var(--transition-normal);\n}\n\n.ticker-item:hover {\n    color: var(--brand-accent);\n}\n\n.ticker-item::after {\n    content: '\\2022';\n    position: absolute;\n    right: 0px;\n    top: 50%;\n    transform: translateY(-50%);\n    color: var(--brand-red);\n    font-weight: bold;\n}\n\n.ticker-item:last-child::after {\n    display: none;\n}\n\n/* \n--------------------------------------------------------------------------\n   10. SECTION BORDERS & HEADINGS\n--------------------------------------------------------------------------\n*/\n.section-border {\n    position: relative;\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    padding-top: 12px;\n    margin-bottom: 1.5rem;\n    width: 100%;\n}\n\n.section-border::before {\n    content: '';\n    position: absolute;\n    top: -2px;\n    left: 0;\n    width: 60px;\n    height: 2px;\n    background-color: var(--brand-red);\n}\n\n.section-title {\n    font-size: 24px;\n    font-weight: 700;\n    color: var(--brand-900);\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    padding-right: 1rem;\n}\n\n@media (min-width: 768px) {\n    .section-title {\n        font-size: 28px;\n    }\n}\n\n.section-link {\n    font-size: 16px;\n    font-weight: 700;\n    color: var(--brand-accent);\n    flex-shrink: 0;\n    white-space: nowrap;\n    transition: text-decoration var(--transition-normal);\n    display: flex;\n    align-items: center;\n}\n\n.section-link:hover {\n    text-decoration: underline;\n}\n\n/* \n--------------------------------------------------------------------------\n   11. HOME HERO LAYOUT\n--------------------------------------------------------------------------\n*/\n.home-hero-layout {\n    display: flex;\n    flex-direction: column;\n    gap: 1.5rem;\n    margin-bottom: 3rem;\n    width: 100%;\n}\n\n@media (min-width: 1024px) {\n    .home-hero-layout {\n        flex-direction: row;\n        gap: 2rem;\n    }\n}\n\n.hero-main-col {\n    width: 100%;\n    min-width: 0;\n}\n\n@media (min-width: 1024px) {\n    .hero-main-col {\n        width: 58%;\n    }\n}\n\n.hero-box {\n    display: flex;\n    flex-direction: column;\n    gap: 1.5rem;\n    width: 100%;\n    height: 100%;\n    background: var(--bg-white);\n    border: 1px solid var(--border-color);\n    border-radius: 2px;\n    box-shadow: var(--shadow-sm);\n    padding: 1rem;\n}\n\n@media (min-width: 640px) {\n    .hero-box {\n        flex-direction: row;\n        padding: 1.25rem;\n    }\n}\n\n.hero-featured {\n    width: 100%;\n    display: flex;\n    flex-direction: column;\n    border-bottom: 1px solid var(--brand-100);\n    padding-bottom: 1.25rem;\n    height: 100%;\n}\n\n@media (min-width: 640px) {\n    .hero-featured {\n        width: 55%;\n        border-bottom: none;\n        border-right: 1px solid var(--brand-100);\n        padding-bottom: 0;\n        padding-right: 1.5rem;\n    }\n}\n\n.hero-featured-img-wrap {\n    position: relative;\n    overflow: hidden;\n    background: var(--brand-100);\n    border-radius: 2px;\n    width: 100%;\n    margin-bottom: 1rem;\n}\n\n.lead-badge {\n    position: absolute;\n    top: 12px;\n    left: 12px;\n    background: var(--brand-red);\n    color: var(--bg-white);\n    font-size: 14px;\n    font-weight: 700;\n    padding: 4px 12px;\n    border-radius: 2px;\n    box-shadow: var(--shadow-md);\n    z-index: 10;\n}\n\n.hero-featured-title {\n    font-size: 25px;\n    font-weight: 700;\n    line-height: 1.35;\n    margin-bottom: 12px;\n    color: var(--brand-900);\n    transition: color var(--transition-normal);\n    width: 100%;\n    text-align: left;\n}\n\n@media (min-width: 768px) {\n    .hero-featured-title {\n        font-size: 25px;\n    }\n}\n\n.hero-featured:hover .hero-featured-title {\n    color: var(--brand-accent);\n}\n\n.hero-featured-desc {\n    color: var(--text-muted);\n    margin-bottom: 1rem;\n    font-size: 18px;\n    line-height: 1.6;\n    width: 100%;\n    text-align: justify;\n}\n\n.post-meta {\n    display: flex;\n    align-items: center;\n    font-size: 14px;\n    font-weight: 700;\n    color: var(--text-muted);\n    margin-top: auto;\n    padding-top: 12px;\n    border-top: 1px solid var(--brand-50);\n    width: 100%;\n}\n\n@media (min-width: 640px) {\n    .post-meta {\n        font-size: 15px;\n    }\n}\n\n.post-meta i {\n    color: #9ca3af;\n    margin-right: 6px;\n}\n\n.meta-divider {\n    margin: 0 12px;\n}\n\n.hero-list {\n    width: 100%;\n    display: flex;\n    flex-direction: column;\n    justify-content: space-between;\n    gap: 1rem;\n    height: 100%;\n}\n\n@media (min-width: 640px) {\n    .hero-list {\n        width: 45%;\n    }\n}\n\n.hero-list-item {\n    display: flex;\n    align-items: center;\n    height: 100%;\n    border-bottom: 1px solid var(--brand-100);\n    padding-bottom: 12px;\n}\n\n.hero-list-item:last-child {\n    border-bottom: none;\n    padding-bottom: 0;\n}\n\n.list-item-link {\n    display: flex;\n    gap: 1rem;\n    align-items: center;\n    width: 100%;\n    min-width: 0;\n}\n\n.list-item-img {\n    width: 130px; /* থাম্বনেইল একটু বড় ও সুন্দর দেখাবে */\n    aspect-ratio: 16 / 9; /* পারফেক্ট ১৬:৯ রেশিও */\n    height: auto;\n    flex-shrink: 0;\n    overflow: hidden;\n    background: var(--brand-100);\n    border-radius: 2px;\n    position: relative;\n}\n\n.list-item-content {\n    flex-grow: 1;\n    min-width: 0;\n}\n\n.list-item-title {\n    font-size: 17px;\n    font-weight: 700;\n    line-height: 1.3;\n    color: var(--brand-900);\n    transition: color var(--transition-normal);\n    text-align: left;\n}\n\n@media (min-width: 768px) {\n    .list-item-title {\n        font-size: 18px;\n    }\n}\n\n.hero-list-item:hover .list-item-title {\n    color: var(--brand-accent);\n}\n\n.list-item-date {\n    font-size: 13px;\n    font-weight: 700;\n    color: var(--text-muted);\n    margin-top: 8px;\n    display: block;\n}\n\n/* \n--------------------------------------------------------------------------\n   12. SIDEBAR STYLES (HOME & POST)\n--------------------------------------------------------------------------\n*/\n.home-sidebar-col {\n    width: 100%;\n    display: flex;\n    flex-direction: column;\n    gap: 1.5rem;\n    min-width: 0;\n}\n\n@media (min-width: 1024px) {\n    .home-sidebar-col {\n        width: 42%;\n        gap: 2rem;\n    }\n}\n\n.tabbed-widget {\n    border: 1px solid var(--border-color);\n    background: var(--bg-white);\n    border-radius: 2px;\n    box-shadow: var(--shadow-sm);\n    width: 100%;\n    overflow: hidden;\n    display: flex;\n    flex-direction: column;\n    height: 100%;\n    min-height: 400px;\n}\n\n.tab-header {\n    display: flex;\n    border-bottom: 1px solid var(--border-color);\n    width: 100%;\n    flex-shrink: 0;\n    background: var(--brand-50);\n}\n\n.tab-btn {\n    width: 50%;\n    padding: 14px 0;\n    text-align: center;\n    font-size: 19px;\n    font-weight: 700;\n    border: none;\n    background: none;\n    cursor: pointer;\n    transition: all var(--transition-normal);\n    white-space: nowrap;\n    border-bottom: 3px solid transparent;\n}\n\n@media (min-width: 768px) {\n    .tab-btn {\n        font-size: 20px;\n    }\n}\n\n.tab-btn.active {\n    color: var(--brand-900);\n    border-bottom-color: var(--brand-900);\n}\n\n.tab-btn.inactive {\n    color: var(--text-muted);\n}\n\n.tab-btn.inactive:hover {\n    color: var(--brand-900);\n}\n\n.tab-content {\n    padding: 1rem;\n    transition: opacity var(--transition-normal);\n    width: 100%;\n    flex-grow: 1;\n}\n\n@media (min-width: 640px) {\n    .tab-content {\n        padding: 1.25rem;\n    }\n}\n\n.tab-pane {\n    width: 100%;\n    height: 100%;\n}\n\n.sidebar-list {\n    display: flex;\n    flex-direction: column;\n    height: auto; /* অটো হাইট করা হলো যেন কন্টেন্ট বের না হয় */\n    gap: 1.25rem;\n    width: 100%;\n}\n\n.article-border {\n    border-bottom: 1px solid var(--border-color);\n    padding-bottom: 1rem;\n    width: 100%;\n}\n\n.article-border:last-child {\n    border-bottom: none;\n    padding-bottom: 0;\n}\n\n.sidebar-widget-box {\n    width: 100%;\n    background: var(--bg-white);\n    border: 1px solid var(--border-color);\n    border-radius: 2px;\n    box-shadow: var(--shadow-sm);\n    padding: 1rem;\n}\n\n@media (min-width: 640px) {\n    .sidebar-widget-box {\n        padding: 1.25rem;\n    }\n}\n\n.sidebar-widget-title {\n    font-size: 22px;\n    font-weight: 700;\n    color: var(--brand-900);\n    margin-bottom: 1.25rem;\n    border-left: 4px solid var(--brand-accent);\n    padding-left: 12px;\n    line-height: 1;\n}\n\n.sidebar-widget-area {\n    width: 100%;\n    display: flex;\n    flex-direction: column;\n    gap: 1.5rem;\n}\n\n@media (min-width: 1024px) {\n    .sidebar-widget-area {\n        gap: 2rem;\n    }\n}\n\n.sidebar-sticky {\n    position: sticky;\n    top: 70px;\n    display: flex;\n    flex-direction: column;\n    gap: 1.5rem;\n    width: 100%;\n}\n\n@media (min-width: 1024px) {\n    .sidebar-sticky {\n        gap: 2rem;\n    }\n}\n\n/* Category/Label Widget Design */\n.label-widget-list li {\n    margin-bottom: 12px;\n}\n\n.label-widget-list a {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    font-size: 17px;\n    color: var(--text-muted);\n    transition: color var(--transition-normal);\n}\n\n.label-widget-list a:hover {\n    color: var(--brand-accent);\n}\n\n.label-widget-list .label-icon {\n    color: #9ca3af;\n    margin-right: 8px;\n    transition: color var(--transition-normal);\n}\n\n.label-widget-list a:hover .label-icon {\n    color: var(--brand-accent);\n}\n\n.label-widget-list .label-count {\n    background: var(--brand-100);\n    color: var(--text-muted);\n    padding: 2px 10px;\n    border-radius: 4px;\n    font-size: 14px;\n    font-weight: 700;\n    transition: all var(--transition-normal);\n}\n\n.label-widget-list a:hover .label-count {\n    background: var(--brand-accent);\n    color: var(--bg-white);\n}\n\n/* \n--------------------------------------------------------------------------\n   13. POST GRID CATEGORY BLOCKS\n--------------------------------------------------------------------------\n*/\n.post-grid-container {\n    margin-top: 8px !important;\n    margin-bottom: 8px !important;\n    width: 100%;\n}\n\n.grid-layout {\n    display: grid;\n    grid-template-columns: 1fr;\n    gap: 1.25rem;\n    width: 100%;\n}\n\n@media (min-width: 640px) {\n    .grid-layout {\n        grid-template-columns: repeat(2, 1fr);\n        gap: 1.5rem;\n    }\n}\n\n@media (min-width: 1024px) {\n    .grid-layout {\n        grid-template-columns: repeat(4, 1fr);\n    }\n}\n\n.grid-card {\n    background: var(--bg-white);\n    min-width: 0;\n    width: 100%;\n    display: flex;\n    flex-direction: column;\n    border: 1px solid #e5e7eb; /* Flat minimalist border */\n    padding: 0px; /* Removed padding for edge-to-edge product image */\n    border-radius: 0px; /* Square premium edges */\n    height: 100%;\n}\n/* Completely removed hover shadow */\n.grid-card-content {\n    padding: 12px 16px; /* Space for Title and Price */\n}\n\n.card-img-wrap {\n    overflow: hidden;\n    background: var(--brand-100);\n    border-radius: 2px;\n    width: 100%;\n    margin-bottom: 1rem;\n    position: relative;\n}\n\n.card-title {\n    font-weight: 700;\n    font-size: 20px;\n    color: var(--brand-900);\n    line-height: 1.4;\n    margin-bottom: 8px;\n    transition: color var(--transition-normal);\n    text-align: left;\n}\n\n@media (min-width: 640px) {\n    .card-title {\n        font-size: 21px;\n        line-height: 1.3;\n    }\n}\n\n.grid-card:hover .card-title {\n    color: var(--brand-accent);\n}\n\n.card-meta {\n    font-size: 13px;\n    font-weight: 700;\n    color: var(--text-muted);\n    margin-top: auto;\n    padding-top: 8px;\n    display: block;\n    border-top: 1px solid var(--brand-50);\n}\n\n@media (min-width: 640px) {\n    .card-meta {\n        font-size: 14px;\n    }\n}\n\n/* \n--------------------------------------------------------------------------\n   14. SEARCH & LABEL PAGE\n--------------------------------------------------------------------------\n*/\n.search-page-layout {\n    display: flex;\n    flex-direction: column;\n    gap: 2rem;\n    width: 100%;\n    padding-bottom: 3rem;\n}\n\n@media (min-width: 1024px) {\n    .search-page-layout {\n        flex-direction: row;\n    }\n}\n\n.search-main-col {\n    width: 100%;\n    min-width: 0;\n}\n\n@media (min-width: 1024px) {\n    .search-main-col {\n        width: 66.666%;\n    }\n}\n\n.search-header-box {\n    margin-bottom: 2rem;\n    border-bottom: 3px solid var(--brand-900);\n    padding-bottom: 12px;\n}\n\n.search-title {\n    font-size: 28px;\n    font-weight: 700;\n    color: var(--brand-900);\n}\n\n@media (min-width: 768px) {\n    .search-title {\n        font-size: 34px;\n    }\n}\n\n.search-results-list {\n    display: flex;\n    flex-direction: column;\n    gap: 1.5rem;\n    width: 100%;\n}\n\n.search-result-card {\n    background: var(--bg-white);\n    min-width: 0;\n    width: 100%;\n    display: flex;\n    flex-direction: column;\n    border: 1px solid var(--border-color);\n    padding: 12px;\n    border-radius: 2px;\n    box-shadow: var(--shadow-sm);\n    transition: box-shadow var(--transition-normal);\n    gap: 1.25rem;\n}\n\n@media (min-width: 640px) {\n    .search-result-card {\n        flex-direction: row;\n    }\n}\n\n.search-result-card:hover {\n    box-shadow: var(--shadow-md);\n}\n\n.search-card-img-wrap {\n    width: 100%;\n    flex-shrink: 0;\n    display: block;\n}\n\n@media (min-width: 640px) {\n    .search-card-img-wrap {\n        width: 280px;\n    }\n}\n\n.search-card-content {\n    display: flex;\n    flex-direction: column;\n    flex-grow: 1;\n    min-width: 0;\n    padding: 4px 0;\n}\n\n.search-card-title {\n    font-weight: 700;\n    font-size: 22px;\n    line-height: 1.3;\n    margin-bottom: 10px;\n    color: var(--brand-900);\n    transition: color var(--transition-normal);\n    text-align: left;\n}\n\n@media (min-width: 768px) {\n    .search-card-title {\n        font-size: 24px;\n    }\n}\n\n.search-result-card:hover .search-card-title {\n    color: var(--brand-accent);\n}\n\n.search-card-snippet {\n    color: var(--text-muted);\n    font-size: 17px;\n    margin-bottom: 8px;\n    text-align: justify;\n    line-height: 1.6;\n}\n\n.search-card-meta {\n    font-size: 14px;\n    font-weight: 700;\n    color: var(--text-muted);\n    margin-top: auto;\n    padding-top: 12px;\n    display: block;\n    border-top: 1px solid var(--brand-50);\n}\n\n/* Pagination Styles */\n.pagination-area {\n    margin-top: 8px !important;\n    margin-bottom: 3px !important;\n}\n\n.pagination-flex {\n    display: flex;\n    align-items: center;\n    justify-content: center; /* মাঝখানে আনার জন্য */\n    gap: 15px;\n    width: 100%;\n    margin: 2rem 0;\n}\n\n.btn-paginate {\n    background: #ffffff;\n    color: var(--brand-900);\n    padding: 12px 32px;\n    border-radius: 50px; /* রাউন্ড শেপ বা পিল ডিজাইন */\n    border: 2px solid var(--brand-900);\n    font-weight: 800;\n    font-size: 16px;\n    text-transform: uppercase;\n    letter-spacing: 0.5px;\n    transition: all 0.3s ease;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    cursor: pointer;\n}\n\n.btn-paginate:hover {\n    background: var(--brand-900);\n    color: #ffffff;\n    box-shadow: 0 4px 15px rgba(0,0,0,0.1);\n}\n\n.btn-paginate:hover {\n    background: var(--brand-accent);\n}\n\n.btn-paginate i {\n    margin: 0 8px;\n}\n\n/* \n--------------------------------------------------------------------------\n   15. SINGLE POST VIEW (ARTICLE PAGE)\n--------------------------------------------------------------------------\n*/\n.single-post-wrapper {\n    max-width: 1240px;\n    margin: 0 auto;\n    background: var(--bg-white);\n    padding: 10px;\n    width: 100%;\n    position: relative;\n    z-index: 10;\n}\n\n.single-post-flex {\n    display: flex;\n    flex-direction: column;\n    gap: 2rem;\n    width: 100%;\n    margin-top: 1rem;\n}\n@media (min-width: 1024px) {\n    .single-post-flex {\n        flex-direction: row; /* For placing Image left, details right */\n        gap: 3rem;\n    }\n}\n/* Hide Author & Dates for Products */\n.post-meta-bar, .author-bio-box, .post-tags-area {\n    display: none !important;\n}\n\n@media (min-width: 1024px) {\n    .single-post-flex {\n        flex-direction: row;\n        gap: 3rem;\n    }\n}\n\n.single-main-col {\n    width: 100%;\n    min-width: 0;\n}\n\n@media (min-width: 1024px) {\n    .single-main-col {\n        width: 66.666%;\n    }\n}\n\n/* Breadcrumb */\n.breadcrumb {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    color: var(--text-muted);\n    font-size: 16px;\n    margin-bottom: 1.25rem;\n    font-weight: 700;\n    gap: 6px;\n}\n\n.breadcrumb a {\n    transition: color var(--transition-normal);\n}\n\n.breadcrumb a:hover {\n    color: var(--brand-accent);\n}\n\n.breadcrumb span {\n    color: #9ca3af;\n}\n\n/* Post Header */\n.post-header-area {\n    margin-bottom: 1.75rem;\n    width: 100%;\n}\n\n.post-title-main {\n    text-align: left;\n    font-size: 30px;\n    font-weight: 700;\n    color: var(--brand-900);\n    line-height: 1.3;\n    margin-bottom: 1.25rem;\n    letter-spacing: -0.025em;\n    width: 100%;\n    word-break: break-word;\n}\n\n@media (min-width: 768px) {\n    .post-title-main {\n        font-size: 42px;\n    }\n}\n\n.post-meta-bar {\n    display: flex;\n    flex-direction: column;\n    justify-content: space-between;\n    gap: 1rem;\n    border-top: 1px solid var(--brand-100);\n    border-bottom: 1px solid var(--brand-100);\n    padding: 12px 0;\n    width: 100%;\n}\n\n@media (min-width: 640px) {\n    .post-meta-bar {\n        flex-direction: row;\n        align-items: center;\n    }\n}\n\n.post-author-info {\n    display: flex;\n    align-items: center;\n    gap: 14px;\n}\n\n.author-icon {\n    width: 44px;\n    height: 44px;\n    border-radius: 50%;\n    background: var(--brand-50);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    color: var(--brand-accent);\n    border: 1px solid var(--brand-100);\n    box-shadow: var(--shadow-sm);\n    flex-shrink: 0;\n    font-size: 18px;\n}\n\n.author-details {\n    min-width: 0;\n}\n\n.author-name {\n    text-align: left;\n    font-size: 18px;\n    font-weight: 700;\n    color: var(--text-dark);\n    line-height: 1;\n    margin-bottom: 6px;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n.author-time {\n    text-align: left;\n    font-size: 14px;\n    font-weight: 700;\n    color: var(--text-muted);\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n\n.author-time .read-time {\n    color: var(--brand-accent);\n}\n\n/* Post Share Actions */\n.post-share-actions {\n    display: flex;\n    align-items: center;\n    gap: 12px;\n}\n\n.share-btn {\n    width: 36px;\n    height: 36px;\n    flex-shrink: 0;\n    border-radius: 50%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    color: var(--bg-white);\n    transition: opacity var(--transition-normal), background var(--transition-normal);\n    box-shadow: var(--shadow-sm);\n    border: none;\n    cursor: pointer;\n}\n\n.share-btn:hover {\n    opacity: 0.9;\n}\n\n.share-fb { background: #1877F2; }\n.share-wa { background: #25D366; font-size: 17px; }\n.share-tw { background: #1DA1F2; }\n.share-link { background: var(--brand-500); }\n.share-print { background: var(--brand-100); color: var(--text-dark); }\n.share-print:hover { background: var(--brand-200); }\n.share-translate { background: var(--brand-900); font-size: 16px; }\n.share-translate:hover { background: var(--brand-accent); }\n\n/* Featured Image */\n.post-featured-figure {\n    margin-bottom: 2rem;\n    position: relative;\n    width: 100%;\n}\n\n.post-featured-img {\n    width: 100%;\n    height: auto;\n    border-radius: 4px;\n}\n\n/* Post Content & Typography */\n.post-body-content {\n    font-size: 18px;\n    color: #000000;\n    line-height: 30px;\n    width: 100%;\n    word-break: break-word;\n    text-align: justify;\n}\n\n/* Safe Content CSS (Bulletproof for Pages Custom HTML & Codes) */\n.post-body-content p {\n    text-align: justify;\n    margin-bottom: 15px;\n}\n.post-body-content table, \n.post-body-content form, \n.post-body-content iframe,\n.post-body-content .custom-html-block {\n    max-width: 100%;\n    margin-bottom: 15px;\n}\n\n.post-body-content img {\n    opacity: 1 !important;\n    max-width: 100% !important;\n    width: auto !important;\n    height: auto !important;\n    object-fit: unset !important;\n    display: block;\n    margin: 20px auto !important;\n    border-radius: 8px;\n    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);\n    cursor: zoom-in;\n    transition: transform 0.2s ease;\n}\n\n.post-body-content img:hover {\n    transform: scale(1.01);\n}\n\n.post-body-content a {\n    color: var(--brand-accent);\n    text-decoration: underline;\n    font-weight: 700;\n}\n\n.post-body-content h1, \n.post-body-content h2, \n.post-body-content h3, \n.post-body-content h4, \n.post-body-content h5, \n.post-body-content h6 {\n    font-weight: 700;\n    color: #000000;\n    line-height: 1.4;\n    margin-top: 1.5em;\n    margin-bottom: 0.5em;\n    text-align: left;\n}\n\n.post-body-content h1 { font-size: 30px; } \n.post-body-content h2 { font-size: 26px; } \n.post-body-content h3 { font-size: 22px; } \n.post-body-content h4 { font-size: 20px; } \n.post-body-content h5, .post-body-content h6 { font-size: 18px; }\n\n.post-body-content ul {\n    list-style-type: disc;\n    margin-left: 2rem;\n    margin-bottom: 10px;\n}\n\n.post-body-content ol {\n    list-style-type: decimal;\n    margin-left: 2rem;\n    margin-bottom: 10px;\n}\n\n.post-body-content li {\n    margin-bottom: 0.5rem;\n}\n\n.post-body-content blockquote {\n    border-left: 4px solid var(--brand-accent);\n    padding-left: 1rem;\n    margin-left: 0;\n    font-style: italic;\n    color: var(--text-muted);\n    background: var(--brand-50);\n    padding: 1rem;\n    border-radius: 0 4px 4px 0;\n}\n\n/* Bulletproof logic to hide ONLY the first image/duplicate featured image */\n#article-content > .separator:first-child,\n#article-content > p:first-child .separator,\n#article-content > div:first-child .separator,\n#article-content > a:first-child:has(img) {\n    display: none !important;\n}\n\n/* Post Tags */\n.post-tags-area {\n    margin-top: 2.5rem;\n    padding-top: 1.5rem;\n    border-top: 1px solid var(--border-color);\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 10px;\n    width: 100%;\n}\n\n.tags-label {\n    text-align: left;\n    font-size: 17px;\n    font-weight: 700;\n    color: var(--text-dark);\n    margin-right: 8px;\n    display: flex;\n    align-items: center;\n    white-space: nowrap;\n}\n\n.tag-btn {\n    background: var(--brand-100);\n    color: var(--text-muted);\n    padding: 6px 14px;\n    font-size: 16px;\n    font-weight: 700;\n    border-radius: 2px;\n    transition: background var(--transition-normal), color var(--transition-normal);\n    white-space: nowrap;\n}\n\n.tag-btn:hover {\n    background: var(--brand-accent);\n    color: var(--bg-white);\n}\n\n/* Post Author Bio Box */\n.author-bio-box {\n    margin-top: 3rem;\n    background: var(--brand-50);\n    border: 1px solid var(--border-color);\n    padding: 2rem;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    text-align: center;\n    border-radius: 2px;\n    box-shadow: var(--shadow-sm);\n    width: 100%;\n}\n\n.author-bio-img-wrap {\n    width: 96px;\n    height: 96px;\n    border-radius: 50%;\n    background: var(--bg-white);\n    border: 2px solid var(--brand-accent);\n    flex-shrink: 0;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    overflow: hidden;\n    box-shadow: var(--shadow-sm);\n    margin-bottom: 1rem;\n}\n\n.author-bio-img {\n    object-fit: cover;\n    width: 100%;\n    height: 100%;\n}\n\n.author-bio-name {\n    font-weight: 700;\n    font-size: 24px;\n    color: var(--brand-900);\n    margin-bottom: 8px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    word-break: break-word;\n}\n\n.author-bio-desc {\n    font-size: 18px;\n    color: var(--text-muted);\n    margin-bottom: 1rem;\n    line-height: 1.6;\n    max-width: 42rem;\n    margin-left: auto;\n    margin-right: auto;\n}\n\n.author-bio-link {\n    background: var(--brand-900);\n    color: var(--bg-white);\n    padding: 8px 24px;\n    border-radius: 2px;\n    font-size: 16px;\n    font-weight: 700;\n    transition: background var(--transition-normal);\n    display: inline-flex;\n    align-items: center;\n    box-shadow: var(--shadow-sm);\n    border: none;\n}\n\n.author-bio-link:hover {\n    background: var(--brand-accent);\n}\n\n/* Comments Section */\n.comments-section-area {\n    margin-top: 3rem;\n    padding-top: 2rem;\n    border-top: 2px solid var(--brand-900);\n    width: 100%;\n}\n\n.comments-title {\n    text-align: left;\n    font-size: 26px;\n    font-weight: 700;\n    color: var(--brand-900);\n    margin-bottom: 1.5rem;\n    display: flex;\n    align-items: center;\n    word-break: break-word;\n}\n\n.comments-container {\n    background: var(--bg-white);\n    padding: 1.5rem;\n    box-shadow: var(--shadow-sm);\n    border: 1px solid var(--border-color);\n    border-radius: 2px;\n}\n\n.comment-block {\n    background: var(--bg-white);\n    border-bottom: 1px solid var(--border-color);\n    padding: 20px 0;\n    margin-bottom: 0;\n}\n\n.comment-block:last-child {\n    border-bottom: none;\n}\n\n.comment-author {\n    font-weight: 700;\n    font-size: 19px;\n    color: var(--brand-900);\n    margin-bottom: 3px;\n    display: flex;\n    align-items: center;\n}\n\n.comment-body {\n    font-size: 18px;\n    color: var(--text-muted);\n    line-height: 1.7;\n    margin-top: 5px;\n}\n\n.comment-footer {\n    font-size: 14px;\n    color: var(--text-muted);\n    margin-top: 10px;\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n}\n\n.avatar-image-container img {\n    width: 45px;\n    height: 45px;\n    border-radius: 50%;\n    object-fit: cover;\n} \n\n.tprr-container{margin:3rem 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;font-family:inherit}\n.tprr-heading{font-size:22px;font-weight:700;color:#334155;margin-bottom:2px}\n.tprr-pill{background-color:#f8fafc;border-radius:50px;padding:8px 24px;display:inline-flex;align-items:center;gap:12px;border:1px solid #e2e8f0}\n.tprr-stars{display:flex;gap:4px;color:#fbbf24;font-size:22px;cursor:pointer}\n.tprr-star-icon{transition:transform .2s ease}\n.tprr-star-icon:hover{transform:scale(1.15)}\n.tprr-avg-txt{font-size:14px;color:#475569;font-weight:600}\n.tprr-count-txt{font-size:13px;color:#64748b;margin-top:2px}\n.tprr-msg{color:#16a34a;font-size:14px;font-weight:700;margin-top:4px;display:none}\n.tprr-msg-show{display:block;animation:tprrFadeIn .3s ease}\n@keyframes tprrFadeIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}\n\n/* Shimmer Effect for Performance */\n.tprr-shimmer{background:linear-gradient(90deg,#f1f5f9 25%,#e2e8f0 50%,#f1f5f9 75%);background-size:200% 100%;animation:tprrShimmer 1.5s infinite;color:transparent!important;border-radius:4px}\n@keyframes tprrShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}\n\n/* Related Posts Bottom (Full Width for E-commerce) */\n.related-posts-bottom {\n    margin-top: 3rem;\n    padding-top: 2rem;\n    border-top: 1px solid var(--border-color);\n    width: 100%;\n    max-width: 100%; /* Full Width */\n    margin-left: auto;\n    margin-right: auto;\n}\n\n/* Footer Padding Adjustment */\n.site-footer { padding-left: 8px; padding-right: 8px; }\n@media (max-width: 768px) { .site-footer { padding-left: 15px; padding-right: 15px; } }\n\n/* Mobile Floating Bar CSS */\n.mobile-floating-bar { display: none; }\n@media (max-width: 768px) {\n    .mobile-floating-bar {\n        display: flex; justify-content: space-between; align-items: center;\n        position: fixed; bottom: 0; left: 0; width: 100%;\n        background: #ffffff; box-shadow: 0 -4px 15px rgba(0,0,0,0.1);\n        padding: 8px 12px; z-index: 99999; border-top: 1px solid #e2e8f0;\n        transition: transform 0.3s ease; flex-wrap: nowrap;\n    }\n    body.is-product-page { padding-bottom: 70px !important; }\n    .mfb-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; overflow: hidden; }\n    .mfb-left img { width: 44px; height: 44px; object-fit: cover; border-radius: 6px; border: 1px solid #e2e8f0; flex-shrink: 0; background: #f8fafc; }\n    .mfb-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }\n    .mfb-info h4 { font-size: 13px; font-weight: 700; margin: 0 0 2px 0; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }\n    .mfb-info span { font-size: 15px; font-weight: 800; color: #dc2626; line-height: 1; white-space: nowrap; }\n    .mfb-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-left: 8px; }\n    .mfb-btn { height: 40px; border: none; border-radius: 6px; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; font-family: inherit; }\n    .mfb-wa { width: 40px; background: #25D366; color: #fff; text-decoration: none; font-size: 20px; }\n    .mfb-buy { padding: 0 16px; background: #0f172a; color: #fff; white-space: nowrap; letter-spacing: 0.5px; text-transform: uppercase; }\n    .mfb-buy:hover { background: #1d4ed8; }\n}\n\n.related-bottom-title {\n    text-align: left;\n    font-size: 26px;\n    font-weight: 700;\n    color: var(--brand-900);\n    margin-bottom: 1.5rem;\n    word-break: break-word;\n    border-left: 4px solid var(--brand-accent);\n    padding-left: 12px;\n    line-height: 1;\n}\n\n/* Hide Dates and Authors Globally on Homepage Post Cards */\n.post-meta, \n.list-item-date, \n.card-meta, \n.search-card-meta {\n    display: none !important;\n}\n\narticle.group .search-card-meta {\n    display: none !important;\n}\n\n/* \n--------------------------------------------------------------------------\n   16. ERROR (404) PAGE\n--------------------------------------------------------------------------\n*/\n.error-page-container {\n    width: 100%;\n    min-height: 65vh;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    background: var(--bg-white);\n    padding: 4rem 1rem;\n    text-align: center;\n}\n\n.error-inner {\n    max-width: 42rem;\n    margin: 0 auto;\n}\n\n.error-404-text {\n    font-size: 120px;\n    font-weight: 800;\n    color: var(--brand-100);\n    line-height: 1;\n    user-select: none;\n    letter-spacing: -0.05em;\n    margin-bottom: 2rem;\n    display: inline-block;\n}\n\n@media (min-width: 768px) {\n    .error-404-text {\n        font-size: 160px;\n    }\n}\n\n.error-heading {\n    font-size: 28px;\n    font-weight: 700;\n    color: var(--brand-900);\n    margin-bottom: 1rem;\n    letter-spacing: -0.025em;\n}\n\n@media (min-width: 768px) {\n    .error-heading {\n        font-size: 34px;\n    }\n}\n\n.error-desc {\n    font-size: 18px;\n    color: var(--text-muted);\n    margin-bottom: 2rem;\n    line-height: 1.6;\n}\n\n@media (min-width: 768px) {\n    .error-desc {\n        font-size: 20px;\n    }\n}\n\n.error-notice-box {\n    background: var(--brand-50);\n    border: 1px solid var(--border-color);\n    border-radius: 6px;\n    padding: 1rem;\n    margin-bottom: 2rem;\n    display: inline-block;\n    box-shadow: var(--shadow-sm);\n}\n\n.error-notice-text {\n    font-size: 17px;\n    font-weight: 700;\n    color: var(--text-dark);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    gap: 10px;\n}\n\n.error-countdown {\n    color: var(--brand-red);\n    font-size: 24px;\n    margin: 0 4px;\n    display: inline-block;\n    width: 1rem;\n    text-align: center;\n}\n\n.error-btn {\n    background: var(--brand-900);\n    color: var(--bg-white);\n    font-weight: 700;\n    padding: 14px 32px;\n    border-radius: 2px;\n    transition: background var(--transition-normal);\n    box-shadow: var(--shadow-md);\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    font-size: 18px;\n}\n\n.error-btn:hover {\n    background: var(--brand-accent);\n}\n\n/* \n--------------------------------------------------------------------------\n   17. MINIMALIST E-COMMERCE FOOTER\n--------------------------------------------------------------------------\n*/\n.site-footer {\n    background-color: #ffffff;\n    color: #333333;\n    padding-top: 16px !important; /* অতিরিক্ত ৪ রেম (64px) প্যাডিং কমানো হয়েছে */\n    padding-bottom: 2rem;\n    border-top: 1px solid #f0f0f0;\n    margin-top: 8px !important;\n    width: 100%;\n}\n.footer-grid {\n    display: grid;\n    grid-template-columns: 1fr;\n    gap: 2.5rem;\n    margin-bottom: 3rem;\n    padding-bottom: 3rem;\n    border-bottom: 1px solid #f0f0f0;\n}\n@media (min-width: 640px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }\n@media (min-width: 1024px) { .footer-grid { grid-template-columns: repeat(4, 1fr); } }\n\n.footer-col { display: flex; flex-direction: column; gap: 1.25rem; }\n.footer-logo h2 { font-size: 26px; font-weight: 800; color: #000000; letter-spacing: -0.02em; line-height: 1; }\n.footer-logo h2 span { color: #888888; font-size: 15px; font-weight: 400; }\n.footer-about-text { font-size: 14px; color: #666666; line-height: 1.6; text-align: left; }\n\n.footer-col-title { color: #000000; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }\n.footer-links { display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: #666666; }\n.footer-links a { transition: opacity 0.2s ease, color 0.2s ease; }\n.footer-links a:hover { opacity: 0.7; color: #000000; }\n\n.social-icons-row { display: flex; gap: 16px; align-items: center; }\n.social-icon { font-size: 16px; color: #000000; transition: opacity 0.2s ease; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid #f0f0f0; border-radius: 50%; }\n.social-icon:hover { opacity: 0.6; background: #fafafa; }\n\n.contact-info { font-size: 14px; color: #666666; display: flex; flex-direction: column; gap: 8px; }\n.contact-info p { display: flex; align-items: center; gap: 10px; }\n.contact-info i { width: 16px; color: #000000; }\n\n.footer-bottom { display: flex; flex-direction: column; justify-content: space-between; align-items: center; font-size: 13px; color: #999999; gap: 1rem; width: 100%; text-align: center; }\n@media (min-width: 768px) { .footer-bottom { flex-direction: row; text-align: left; } }\n.dev-credit { color: #000000; font-weight: 600; }\n\n/* \n--------------------------------------------------------------------------\n   18. BACK TO TOP BUTTON\n--------------------------------------------------------------------------\n*/\n.back-to-top {\n    position: fixed;\n    bottom: 1.5rem;\n    right: 1.5rem;\n    background: var(--brand-900);\n    color: var(--bg-white);\n    width: 48px;\n    height: 48px;\n    border-radius: 50%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: var(--shadow-lg);\n    transition: all var(--transition-normal);\n    z-index: 50;\n    cursor: pointer;\n    border: 1px solid #374151;\n    opacity: 0;\n    visibility: hidden;\n    transform: translateY(20px);\n}\n\n.back-to-top:hover {\n    background: var(--brand-accent);\n}\n\n.back-to-top.show {\n    opacity: 1;\n    visibility: visible;\n    transform: translateY(0);\n}\n\n/* 19. PERFECT AD SPACES WITH FALLBACK SYSTEM */\n.responsive-ad-wrapper {\n    width: 100%;\n    margin: 8px auto !important;\n    text-align: center;\n    display: block; \n    min-height: 90px; /* AdSense Policy Safe Min-Height */\n    overflow: hidden;\n    transition: all 0.3s ease;\n}\n.fallback-slot {\n    min-height: 250px; /* শুধুমাত্র Adsterra এর জন্য 250px ফিক্সড */\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n/* যদি পুরোটাই খালি থাকে তবে গায়েব হয়ে যাবে */\n.responsive-ad-wrapper.collapsed-ad {\n    display: none !important;\n    margin: 0 !important;\n    min-height: 0 !important;\n    height: 0 !important;\n}\n\n.adsense-slot ins.adsbygoogle {\n    display: block !important;\n    width: 100% !important;\n}\n\n\n\n\n\n/* \n--------------------------------------------------------------------------\n   20. COMMUNITY JOIN WIDGETS & POPUP CSS (FLAT & PREMIUM)\n--------------------------------------------------------------------------\n*/\n.community-join-wrapper {\n    background: var(--bg-white);\n    border: 1px solid var(--brand-200);\n    border-radius: 8px;\n    padding: 24px 20px;\n    margin: 25px 0;\n    text-align: center;\n    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02); /* Very flat & premium shadow */\n}\n.community-title {\n    font-size: 20px;\n    font-weight: 700;\n    color: var(--brand-900);\n    margin-bottom: 8px;\n}\n.community-desc {\n    font-size: 15px;\n    color: var(--text-muted);\n    margin-bottom: 20px;\n    line-height: 1.6;\n}\n.community-buttons {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 12px;\n    justify-content: center;\n}\n.btn-join {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: 8px;\n    padding: 12px 20px;\n    border-radius: 6px;\n    color: #ffffff !important;\n    font-size: 15px;\n    font-weight: 700;\n    transition: opacity 0.3s ease;\n    text-decoration: none;\n    flex: 1 1 calc(33.333% - 12px);\n    min-width: 140px;\n    white-space: nowrap;\n}\n.btn-join:hover {\n    opacity: 0.85; /* Premium flat hover effect */\n}\n.btn-join.fb-join { background: #2929FF; }\n.btn-join.tg-join { background: #2929FF; }\n.btn-join.wa-join { background: #186100; }\n.btn-join i { font-size: 18px; }\n\n/* 100% Mobile Responsive for Buttons */\n@media (max-width: 640px) {\n    .btn-join {\n        flex: 1 1 100%;\n        width: 100%;\n    }\n}\n\n/* Popup Specific CSS (100% Responsive & Bulletproof) */\n.community-popup-overlay {\n    position: fixed;\n    top: 0; left: 0; right: 0; bottom: 0; /* মোবাইলের ফুল স্ক্রিন কভার করবে */\n    width: 100%; height: 100%;\n    background: rgba(15, 23, 42, 0.75);\n    backdrop-filter: blur(5px);\n    -webkit-backdrop-filter: blur(5px); /* Safari / iPhone সাপোর্ট */\n    z-index: 999999 !important; /* সর্বোচ্চ প্রায়োরিটি, কোনো কিছুর নিচে ঢাকা পড়বে না */\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    opacity: 0;\n    visibility: hidden;\n    transition: all 0.3s ease-in-out;\n}\n.community-popup-overlay.show {\n    opacity: 1;\n    visibility: visible;\n}\n.community-popup-content {\n    background: var(--bg-white);\n    width: 92%;\n    max-width: 420px;\n    border-radius: 12px;\n    padding: 32px 24px;\n    position: relative;\n    transform: scale(0.95) translateY(20px);\n    transition: all 0.3s ease-out;\n    text-align: center;\n    border: 1px solid var(--brand-100);\n    box-shadow: 0 10px 40px rgba(0,0,0,0.15);\n    max-height: 90vh; /* ছোট মোবাইলে কনটেন্ট কেটে গেলে স্ক্রল হবে */\n    overflow-y: auto; \n}\n\n/* এক্সট্রা মোবাইল অপ্টিমাইজেশন */\n@media (max-width: 480px) {\n    .community-popup-content {\n        padding: 24px 16px; /* মোবাইলের জন্য পারফেক্ট প্যাডিং */\n    }\n    .community-popup-content .community-title {\n        font-size: 20px !important;\n    }\n    .community-popup-content .community-desc {\n        font-size: 15px !important;\n        margin-bottom: 16px;\n    }\n    .popup-icon-top {\n        width: 48px; height: 48px; font-size: 22px; margin-bottom: 12px;\n    }\n}\n.community-popup-overlay.show .community-popup-content {\n    transform: scale(1) translateY(0);\n}\n.popup-close-btn {\n    position: absolute;\n    top: 12px; right: 12px;\n    background: var(--brand-50);\n    color: var(--text-muted);\n    width: 32px; height: 32px;\n    border-radius: 6px;\n    display: flex; align-items: center; justify-content: center;\n    font-size: 16px;\n    cursor: pointer;\n    transition: all 0.2s ease;\n}\n.popup-close-btn:hover { \n    background: #fef2f2;\n    color: var(--brand-red);\n}\n.popup-icon-top {\n    width: 56px; height: 56px;\n    background: var(--brand-50);\n    border-radius: 12px; /* Flat square-rounded style */\n    display: flex; align-items: center; justify-content: center;\n    font-size: 26px; color: var(--brand-accent);\n    margin: 0 auto 16px auto;\n}\n\n/* \n--------------------------------------------------------------------------\n   21. PRINT MEDIA CSS (PRINTER FRIENDLY)\n--------------------------------------------------------------------------\n*/\n@media print {\n    body {\n        background: #fff !important;\n        color: #000 !important;\n        overflow: visible !important;\n    }\n    .no-print, aside, nav, footer, header, .mobile-menu-overlay, .back-to-top, .responsive-ad-wrapper, .site-topbar, .custom-lang-dropdown {\n        display: none !important;\n    }\n    .main-wrapper {\n        margin: 0 !important;\n        padding: 0 !important;\n        width: 100% !important;\n        max-width: 100% !important;\n        background: transparent !important;\n    }\n    .single-post-wrapper {\n        width: 100% !important;\n        margin: 0 !important;\n        padding: 0 !important;\n        box-shadow: none !important;\n        border: none !important;\n        position: static !important;\n    }\n    #article-content {\n        text-align: justify !important;\n        color: #000;\n        font-size: 16pt !important;\n        line-height: 1.6;\n        z-index: 10;\n        position: relative;\n    }\n    #article-title {\n        text-align: left !important;\n        font-size: 26pt !important;\n        margin-bottom: 15px;\n    }\n    h2, h3, h4 {\n        text-align: left !important;\n        page-break-after: avoid;\n    }\n    img {\n        max-width: 100% !important;\n        page-break-inside: avoid;\n    }\n    body::after {\n        content: \"\";\n        position: fixed;\n        top: 0;\n        left: 0;\n        right: 0;\n        bottom: 0;\n        background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyNCIgZmlsbD0icmdiYSgwLDAsMCwwLjA4KSIgdHJhbnNmb3JtPSJyb3RhdGUoLTQ1IDE1MCAxNTApIiBmb250LWZhbWlseT0iQXJpYWwiPlRlcGxpdmUuY29tPC90ZXh0Pjwvc3ZnPg==');\n        background-repeat: repeat;\n        pointer-events: none;\n        z-index: -1;\n    }\n}\n\n/* =======================================================\n   PREMIUM MINIMALIST E-COMMERCE PRODUCT PAGE (FULL WIDTH)\n   ======================================================= */\n/* Force Full Width & Hide Sidebar on Product Page */\n.single-post-wrapper { max-width: 100% !important; padding: 0 15px !important; margin: 0 auto !important; }\n.single-post-flex { display: block !important; }\n.single-main-col { width: 100% !important; max-width: 100% !important; }\n#sidebar-post { display: none !important; }\n\n.product-page-layout {\n    display: flex;\n    flex-direction: column;\n    gap: 2rem;\n    width: 100%;\n    margin-bottom: 3rem;\n    margin-top: 1rem;\n}\n@media (min-width: 992px) {\n    .product-page-layout {\n        flex-direction: row;\n        align-items: flex-start;\n    }\n}\n\n\n/* --- Left: Minimalist Product Gallery (1:1 Ratio) --- */\n.product-gallery { width: 100%; flex-shrink: 0; }\n@media (min-width: 992px) {\n    .product-gallery { width: 45%; position: sticky; top: 80px; }\n}\n.main-image-container {\n    width: 100%; \n    aspect-ratio: 1 / 1; /* পারফেক্ট স্কয়ার */\n    background: #fafafa;\n    border: 1px solid #f0f0f0; \n    margin-bottom: 10px;\n    display: flex; align-items: center; justify-content: center; overflow: hidden;\n}\n.main-image-container img { \n    width: 100%; \n    height: 100%; \n    object-fit: cover; /* ছবিকে স্কয়ারের সাথে ফিট করবে */\n}\n.thumbnail-gallery { \n    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; \n}\n.thumbnail-gallery::-webkit-scrollbar { display: none; }\n.p-thumb {\n    width: calc(20% - 6.4px); /* ৫টি থাম্বনেইল সুন্দরভাবে বসবে */\n    aspect-ratio: 1 / 1; /* থাম্বনেইলও পারফেক্ট স্কয়ার */\n    height: auto; \n    object-fit: cover; \n    background: #fafafa;\n    border: 1px solid #f0f0f0; \n    cursor: pointer; \n    opacity: 0.5; \n    transition: opacity 0.2s ease; /* হোভারলেস, শুধু অপাসিটি চেঞ্জ */\n}\n.p-thumb.active-thumb, .p-thumb:hover { \n    opacity: 1; \n    border-color: #000000; \n}\n\n/* ================= MINIMAL DARAZ/AMAZON STYLE HERO SECTION (SHADOWLESS) ================= */\n.hero-bento-grid {\n    display: grid;\n    grid-template-columns: 1fr;\n    gap: 10px;\n    width: 100%;\n    margin: 10px 0 18px 0;\n}\n\n.eco-hero-wrapper {\n    width: 100%;\n    position: relative;\n    overflow: hidden;\n    background: #f8fafc;\n    aspect-ratio: 16 / 9;\n    border: 1px solid #e2e8f0;\n    border-radius: 6px;\n    box-shadow: none !important;\n}\n\n.eco-hero-slide {\n    position: absolute;\n    inset: 0;\n    opacity: 0;\n    visibility: hidden;\n    transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;\n}\n.eco-hero-slide.active { opacity: 1; visibility: visible; z-index: 2; }\n.eco-hero-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }\n\n.hero-dots-container {\n    position: absolute;\n    bottom: 10px;\n    left: 50%;\n    transform: translateX(-50%);\n    display: flex;\n    gap: 7px;\n    z-index: 10;\n    padding: 5px 12px;\n    background: rgba(15, 23, 42, 0.38);\n    border-radius: 20px;\n}\n.hero-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.45); cursor: pointer; transition: 0.25s ease; }\n.hero-dot.active { background: #ffffff; width: 20px; border-radius: 10px; }\n\n/* Right Side Panel (Minimal & Strictly Shadowless) */\n.hero-side-panel {\n    display: flex;\n    flex-direction: column;\n    gap: 10px;\n    width: 100%;\n    min-width: 0;\n}\n\n.hero-promo-card {\n    background: #ffffff;\n    border: 1px solid #e2e8f0;\n    border-radius: 6px;\n    padding: 14px;\n    display: flex;\n    flex-direction: column;\n    justify-content: center;\n    gap: 8px;\n    box-shadow: none !important;\n}\n\n.hero-promo-top {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 8px;\n}\n.hero-flat-badge {\n    background: #dcfce7;\n    color: #15803d;\n    font-size: 11px;\n    font-weight: 800;\n    padding: 3px 9px;\n    border-radius: 4px;\n    display: inline-flex;\n    align-items: center;\n    gap: 4px;\n}\n.hero-verified-tag {\n    font-size: 11px;\n    font-weight: 700;\n    color: #64748b;\n    display: inline-flex;\n    align-items: center;\n    gap: 4px;\n}\n\n.hero-promo-title {\n    font-size: 17px;\n    font-weight: 800;\n    color: #0f172a;\n    line-height: 1.3;\n    margin: 0;\n}\n.hero-promo-desc {\n    font-size: 13px;\n    color: #64748b;\n    line-height: 1.45;\n    margin: 0;\n}\n\n.hero-coupon-bar {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    background: #f8fafc;\n    border: 1px dashed #cbd5e1;\n    border-radius: 4px;\n    padding: 7px 10px;\n    margin-top: 2px;\n}\n.hero-coupon-code { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #64748b; }\n.hero-coupon-code strong { font-size: 14px; font-weight: 900; color: #0f172a; letter-spacing: 0.8px; font-family: monospace; }\n.hero-coupon-copy {\n    background: #0f172a;\n    color: #ffffff;\n    border: none;\n    border-radius: 4px;\n    padding: 5px 12px;\n    font-size: 11px;\n    font-weight: 800;\n    text-transform: uppercase;\n    cursor: pointer;\n    transition: background 0.2s ease;\n}\n.hero-coupon-copy:hover { background: #16a34a; }\n\n/* 4 Quick Links Grid */\n.hero-quick-grid {\n    display: grid;\n    grid-template-columns: repeat(4, 1fr);\n    gap: 8px;\n}\n.hero-quick-item {\n    background: #ffffff;\n    border: 1px solid #e2e8f0;\n    border-radius: 6px;\n    padding: 10px 6px;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    gap: 6px;\n    text-align: center;\n    text-decoration: none;\n    color: #0f172a;\n    transition: border-color 0.2s ease, background 0.2s ease;\n    box-shadow: none !important;\n}\n.hero-quick-item:hover {\n    border-color: #16a34a;\n    background: #f8fafc;\n}\n.hq-icon {\n    width: 34px;\n    height: 34px;\n    border-radius: 6px;\n    background: #f1f5f9;\n    color: #0f172a;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 15px;\n}\n.hq-icon.hq-wa { background: #dcfce7; color: #16a34a; }\n.hq-icon.hq-app { background: #eff6ff; color: #1d4ed8; }\n.hq-text { font-size: 11.5px; font-weight: 700; color: #334155; line-height: 1.25; }\n\n/* Mobile Compact Polish */\n@media (max-width: 767px) {\n    .hero-bento-grid { padding: 0 8px; margin: 8px 0 14px 0; }\n    .hero-promo-desc { display: none; }\n    .hero-promo-card { padding: 10px 12px; gap: 6px; }\n    .hero-promo-title { font-size: 15px; }\n    .hq-text { font-size: 10.5px; }\n}\n\n/* Tablet View */\n@media (min-width: 768px) and (max-width: 1023px) {\n    .hero-side-panel {\n        display: grid;\n        grid-template-columns: 1fr 1fr;\n        gap: 12px;\n    }\n    .hero-quick-grid {\n        grid-template-columns: repeat(2, 1fr);\n    }\n}\n\n/* PC / Desktop Daraz-Amazon Split Layout */\n@media (min-width: 1024px) {\n    .hero-bento-grid {\n        grid-template-columns: minmax(0, 62%) minmax(0, 38%);\n        gap: 14px;\n        align-items: stretch;\n        margin: 14px 0 22px 0;\n    }\n    .eco-hero-wrapper {\n        max-height: 460px;\n    }\n    .hero-side-panel {\n        justify-content: space-between;\n        gap: 12px;\n    }\n    .hero-promo-card {\n        flex: 1;\n        padding: 18px 20px;\n    }\n    .hero-promo-title { font-size: 20px; }\n    .hero-quick-grid {\n        flex: 1;\n        grid-template-columns: repeat(2, 1fr);\n        gap: 10px;\n    }\n    .hero-quick-item {\n        flex-direction: row;\n        justify-content: flex-start;\n        text-align: left;\n        padding: 12px 14px;\n        gap: 10px;\n    }\n    .hq-text { font-size: 13.5px; }\n}\n\n/* ================= MINIMAL CATEGORY (GRID + SLIDER WITH ARROWS) ================= */\n.eco-cat-wrapper { background: transparent; margin-bottom: 2rem; position: relative; padding: 0 8px; }\n#cat-toggle-btn { order: 99; } \n.mobile-menu-btn-custom { display: none; }\n@media (max-width: 768px) { .mobile-menu-btn-custom { display: flex; } }\n.eco-cat-grid-slider { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 4px; padding: 0 4px; }\n.eco-cat-item-b { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; text-align: center; cursor: pointer; }\n\n/* Minimal Image Box without Shadows and Hover effects, Light rounded corner */\n.eco-cat-img-b { width: 62px; height: 62px; margin: 0 auto; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: 0.2s; }\n.eco-cat-img-b img { width: 100%; height: 100%; object-fit: cover; }\n\n.eco-cat-text-b { font-size: 11px; font-weight: 700; color: #334155; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 2.4em; padding: 0 2px; width: 100%; }\n.cat-hidden-mobile { display: none; }\n.cat-hidden-mobile.show { display: flex; }\n\n/* Navigation Arrows (Hidden on Mobile) */\n.cat-nav-btn { display: none; position: absolute; top: 35px; transform: translateY(-50%); z-index: 10; width: 32px; height: 32px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,0.1); cursor: pointer; align-items: center; justify-content: center; color: #64748b; transition: 0.2s; outline: none; }\n.cat-nav-btn:hover { color: #000; background: #f8fafc; }\n.cat-nav-left { left: -5px; }\n.cat-nav-right { right: -5px; }\n\n/* PC Styles: Slider with Buttons */\n@media (min-width: 768px) {\n    .eco-cat-wrapper { padding: 0 25px; }\n    .eco-cat-grid-slider { display: flex; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; gap: 16px; padding: 5px 0; }\n    .eco-cat-grid-slider::-webkit-scrollbar { display: none; }\n    .eco-cat-item-b { flex: 0 0 calc((100% - 160px) / 11); min-width: 80px; }\n    .eco-cat-img-b { width: 80px; height: 80px; border-radius: 12px; }\n    .eco-cat-text-b { font-size: 13px; }\n    .cat-hidden-mobile { display: flex; }\n    #cat-toggle-btn { display: none !important; }\n    .cat-nav-btn { display: flex; top: 45px;} /* Show buttons on PC */\n}\n\n/* ================= SLIDE-OUT CART DRAWER & QTY BOX ================= */\n.cart-drawer-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 999998; opacity: 0; visibility: hidden; transition: 0.3s; }\n.cart-drawer-overlay.show { opacity: 1; visibility: visible; }\n.cart-drawer { position: fixed; top: 0; right: -400px; width: 100%; max-width: 380px; height: 100%; background: #fff; z-index: 999999; transition: right 0.3s ease; display: flex; flex-direction: column; box-shadow: -5px 0 15px rgba(0,0,0,0.1); }\n.cart-drawer.open { right: 0; }\n.cart-header { padding: 20px; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; }\n.cart-header h3 { font-size: 18px; font-weight: 800; margin: 0; color: #000; }\n.close-cart-btn { background: none; border: none; font-size: 20px; cursor: pointer; color: #000; }\n.cart-body { padding: 20px; flex-grow: 1; overflow-y: auto; }\n.cart-footer { padding: 20px; border-top: 1px solid #e5e7eb; background: #f8fafc; }\n.cart-item-mini { display: flex; gap: 15px; border-bottom: 1px solid #e5e7eb; padding-bottom: 15px; margin-bottom: 15px; }\n.cart-item-mini:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }\n.cart-item-mini img { width: 75px; height: 75px; object-fit: cover; border: 1px solid #e5e7eb; border-radius: 4px; }\n.cart-item-details { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; }\n.cart-item-title-mini { font-size: 14px; font-weight: 700; color: #000; margin-bottom: 6px; line-height: 1.3; }\n.cart-item-price-mini { font-size: 15px; font-weight: 800; color: #16a34a; }\n.remove-mini-btn { color: #ef4444; background: none; border: none; font-size: 13px; cursor: pointer; padding: 4px 8px; border-radius: 4px; font-weight: 700; transition: 0.2s; }\n.remove-mini-btn:hover { background: #fef2f2; }\n.mini-qty-box { display: flex; border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden; height: 28px; width: 80px; }\n.mini-qty-box button { background: #f8fafc; border: none; width: 26px; cursor: pointer; font-weight: bold; color: #334155; transition: 0.2s; }\n.mini-qty-box button:hover { background: #e2e8f0; }\n.mini-qty-box input { width: 28px; text-align: center; border: none; font-size: 13px; font-weight: 700; color: #000; outline: none; background: #fff; padding: 0; pointer-events: none; }\n.empty-cart-msg { text-align: center; color: #64748b; font-weight: 700; margin-top: 50px; }\n\n\n/* ================= SIMPLE PAGE VIEW (About, Contact etc) ================= */\n.simple-page-wrapper { width: 100%; padding: 40px 15px; background: #f8fafc; min-height: 60vh; }\n.simple-page-inner { max-width: 800px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }\n.simple-page-title { font-size: 28px; font-weight: 800; color: #0f172a; margin-bottom: 24px; padding-bottom: 16px; text-align: center; }\n@media (max-width: 768px) {\n    .simple-page-wrapper { padding: 20px 10px; }\n    .simple-page-inner { padding: 10px; }\n    .simple-page-title { font-size: 22px; }\n}\n\n/* --- Right: Product Details --- */\n.product-details { width: 100%; flex-grow: 1; }\n.product-title-eco { font-size: 20px; font-weight: 800; color: #000000; margin-bottom: 8px; line-height: 1.3; }\n.product-reviews-mini { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #64748b; margin-bottom: 1.5rem; }\n.product-reviews-mini .fa-star { color: #fbbf24; }\n/* --- Product Pricing (1-Line No-Wrap Fix) --- */\n.product-pricing { \n    display: flex; \n    align-items: center; \n    gap: 6px; \n    margin-bottom: 1.5rem; \n    flex-wrap: nowrap; /* এক লাইনে রাখার জন্য */\n    overflow-x: auto; /* যদি স্ক্রিনের চেয়ে বড় হয় তবে স্ক্রল হবে */\n    scrollbar-width: none; /* স্ক্রলবার হাইড */\n    white-space: nowrap;\n    width: 100%;\n}\n.product-pricing::-webkit-scrollbar { display: none; }\n\n.product-pricing .new-p { \n    font-size: 26px; /* মোবাইলের জন্য একটু ছোট করা হলো */\n    font-weight: 800; \n    color: #ff3366; \n    white-space: nowrap; \n    line-height: 1; \n    display: flex;\n    align-items: baseline;\n    flex-shrink: 0;\n}\n.product-pricing .new-p span.currency {\n    font-size: 20px; \n    margin-right: 2px;\n    font-weight: 700;\n}\n.product-pricing .old-p { \n    font-size: 15px; \n    font-weight: 600; \n    color: #94a3b8; \n    text-decoration: line-through; \n    white-space: nowrap; \n    line-height: 1; \n    flex-shrink: 0;\n}\n.product-pricing .price-divider {\n    width: 1.5px;\n    height: 18px;\n    background-color: #cbd5e1;\n    margin: 0 2px;\n    flex-shrink: 0;\n}\n.product-pricing .save-amount { \n    color: #0d9488; \n    font-size: 14px; \n    font-weight: 600; \n    white-space: nowrap; \n    line-height: 1; \n    flex-shrink: 0;\n}\n.product-pricing .discount-tag { \n    background-color: rgb(92, 15, 139); \n    color: #ffffff; \n    font-size: 12px; \n    font-weight: 700; \n    padding: 4px 10px; \n    border-radius: 0 12px 0 12px; \n    white-space: nowrap; \n    line-height: 1; \n    display: inline-flex; \n    align-items: center; \n    justify-content: center;\n    margin-left: 2px;\n    flex-shrink: 0;\n}\n\n@media (min-width: 768px) {\n    .product-pricing { gap: 10px; overflow: visible; }\n    .product-pricing .new-p { font-size: 32px; }\n    .product-pricing .new-p span.currency { font-size: 26px; margin-right: 3px; }\n    .product-pricing .old-p { font-size: 18px; }\n    .product-pricing .save-amount { font-size: 17px; }\n    .product-pricing .discount-tag { font-size: 14px; padding: 5px 14px; border-radius: 0 16px 0 16px; }\n    .product-pricing .price-divider { height: 22px; margin: 0 4px; }\n}\n.product-short-desc { font-size: 15px; color: #334155; line-height: 1.6; margin-bottom: 2rem; }\n\n/* --- Variants & Actions --- */\n.variant-label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #000000; margin-bottom: 8px; display: block; letter-spacing: 0.5px; }\n.size-options { display: flex; gap: 10px; margin-bottom: 2rem; }\n.size-btn { padding: 8px 16px; border: 1px solid #e5e7eb; background: transparent; font-size: 13px; font-weight: 700; color: #000000; cursor: pointer; }\n.size-btn.active { background: #000000; color: #ffffff; border-color: #000000; }\n.action-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 15px; align-items: stretch; }\n.qty-selector { display: flex; border: 1px solid #e5e7eb; width: 120px; height: 48px; flex-shrink: 0; }\n.qty-btn { width: 35px; background: #f8fafc; border: none; font-size: 18px; cursor: pointer; color: #000; transition: 0.2s; }\n.qty-btn:hover { background: #e2e8f0; }\n.qty-input { width: 50px; text-align: center; border: none; font-size: 16px; font-weight: 700; color: #000; outline: none; }\n.btn-add-cart { flex-grow: 1; min-width: 200px; height: 48px; background: transparent; border: 2px solid #000000; color: #000000; font-weight: 800; font-size: 15px; cursor: pointer; transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px; }\n.btn-add-cart:hover { background: #000000; color: #ffffff; }\n.buy-action-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; margin-bottom: 1.5rem; }\n.btn-wa-contact { width: 100%; height: 48px; background: #25D366; color: #ffffff; border: none; font-weight: 800; font-size: 14px; cursor: pointer; transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; gap: 6px; border-radius: 4px; white-space: nowrap; }\n.btn-buy-now { width: 100%; height: 48px; background: #0f172a; color: #ffffff; border: none; font-weight: 800; font-size: 15px; cursor: pointer; transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; border-radius: 4px; white-space: nowrap; box-shadow: 0 4px 12px rgba(15,23,42,0.15); letter-spacing: 0.5px; }\n.btn-wa-contact:hover { background: #16a34a; }\n.btn-buy-now:hover { background: #000000; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.2); }\n\n.fomo-offer-box { background: #f8fafc; border: 1px solid #e2e8f0; padding: 16px 12px; border-radius: 4px; margin-bottom: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }\n.fomo-offer-text { font-size: 14px; color: #0f172a; font-weight: 800; display: flex; align-items: center; gap: 6px; line-height: 1.4; text-align: center; justify-content: center; letter-spacing: 0.5px; }\n.fomo-timer-display { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; width: 100%; }\n.fomo-time-block { background: #ffffff; border: 1px solid #cbd5e1; color: #64748b; font-weight: 700; font-size: 11px; padding: 6px 10px; border-radius: 4px; display: flex; align-items: center; gap: 4px; letter-spacing: 0.5px; white-space: nowrap; text-transform: uppercase; }\n.fomo-time-block b { font-weight: 800; font-size: 14px; color: #0f172a; }\n\n/* Live Viewers & Stock Box (Responsive 1-Line) */\n.live-stock-wrapper { display: flex; align-items: center; justify-content: flex-start; gap: 4px; margin-top: -5px; margin-bottom: 20px; flex-wrap: nowrap; font-size: 11px; font-weight: 600; color: #0f172a; overflow: hidden; white-space: nowrap; width: 100%; letter-spacing: -0.2px; }\n.live-viewers-plain { display: flex; align-items: center; gap: 3px; }\n.live-viewers-plain .blink-icon { animation: blinker 1.5s linear infinite; color: #ef4444; font-size: 12px; }\n.live-viewers-plain strong { color: #dc2626; font-weight: 800; font-size: 12.5px; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); display: inline-block; min-width: 16px; text-align: center; }\n.live-viewers-plain strong.pop { transform: scale(1.3) translateY(-1px); color: #991b1b; }\n.stock-left-plain { display: flex; align-items: center; gap: 3px; }\n.stock-left-plain strong { color: #ff3366; font-weight: 800; font-size: 12.5px; }\n@keyframes blinker { 50% { opacity: 0.2; } }\n\n@media (min-width: 640px) {\n    .live-stock-wrapper { gap: 10px; font-size: 14.5px; letter-spacing: normal; }\n    .live-viewers-plain { gap: 6px; }\n    .live-viewers-plain .blink-icon { font-size: 15px; }\n    .live-viewers-plain strong { font-size: 16px; min-width: 22px; }\n    .stock-left-plain { gap: 6px; }\n    .stock-left-plain strong { font-size: 16px; }\n}\n\n@media (min-width: 640px) {\n    .fomo-offer-box { padding: 20px 16px; }\n    .fomo-offer-text { font-size: 15px; }\n    .fomo-time-block { font-size: 12px; padding: 6px 12px; }\n    .fomo-time-block b { font-size: 15px; }\n    .buy-action-grid { grid-template-columns: 1fr 2fr; gap: 14px; }\n    .btn-wa-contact { font-size: 15px; gap: 8px; }\n    .btn-buy-now { font-size: 16px; }\n}\n.stock-alert { background: #f8fafc; border: 1px solid #e5e7eb; padding: 1rem; font-size: 13px; color: #334155; font-weight: 700; }\n\n/* --- Review Static UI (Exact Play Store Style, Full Width) --- */\n.review-static-ui { border-top: 1px solid #e5e7eb; padding-top: 1.5rem; margin-top: 1rem; margin-bottom: 0.5rem; display: flex; flex-direction: column; width: 100%; }\n.review-header { margin-bottom: 1rem; width: 100%; display: flex; justify-content: space-between; align-items: center; flex-wrap: nowrap; gap: 10px; }\n.review-header h3 { font-size: 20px !important; font-weight: 800; color: #000; margin: 0; white-space: nowrap; }\n\n/* Minimalist Write Review Button */\n.write-review-btn { background: transparent; border: 1px solid #000; color: #000; font-weight: 700; font-size: 13px; padding: 6px 16px; border-radius: 2px; cursor: pointer; transition: all 0.2s ease; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.5px; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-family: inherit; }\n.write-review-btn:hover { background: #000; color: #fff; }\n\n/* Review Iframe Modal CSS */\n.review-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 999999; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: 0.3s ease; }\n.review-modal-overlay.show { opacity: 1; visibility: visible; }\n.review-modal-content { background: #fff; width: 92%; max-width: 550px; border-radius: 4px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); transform: translateY(20px); transition: 0.3s ease; overflow: hidden; display: flex; flex-direction: column; }\n.review-modal-overlay.show .review-modal-content { transform: translateY(0); }\n.review-modal-header { padding: 15px 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; background: #fafafa; }\n.review-modal-header h4 { margin: 0; font-size: 16px; font-weight: 800; color: #000; text-transform: uppercase; letter-spacing: 0.5px; }\n.close-modal-btn { background: none; border: none; font-size: 20px; cursor: pointer; color: #666; transition: 0.2s; padding: 0; line-height: 1; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; }\n.close-modal-btn:hover { color: #e60000; }\n.review-iframe-container { padding: 0; width: 100%; height: 320px; background: #fff; }\n.review-iframe-container iframe { width: 100%; height: 100%; border: none; }\n.review-score-area { display: flex; gap: 3rem; align-items: flex-start; width: 100%; flex-wrap: nowrap; }\n@media (max-width: 640px) { .review-score-area { gap: 1.5rem; } }\n.review-stars-col { display: flex; flex-direction: column; min-width: 100px; flex-shrink: 0; }\n.review-score-big { font-size: 60px; font-weight: 700; color: #000; line-height: 1; letter-spacing: -2px; }\n.review-stars-col .stars-wrap { color:#fbbf24; font-size:15px; margin-top:8px; display:flex; gap:2px; }\n.review-stars-col .rev-count { font-size:12px; color:#64748b; margin-top:6px; }\n.progress-bars-area { flex-grow: 1; width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }\n.bar-row { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 700; color: #000; line-height: 1; }\n.bar-track { flex-grow: 1; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; width: 100%; }\n.bar-fill { height: 100%; background: #fbbf24; border-radius: 4px; }\n\n/* --- Tabs Area --- */\n.product-tabs-section { width: 100%; border-top: none; padding-top: 0.5rem; margin-top: 0; }\n.tab-headers { display: flex; gap: 2rem; border-bottom: 1px solid #e5e7eb; margin-bottom: 2rem; }\n.tab-head { font-size: 16px; font-weight: 800; color: #94a3b8; padding-bottom: 12px; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.2s; }\n.tab-head.active { color: #000000; border-bottom-color: #000000; }\n.tab-body { display: none; }\n.tab-body.active { display: block; animation: fadeIn 0.3s ease; }\n.tab-body p, .tab-body ul { margin-bottom: 15px; color: #334155; font-size: 16px; line-height: 1.7; }\n/* Clean up native blogger comments & Hide Comment Form */\n#tab-reviews .comments-section-area { margin-top: 0 !important; border-top: none !important; padding-top: 0 !important; }\n#tab-reviews .comments-title { display: none; }\n.comments .footer.w-full { display: none !important; } /* Hides Review Comment Box */\n\n/* =========================================\n   NEW E-COMMERCE PRODUCT GRID (NATIVE)\n========================================= */\n/* Grid Layout: Mobile 2, PC 6 */\n.eco-grid-layout {\n    display: grid;\n    grid-template-columns: repeat(2, 1fr); /* মোবাইলে ২টি */\n    gap: 8px; /* মোবাইলে একদম কম গ্যাপ */\n    width: 100%;\n}\n@media (min-width: 640px) {\n    .eco-grid-layout {\n        grid-template-columns: repeat(4, 1fr); /* ট্যাবলেটে ৪টি */\n        gap: 12px;\n    }\n}\n@media (min-width: 1024px) {\n    .eco-grid-layout {\n        grid-template-columns: repeat(6, 1fr); /* পিসিতে ৬টি */\n        gap: 14px;\n    }\n}\n\n/* Card Design Matching Your Image (Minimal Premium with 2px Radius) */\n.eco-product-card {\n    background: #ffffff;\n    border: 1px solid #f0f0f0;\n    display: flex;\n    flex-direction: column;\n    position: relative;\n    transition: box-shadow 0.2s ease;\n    border-radius: 2px;\n    overflow: hidden;\n}\n.eco-product-card:hover {\n    box-shadow: 0 4px 10px rgba(0,0,0,0.06);\n}\n.eco-img-wrap {\n    position: relative;\n    width: 100%;\n    aspect-ratio: 1 / 1; /* স্কয়ার সাইজ ছবি */\n    background-color: #f4f6f8; /* হালকা ব্যাকগ্রাউন্ড */\n    overflow: hidden;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    border-radius: 3px 3px 0 0;\n}\n.eco-img-wrap img {\n    width: 100%;\n    height: 100%;\n    object-fit: contain; /* ছবি ক্রপ হবে না, পুরোটা ফ্রেমের ভেতর ফিট থাকবে */\n}\n\n/* Tags & Wishlist Icon */\n.eco-badge {\n    position: absolute;\n    top: 8px;\n    left: 8px;\n    font-size: 10px;\n    font-weight: 800;\n    padding: 3px 6px;\n    color: #fff;\n    text-transform: uppercase;\n    letter-spacing: 0.5px;\n    border-radius: 2px;\n}\n.eco-sale { background-color: #f05c5c; }\n.eco-hot { background-color: #222222; }\n.eco-wishlist {\n    position: absolute;\n    top: 12px;\n    right: 12px;\n    color: #cbd5e1;\n    font-size: 24px;\n    cursor: pointer;\n    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.27), color 0.3s;\n    z-index: 10;\n    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15)); /* ছবির উপর আইকনটি স্পষ্ট বোঝাতে শ্যাডো */\n}\n.eco-wishlist:hover { color: #ef4444; transform: scale(1.15); }\n.eco-wishlist.active { color: #ef4444; filter: none; }\n\n/* Wishlist Drawer CSS */\n.wishlist-drawer { position: fixed; top: 0; right: -400px; width: 100%; max-width: 380px; height: 100%; background: #fff; z-index: 999999; transition: right 0.3s ease; display: flex; flex-direction: column; box-shadow: -5px 0 15px rgba(0,0,0,0.1); }\n.wishlist-drawer.open { right: 0; }\n.wishlist-item-mini { display: flex; gap: 15px; border-bottom: 1px solid #e5e7eb; padding-bottom: 15px; margin-bottom: 15px; }\n.wishlist-item-mini img { width: 75px; height: 75px; aspect-ratio: 1 / 1; object-fit: cover; background: #f4f6f8; border: 1px solid #e5e7eb; border-radius: 4px; }\n\n/* Content Area */\n.eco-info {\n    padding: 10px;\n    display: flex;\n    flex-direction: column;\n    gap: 6px;\n}\n.eco-title {\n    font-size: 13px;\n    color: #222;\n    line-height: 1.4;\n    font-weight: 600;\n    display: -webkit-box;\n    -webkit-line-clamp: 2;\n    -webkit-box-orient: vertical;\n    overflow: hidden;\n    text-align: left;\n    margin: 0;\n    height: 36px; /* টাইটেল ২ লাইন সমান রাখার জন্য */\n}\n.eco-pricing-row {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n}\n.eco-price-new {\n    font-size: 16px;\n    font-weight: 800;\n    color: #111;\n}\n.eco-price-old {\n    font-size: 12px;\n    font-weight: 500;\n    color: #a0a0a0;\n    text-decoration: line-through;\n}\n.eco-rating-row {\n    display: flex;\n    align-items: center;\n    gap: 5px;\n    font-size: 11px;\n    color: #888;\n    margin-top: 2px;\n}\n.eco-stars {\n    color: #fbbc04; /* হলুদ রেটিং স্টার */\n    font-size: 10px;\n}\n\n/* ================= BUYKORI STYLE 3-STEP CHECKOUT (FULL PAGE VIEW) ================= */\n.chk-overlay { position: fixed; inset: 0; background: #f1f5f9; z-index: 9999999; display: none; overflow-y: auto; padding: 0; align-items: flex-start; justify-content: center; }\n.chk-overlay.show { display: flex; animation: fadeIn 0.3s ease; }\n\n/* Desktop Split Screen Container */\n.chk-container { background: #fff; width: 100%; max-width: 960px; box-shadow: none; border: 1px solid #e2e8f0; margin: 0 auto; min-height: 100vh; position: relative; overflow: hidden; display: flex; flex-direction: column; }\n\n/* SweetAlert Z-Index Fix (Error Popup on Top) */\n.swal2-container { z-index: 99999999 !important; }\n\n/* SweetAlert Z-Index Fix (Error Popup on Top) */\n.swal2-container { z-index: 99999999 !important; }\n@media (min-width: 992px) {\n    .chk-overlay { padding: 40px 10px; }\n    .chk-container { border-radius: 12px; min-height: auto; }\n}\n\n/* Zoom Problem Fix (iOS) & Input Styling */\n.chk-input-group input, .eco-promo-wrap input, .chk-input-group textarea {\n    font-size: 16px !important; /* Prevents auto-zoom on mobile */\n    touch-action: manipulation;\n}\n\n/* TrxID Helper Expand Box */\n.trx-helper-box { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, margin-top 0.4s ease, opacity 0.4s ease; opacity: 0; border: none; padding: 0; }\n.trx-helper-box.show { max-height: 500px; margin-top: 12px; opacity: 1; border: 1px dashed #cbd5e1; border-radius: 6px; padding: 4px; background: #f8fafc; }\n.trx-helper-box img { width: 100%; border-radius: 4px; display: block; object-fit: contain; }\n\n/* Header modifications for Page-like feel */\n.chk-header { padding: 16px 20px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; background: #fff; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }\n.chk-close { background: #f1f5f9; border: none; font-size: 14px; font-weight: 700; color: #475569; cursor: pointer; padding: 8px 16px; border-radius: 50px; transition: 0.2s; display: flex; align-items: center; gap: 6px; }\n.chk-close:hover { background: #e2e8f0; color: #0f172a; }\n.chk-step-centered { max-width: 500px; margin: 0 auto; } /* For Step 2 & 3 */\n\n.chk-header { padding: 18px 24px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; background: #fff; }\n.chk-header h3 { font-size: 20px; font-weight: 800; color: #0f172a; margin: 0; display: flex; align-items: center; gap: 10px; }\n.chk-header h3 .step-num { width: 28px; height: 28px; background: #0f172a; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }\n.chk-close { background: none; border: none; font-size: 20px; color: #94a3b8; cursor: pointer; transition: 0.2s; }\n.chk-close:hover { color: #dc2626; }\n.chk-step { display: none; padding: 24px; }\n.chk-step.active { display: block; animation: slideUp 0.3s ease; }\n\n/* Split Layout */\n.chk-split { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }\n.chk-left { width: 100%; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; background: #fff; }\n.chk-right { width: 100%; border: 1px solid #e2e8f0; border-radius: 6px; padding: 20px; background: #fff; }\n@media (min-width: 768px) {\n    .chk-split { flex-direction: row; }\n    .chk-left { width: 55%; }\n    .chk-right { width: 45%; }\n}\n\n/* Product Item Layout */\n.chk-item-row { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }\n.chk-item-img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; border: 1px solid #e2e8f0; }\n.chk-item-info { flex: 1; min-width: 0; }\n.chk-item-title { font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 4px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.chk-item-price { font-size: 18px; font-weight: 800; color: #000; }\n.chk-qty-wrap { display: flex; align-items: center; border: 1px solid #cbd5e1; border-radius: 4px; overflow: hidden; height: 32px; width: 90px; }\n.chk-qty-btn { width: 30px; background: #f8fafc; border: none; font-weight: bold; cursor: pointer; color: #334155; }\n.chk-qty-input { width: 30px; text-align: center; border: none; font-weight: bold; font-size: 14px; pointer-events: none; background: #fff; padding: 0; }\n\n/* Cross Sell */\n.cross-sell-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 15px; margin-bottom: 20px; }\n.cs-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; font-size: 14px; color: #0f172a; }\n.cs-header i.fa-chevron-down { transition: transform 0.3s; }\n.cs-header.open i.fa-chevron-down { transform: rotate(180deg); }\n.cs-content { display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; max-height: 200px; overflow-y: auto; }\n.cs-content.show { display: flex; flex-direction: column; gap: 10px; }\n.cs-item { display: flex; align-items: center; gap: 10px; border: 1px solid #e2e8f0; padding: 8px; border-radius: 4px; cursor: pointer; background: #fff; transition: 0.2s; position: relative; }\n.cs-item.selected { border-color: #1d4ed8; background: #eff6ff; }\n.cs-item img { width: 40px; height: 40px; border-radius: 4px; object-fit: cover; }\n.cs-item-info { flex: 1; }\n.cs-item-title { font-size: 13px; font-weight: 700; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }\n.cs-item-price { font-size: 13px; font-weight: 800; color: #000; }\n.cs-check { width: 20px; height: 20px; border: 1px solid #cbd5e1; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: transparent; transition: 0.2s; }\n.cs-item.selected .cs-check { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }\n\n/* Breakdowns & Promo */\n.chk-breakdown { font-size: 14px; color: #475569; margin-bottom: 15px; line-height: 1.8; }\n.chk-bd-row { display: flex; justify-content: space-between; }\n.chk-promo-btn { font-size: 14px; font-weight: 700; color: #475569; cursor: pointer; background: none; border: none; display: flex; align-items: center; gap: 6px; padding: 10px 0; border-top: 1px solid #f1f5f9; width: 100%; }\n.eco-promo-wrap { display: none; gap: 8px; margin-top: 5px; }\n.eco-promo-wrap.show { display: flex; }\n.eco-promo-wrap input { flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; text-transform: uppercase; font-weight: 700; outline: none; }\n.eco-promo-wrap button { background: #0f172a; color: #fff; border: none; padding: 0 16px; border-radius: 4px; font-weight: 700; cursor: pointer; }\n.chk-total-row { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #e2e8f0; padding-top: 15px; margin-top: 10px; }\n.chk-total-lbl { font-size: 18px; font-weight: 700; color: #0f172a; }\n.chk-total-val { font-size: 28px; font-weight: 900; color: #0f172a; }\n\n/* Right Form */\n.chk-form-title { font-size: 16px; font-weight: 800; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 15px; color: #0f172a; }\n.chk-input-group { margin-bottom: 16px; text-align: left; }\n.chk-input-group label { display: block; font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 6px; }\n.chk-input-group input { width: 100%; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; outline: none; transition: 0.2s; background: #f8fafc; font-weight: 600; }\n.chk-input-group input:focus { border-color: #1d4ed8; background: #fff; }\n.chk-btn { width: 100%; background: #0f172a; color: #fff; padding: 16px; border: none; border-radius: 6px; font-size: 16px; font-weight: 800; cursor: pointer; transition: 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px; }\n.chk-btn:hover { background: #1e40af; }\n.chk-btn:disabled { opacity: 0.7; cursor: not-allowed; }\n.chk-btn-sec { width: 100%; background: transparent; color: #64748b; padding: 14px; border: none; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 10px; text-transform: uppercase; }\n.chk-btn-sec:hover { color: #1d4ed8; }\n\n/* Step 2: Payment Gateway NO WRAP */\n.pay-methods { display: flex; flex-wrap: nowrap; gap: 12px; overflow-x: auto; margin-bottom: 24px; padding-bottom: 5px; scrollbar-width: none; }\n.pay-methods::-webkit-scrollbar { display: none; }\n.pay-option { flex: 1 0 calc(33.33% - 8px); min-width: 110px; border: 2px dashed #cbd5e1; border-radius: 8px; padding: 16px 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; background: #fff; }\n.pay-option:hover, .pay-option.selected { border-color: #0f172a; background: #f8fafc; }\n.pay-option img { height: 35px; object-fit: contain; }\n.pay-option span { font-size: 14px; font-weight: 700; color: #334155; }\n\n/* Checkout Responsive Fixes */\n@media (max-width: 768px) {\n    .chk-container { max-width: 95%; border-radius: 12px; margin-top: 10px; margin-bottom: 10px; }\n    .chk-header { padding: 15px 16px; }\n    .chk-step { padding: 16px; }\n    .chk-left, .chk-right { padding: 16px; border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 10px; }\n    .chk-split { gap: 10px; }\n    .pay-methods { gap: 8px; }\n    .pay-option { padding: 12px 8px; min-width: 100px; }\n    .gw-instruction { padding: 12px; }\n    .gw-copy-box { padding: 8px 12px; }\n}\n\n/* TrxID Helper Expand Box */\n.trx-helper-box { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, margin-top 0.4s ease, opacity 0.4s ease; opacity: 0; }\n.trx-helper-box.show { max-height: 400px; margin-top: 10px; opacity: 1; border: 1px dashed #cbd5e1; border-radius: 6px; padding: 4px; background: #f8fafc; }\n.trx-helper-box img { width: 100%; border-radius: 4px; display: block; }\n\n/* Exit Intent / FOMO Popup */\n.fomo-overlay { position: fixed; inset: 0; z-index: 99999999; display: none; align-items: center; justify-content: center; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(5px); opacity: 0; transition: 0.3s; }\n.fomo-overlay.show { display: flex; opacity: 1; }\n.fomo-content { background: #fff; border: 3px solid #ef4444; border-radius: 12px; padding: 32px 24px; max-width: 400px; width: 92%; text-align: center; transform: scale(0.95); transition: 0.3s; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }\n.fomo-overlay.show .fomo-content { transform: scale(1); }\n.fomo-icon { width: 72px; height: 72px; background: #fef2f2; color: #ef4444; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 20px auto; animation: pulse 2s infinite; }\n.fomo-title { font-size: 24px; font-weight: 900; color: #0f172a; margin-bottom: 12px; }\n.fomo-desc { font-size: 15px; color: #475569; margin-bottom: 24px; line-height: 1.6; font-weight: 500; }\n.fomo-actions { display: flex; flex-direction: column; gap: 12px; }\n.fomo-btn-stay { background: linear-gradient(135deg, #10b981, #059669); color: #fff; font-weight: 800; padding: 14px; border-radius: 6px; border: none; font-size: 16px; cursor: pointer; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }\n.fomo-btn-stay:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(16, 185, 129, 0.4); }\n.fomo-btn-leave { background: transparent; border: 1px solid #cbd5e1; color: #64748b; font-weight: 700; padding: 12px; border-radius: 6px; font-size: 14px; cursor: pointer; transition: 0.2s; }\n.fomo-btn-leave:hover { background: #f8fafc; color: #0f172a; border-color: #94a3b8; }\n\n/* Step 3: Timer & Gateway Validation */\n.eco-timer-box { background: rgba(255,255,255,0.7); backdrop-filter: blur(5px); border: 1px solid rgba(220,38,38,0.3); padding: 16px; border-radius: 12px; text-align: center; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }\n.eco-timer-box p { margin: 0 0 10px 0; font-size: 13px; font-weight: 800; color: #dc2626; text-transform: uppercase; }\n.eco-timer-display { display: flex; justify-content: center; align-items: center; gap: 10px; }\n.timer-block { background: rgba(220,38,38,0.1); color: #dc2626; border: 1px solid rgba(220,38,38,0.5); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; border-radius: 8px; font-family: monospace; }\n.timer-colon { font-size: 20px; font-weight: 900; color: #94a3b8; }\n\n.gw-instruction { background: #f0f9ff; border: 1px solid #bae6fd; padding: 16px; border-radius: 8px; margin-bottom: 20px; text-align: center; }\n.gw-instruction p { margin: 0 0 12px 0; font-size: 13px; color: #0369a1; font-weight: 600; line-height: 1.5; }\n.gw-copy-box { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1.5px dashed #7dd3fc; padding: 10px 16px; border-radius: 6px; margin-bottom: 8px; }\n.gw-copy-box .lbl { font-size: 11px; font-weight: 800; color: #94a3b8; text-transform: uppercase; }\n.gw-copy-box .val { font-size: 20px; font-weight: 900; font-family: monospace; color: #0f172a; background: #f8fafc; padding: 2px 8px; border-radius: 4px; border: 1px solid #e2e8f0; }\n.gw-copy-btn { background: transparent; border: 1.5px dashed #0ea5e9; padding: 6px 16px; border-radius: 4px; font-size: 13px; font-weight: 800; cursor: pointer; color: #0ea5e9; transition: 0.2s; text-transform: uppercase; }\n.gw-copy-btn:hover { background: #e0f2fe; }\n\n/* Buykori Exact Receipt */\n.eco-receipt { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; text-align: left; position: relative; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); max-width: 360px; margin-left: auto; margin-right: auto; box-sizing: border-box; }\n.eco-receipt-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-35deg); font-size: 55px; font-weight: 900; color: rgba(0,0,0,0.03); z-index: 0; pointer-events: none; letter-spacing: 4px; white-space: nowrap; }\n.eco-receipt-header { border-bottom: 2px dashed #e2e8f0; padding-bottom: 16px; margin-bottom: 16px; text-align: center; position: relative; z-index: 1; }\n.eco-receipt-header h2 { font-size: 28px; font-weight: 900; margin: 0; color: #0f172a; letter-spacing: 2px; font-family: Arial, sans-serif; }\n.eco-receipt-header h2 span { color: #1d4ed8; }\n.eco-receipt-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; position: relative; z-index: 1; border-bottom: 1px solid #f1f5f9; padding-bottom: 6px; }\n.eco-receipt-row .lbl { color: #64748b; font-weight: 800; text-transform: uppercase; font-size: 11px; }\n.eco-receipt-row .val { color: #0f172a; font-weight: 800; text-align: right; }\n.eco-receipt-item { background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 8px; margin-top: 16px; position: relative; z-index: 1; }\n.eco-receipt-item-title { font-size: 14px; font-weight: 700; color: #334155; line-height: 1.4; margin-bottom: 8px; }\n.eco-receipt-item-total { display: flex; justify-content: space-between; border-top: 1px solid #e2e8f0; padding-top: 10px; margin-top: 10px; font-size: 18px; font-weight: 900; color: #1d4ed8; }\n\n@keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }\n@keyframes zoomIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }\n/* ==========================================================================\n   BUYKORI.COM — PURE WHITE MINIMAL PREMIUM UI + AUTO-LISTS + SKELETON ENGINE\n   Zero Shadow, Ultra-Fast Content-Visibility, Mobile & PC Responsive\n========================================================================== */\n:root {\n    --bk-brand: #B45309;\n    --bk-brand-hover: #92400E;\n    --bk-brand-light: #FEFCE8;\n    --bk-brand-border: #FDE047;\n    --bk-brand-accent: #EAB308;\n    --bk-gold-grad: linear-gradient(135deg, #FEF08A 0%, #FACC15 52%, #F59E0B 100%);\n    --bk-gold-grad-hover: linear-gradient(135deg, #FDE047 0%, #EAB308 55%, #D97706 100%);\n    --bk-gold-grad-soft: linear-gradient(135deg, #FFFDF5 0%, #FEF9C3 55%, #FEF3C7 100%);\n    --bk-crimson: #DC2626;\n    --bk-crimson-light: #FEF2F2;\n    --bk-crimson-border: #FECACA;\n    --bk-amber: #B45309;\n    --bk-amber-light: #FFFBEB;\n    --bk-amber-border: #FDE68A;\n    --bk-slate: #0F172A;\n    --bk-slate-card: #1E293B;\n    --bk-bg: #FFFFFF;\n    --bk-card: #FFFFFF;\n    --bk-subtle: #F8FAFC;\n    --bk-text: #0F172A;\n    --bk-body: #334155;\n    --bk-muted: #64748B;\n    --bk-border: #EAECEF;\n    --bk-border-strong: #D5DCE4;\n    --bk-hdr-h: 56px;\n    --bk-cat-h: 40px;\n    --bk-bnav-h: 56px;\n}\n\n*, *::before, *::after {\n    box-sizing: border-box !important;\n    box-shadow: none !important;\n}\n\nhtml, body {\n    max-width: 100vw !important;\n    overflow-x: clip !important;\n    margin: 0 !important;\n    background-color: #FFFFFF !important;\n    color: var(--bk-text) !important;\n}\n\nbody {\n    padding-top: calc(var(--bk-hdr-h) + var(--bk-cat-h) + 8px) !important;\n    padding-bottom: calc(var(--bk-bnav-h) + 16px) !important;\n}\n@media (min-width: 960px) {\n    body {\n        padding-top: calc(var(--bk-hdr-h) + var(--bk-cat-h) + 14px) !important;\n        padding-bottom: 0 !important;\n    }\n}\n\n.main-wrapper, #home-view, .single-post-wrapper {\n    background: #FFFFFF !important;\n}\n.container.max-w-1440 {\n    max-width: 1360px !important;\n    padding: 0 12px !important;\n}\n@media (min-width: 768px) {\n    .container.max-w-1440 { padding: 0 20px !important; }\n}\n\n/* ================= 1. UNIVERSAL SKELETON SHIMMER SYSTEM ================= */\n@keyframes bkShimmer {\n    0% { background-position: 200% 0; }\n    100% { background-position: -200% 0; }\n}\n\n.bk-skel,\n.eco-img-wrap:not(.img-loaded),\n.main-image-container:not(.img-loaded),\n.p-thumb:not(.img-loaded),\n.ad-loading-skeleton {\n    background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%) !important;\n    background-size: 200% 100% !important;\n    animation: bkShimmer 1.35s ease-in-out infinite !important;\n}\n\n.eco-img-wrap.img-loaded,\n.main-image-container.img-loaded,\n.p-thumb.img-loaded {\n    background: #FAFAFA !important;\n    animation: none !important;\n}\n\n/* Smooth Image Fade-In without hurting LCP */\n.eco-img-wrap img.bk-lazy-img {\n    opacity: 0;\n    transition: opacity 0.35s ease;\n}\n.eco-img-wrap.img-loaded img.bk-lazy-img,\n.eco-img-wrap img:not(.bk-lazy-img) {\n    opacity: 1;\n}\n\n/* Realistic Skeleton Card Markup (For Related Products & Dynamic Feeds) */\n.bk-skel-card {\n    background: #FFFFFF;\n    border: 1px solid var(--bk-border);\n    border-radius: 8px;\n    overflow: hidden;\n    display: flex;\n    flex-direction: column;\n}\n.bk-skel-img { width: 100%; aspect-ratio: 1 / 1; }\n.bk-skel-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; }\n.bk-skel-line { height: 12px; border-radius: 4px; width: 100%; }\n.bk-skel-line.short { width: 62%; }\n.bk-skel-line.price { height: 18px; width: 45%; margin-top: 4px; }\n\n/* ================= 2. PURE WHITE FIXED HEADER ================= */\n.bk-header {\n    position: fixed;\n    top: 0;\n    left: 0;\n    right: 0;\n    height: var(--bk-hdr-h);\n    background: #FFFFFF;\n    border-bottom: 1px solid var(--bk-border);\n    z-index: 1100;\n    width: 100%;\n}\n.bk-header-inner {\n    max-width: 1360px;\n    width: 100%;\n    height: 100%;\n    margin: 0 auto;\n    padding: 0 12px;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 10px;\n}\n@media (min-width: 768px) {\n    .bk-header-inner { padding: 0 20px; gap: 16px; }\n}\n\n.bk-hdr-left { display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-width: 0; }\n.bk-btn-sq {\n    position: relative;\n    width: 36px;\n    height: 36px;\n    border-radius: 6px;\n    border: 1px solid var(--bk-border);\n    background: #FFFFFF;\n    color: var(--bk-body);\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 15px;\n    flex-shrink: 0;\n    transition: border-color 0.15s, color 0.15s, background 0.15s;\n}\n.bk-btn-sq:hover { border-color: var(--bk-brand); color: var(--bk-brand); background: var(--bk-brand-light); }\n\n.bk-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; flex-shrink: 0; }\n.bk-emblem {\n    width: 32px;\n    height: 32px;\n    border-radius: 6px;\n    background: var(--bk-slate);\n    color: var(--bk-brand-accent);\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 14px;\n    flex-shrink: 0;\n}\n.bk-brand-text { display: flex; flex-direction: column; line-height: 1.1; }\n.bk-brand-name { font-size: 18px; font-weight: 800; color: var(--bk-text); letter-spacing: -0.025em; white-space: nowrap; }\n.bk-brand-sub { display: none !important; }\n\n/* PC Inline Search */\n.bk-pc-search { display: none; flex: 1; max-width: 500px; min-width: 0; }\n@media (min-width: 768px) { .bk-pc-search { display: block; } }\n.bk-pc-search form {\n    display: flex;\n    align-items: center;\n    width: 100%;\n    height: 36px;\n    background: #F8FAFC;\n    border: 1px solid var(--bk-border);\n    border-radius: 6px;\n    padding: 0 4px 0 12px;\n    transition: border-color 0.15s, background 0.15s;\n}\n.bk-pc-search form:focus-within { background: #FFFFFF; border-color: var(--bk-brand); }\n.bk-pc-search input { flex: 1; height: 100%; border: none; background: transparent; outline: none; font-size: 13.5px; padding: 0 8px; color: var(--bk-text); }\n.bk-pc-search button { height: 28px; padding: 0 14px; background: var(--bk-gold-grad); color: #1C1917; border: 1px solid #FACC15; border-radius: 4px; font-size: 12px; font-weight: 800; flex-shrink: 0; }\n.bk-pc-search button:hover { background: var(--bk-gold-grad-hover); }\n\n/* Right Actions */\n.bk-hdr-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }\n.bk-mob-search-btn { display: inline-flex; }\n@media (min-width: 768px) { .bk-mob-search-btn { display: none; } }\n\n.bk-pc-pill {\n    display: none;\n    align-items: center;\n    gap: 5px;\n    height: 36px;\n    padding: 0 12px;\n    border-radius: 6px;\n    font-size: 12px;\n    font-weight: 600;\n    border: 1px solid var(--bk-border);\n    background: #FFFFFF;\n    color: var(--bk-body);\n    white-space: nowrap;\n}\n.bk-pc-pill:hover { border-color: var(--bk-brand); color: var(--bk-brand); background: var(--bk-brand-light); }\n@media (min-width: 960px) { .bk-pc-pill { display: inline-flex; } }\n\n.bk-cart-pill {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: 5px;\n    height: 36px;\n    padding: 0 12px;\n    background: var(--bk-gold-grad-soft);\n    border: 1px solid var(--bk-brand-border);\n    border-radius: 6px;\n    color: #78350F;\n    font-size: 12.5px;\n    font-weight: 800;\n    white-space: nowrap;\n    flex-shrink: 0;\n}\n.bk-cart-pill:hover { background: var(--bk-gold-grad); color: #1C1917; }\n.bk-badge-num {\n    position: absolute;\n    top: -4px;\n    right: -4px;\n    min-width: 16px;\n    height: 16px;\n    padding: 0 3px;\n    border-radius: 99px;\n    background: var(--bk-crimson);\n    color: #fff;\n    font-size: 9.5px;\n    font-weight: 700;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.bk-header .custom-lang-dropdown { padding: 0; position: relative; height: 36px; display: flex; align-items: center; }\n.bk-header .lang-menu { top: 44px; right: 0; border: 1px solid var(--bk-border-strong); border-radius: 8px; z-index: 1200; }\n\n/* Mobile Search Drawer */\n.bk-mob-search-drawer {\n    position: fixed;\n    top: var(--bk-hdr-h);\n    left: 0;\n    right: 0;\n    background: #FFFFFF;\n    border-bottom: 1.5px solid var(--bk-brand);\n    padding: 8px 12px;\n    z-index: 1150;\n    display: none;\n}\n.bk-mob-search-drawer.show-mobile { display: block !important; }\n.bk-mob-search-drawer form { display: flex; align-items: center; gap: 6px; width: 100%; }\n.bk-mob-search-drawer input {\n    flex: 1;\n    height: 36px;\n    padding: 0 10px;\n    background: #F8FAFC;\n    border: 1px solid var(--bk-border-strong);\n    border-radius: 6px;\n    font-size: 16px;\n    outline: none;\n}\n.bk-mob-search-drawer input:focus { border-color: var(--bk-brand); background: #FFFFFF; }\n.bk-mob-search-drawer .bk-ms-submit { height: 36px; padding: 0 14px; background: var(--bk-brand); color: #fff; border: none; border-radius: 6px; font-size: 13px; font-weight: 700; }\n\n/* ================= 3. CLEAN WHITE CATEGORY BAR (ULTRA MINIMAL) ================= */\n.bk-catbar {\n    position: fixed;\n    top: var(--bk-hdr-h);\n    left: 0;\n    right: 0;\n    height: var(--bk-cat-h);\n    background: #FFFFFF;\n    color: var(--bk-body);\n    border-bottom: 1px solid var(--bk-border);\n    z-index: 1080;\n}\n.bk-catbar-inner {\n    max-width: 1360px;\n    width: 100%;\n    height: 100%;\n    margin: 0 auto;\n    padding: 0 10px;\n    display: flex;\n    align-items: center;\n    gap: 6px;\n}\n@media (min-width: 768px) { .bk-catbar-inner { padding: 0 20px; } }\n\n.bk-cat-arrow {\n    width: 26px;\n    height: 26px;\n    border-radius: 50%;\n    background: #FFFFFF;\n    border: 1px solid var(--bk-border);\n    color: var(--bk-body);\n    display: none;\n    align-items: center;\n    justify-content: center;\n    font-size: 11px;\n    flex-shrink: 0;\n}\n.bk-cat-arrow:hover { border-color: var(--bk-brand); color: var(--bk-brand); background: var(--bk-brand-light); }\n@media (min-width: 768px) { .bk-cat-arrow { display: inline-flex; } }\n\n.bk-catbar-track {\n    flex: 1;\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    overflow-x: auto;\n    scrollbar-width: none;\n    scroll-behavior: smooth;\n    min-width: 0;\n}\n.bk-catbar-track::-webkit-scrollbar { display: none; }\n.bk-cat-pill {\n    display: inline-flex;\n    align-items: center;\n    gap: 5px;\n    height: 28px;\n    padding: 0 12px;\n    border-radius: 99px;\n    font-size: 12px;\n    font-weight: 600;\n    color: var(--bk-body);\n    background: #F8FAFC;\n    border: 1px solid var(--bk-border);\n    white-space: nowrap;\n    flex-shrink: 0;\n    transition: all 0.15s;\n}\n.bk-cat-pill:hover { color: #78350F; border-color: var(--bk-brand-border); background: var(--bk-gold-grad-soft); }\n.bk-cat-pill.active { background: var(--bk-gold-grad); color: #1C1917; border-color: #EAB308; font-weight: 800; }\n\n/* Slide-Out Drawer */\n.mobile-menu-header {\n    background: #FFFFFF !important;\n    color: var(--bk-text) !important;\n    border-bottom: 1px solid var(--bk-border) !important;\n    padding: 14px 16px !important;\n}\n.mobile-menu-header h2 { color: var(--bk-text) !important; font-size: 19px !important; margin: 0 !important; }\n.mobile-menu-header h2 span { color: var(--bk-brand) !important; font-size: 13px !important; }\n.mobile-close-btn {\n    width: 30px;\n    height: 30px;\n    border-radius: 6px;\n    background: #F8FAFC !important;\n    border: 1px solid var(--bk-border) !important;\n    color: var(--bk-body) !important;\n    font-size: 13px !important;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n/* ================= 4. PURE WHITE HERO STRIP, CATEGORY GRID & OFFER BAR ================= */\n.bk-hero-strip {\n    background: #FFFFFF;\n    border: 1px solid var(--bk-border);\n    border-radius: 10px;\n    padding: 14px 16px;\n    margin: 6px 0 14px 0;\n}\n.bk-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }\n.bk-badge {\n    display: inline-flex;\n    align-items: center;\n    gap: 5px;\n    height: 24px;\n    padding: 0 9px;\n    border-radius: 99px;\n    font-size: 11px;\n    font-weight: 700;\n    border: 1px solid transparent;\n    white-space: nowrap;\n}\n.bk-badge-brand { background: var(--bk-brand-light); color: var(--bk-brand); border-color: var(--bk-brand-border); }\n.bk-badge-neutral { background: #F8FAFC; color: var(--bk-body); border-color: var(--bk-border); }\n.bk-badge-amber { background: var(--bk-amber-light); color: var(--bk-amber); border-color: var(--bk-amber-border); }\n.bk-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--bk-brand-accent); display: inline-block; animation: pulse 1.5s infinite; }\n\n.bk-hero-main { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }\n.bk-hero-h1 { font-size: 17px; font-weight: 800; color: var(--bk-text); line-height: 1.35; margin: 0; letter-spacing: -0.015em; }\n@media (min-width: 768px) { .bk-hero-h1 { font-size: 20px; } }\n.bk-hero-sub { font-size: 12.5px; color: var(--bk-muted); margin-top: 3px; }\n\n.bk-hero-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 390px; }\n.bk-btn {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: 5px;\n    height: 34px;\n    padding: 0 12px;\n    border-radius: 6px;\n    font-size: 12px;\n    font-weight: 700;\n    border: 1px solid transparent;\n    white-space: nowrap;\n    cursor: pointer;\n    transition: all 0.15s;\n}\n.bk-btn-brand { background: var(--bk-brand); color: #fff; border-color: var(--bk-brand); }\n.bk-btn-brand:hover { background: var(--bk-brand-hover); }\n.bk-btn-wa { background: #16A34A; color: #fff; border-color: #16A34A; }\n.bk-btn-outline { background: #FFFFFF; color: var(--bk-body); border-color: var(--bk-border-strong); }\n.bk-btn-outline:hover { border-color: var(--bk-brand); color: var(--bk-brand); background: var(--bk-brand-light); }\n\n/* 11-Category Minimal Visual Matrix */\n.bk-cat-matrix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }\n@media (min-width: 640px) { .bk-cat-matrix { grid-template-columns: repeat(6, minmax(0, 1fr)); } }\n@media (min-width: 1100px) { .bk-cat-matrix { grid-template-columns: repeat(11, minmax(0, 1fr)); } }\n\n.bk-cat-box {\n    background: #FFFFFF;\n    border: 1px solid var(--bk-border);\n    border-radius: 8px;\n    padding: 10px 4px;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    gap: 6px;\n    text-align: center;\n    text-decoration: none;\n    transition: border-color 0.15s, background 0.15s;\n}\n.bk-cat-box:hover { border-color: var(--bk-brand); background: var(--bk-brand-light); }\n.bk-cat-ico {\n    width: 34px;\n    height: 34px;\n    border-radius: 50%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    border: 1px solid var(--bk-border);\n    background: #FFFFFF;\n    font-size: 14px;\n}\n.bk-cat-lbl { font-size: 11px; font-weight: 700; color: var(--bk-text); line-height: 1.25; }\n\n/* Minimal Coupon CTA Strip */\n.bk-offer-strip {\n    background: #FFFFFF;\n    border: 1px solid var(--bk-brand-border);\n    border-left: 4px solid var(--bk-brand);\n    border-radius: 8px;\n    padding: 12px 16px;\n    margin-bottom: 18px;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    flex-wrap: wrap;\n    gap: 10px;\n}\n.bk-offer-left { display: flex; align-items: center; gap: 10px; min-width: 0; }\n.bk-offer-ico {\n    width: 36px;\n    height: 36px;\n    border-radius: 8px;\n    background: var(--bk-brand-light);\n    color: var(--bk-brand);\n    border: 1px solid var(--bk-brand-border);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 15px;\n    flex-shrink: 0;\n}\n.bk-offer-title { font-size: 14px; font-weight: 800; color: var(--bk-text); margin: 0; }\n.bk-offer-desc { font-size: 12px; color: var(--bk-muted); margin: 2px 0 0 0; }\n\n/* Section Header */\n.bk-sec-head {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 8px;\n    margin-bottom: 12px;\n    padding-bottom: 8px;\n    border-bottom: 1px solid var(--bk-border);\n}\n.bk-sec-title { font-size: 16px; font-weight: 800; color: var(--bk-text); display: flex; align-items: center; gap: 7px; margin: 0; }\n\n/* ================= 5. PREMIUM PURE-WHITE PRODUCT CARDS (HIGH-SPEED RENDER) ================= */\n.eco-grid-layout {\n    display: grid !important;\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n    gap: 10px !important;\n}\n@media (min-width: 640px) { .eco-grid-layout { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px !important; } }\n@media (min-width: 960px) { .eco-grid-layout { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px !important; } }\n@media (min-width: 1220px) { .eco-grid-layout { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 14px !important; } }\n\n.eco-product-card {\n    background: #FFFFFF !important;\n    border: 1px solid var(--bk-border) !important;\n    border-radius: 10px !important;\n    overflow: hidden !important;\n    transition: border-color 0.15s ease !important;\n    content-visibility: auto;\n    contain-intrinsic-size: 1px 290px;\n}\n.eco-product-card:hover { border-color: var(--bk-brand) !important; }\n\n.eco-img-wrap {\n    aspect-ratio: 1 / 1 !important;\n    border-bottom: 1px solid #F1F5F9 !important;\n    border-radius: 0 !important;\n}\n.eco-img-wrap img { width: 100%; height: 100%; object-fit: cover !important; display: block; }\n\n.eco-wishlist {\n    top: 8px !important;\n    right: 8px !important;\n    width: 28px !important;\n    height: 28px !important;\n    border-radius: 6px !important;\n    background: rgba(255, 255, 255, 0.94) !important;\n    border: 1px solid var(--bk-border) !important;\n    font-size: 13px !important;\n    display: flex !important;\n    align-items: center !important;\n    justify-content: center !important;\n    color: var(--bk-muted) !important;\n    filter: none !important;\n}\n.eco-wishlist:hover, .eco-wishlist.active {\n    color: var(--bk-crimson) !important;\n    background: var(--bk-crimson-light) !important;\n    border-color: var(--bk-crimson-border) !important;\n}\n\n.eco-info { padding: 10px 12px 12px !important; gap: 6px !important; background: #FFFFFF !important; }\n.eco-title {\n    font-size: 13.5px !important;\n    font-weight: 600 !important;\n    color: var(--bk-text) !important;\n    line-height: 1.4 !important;\n    min-height: 38px !important;\n    height: auto !important;\n}\n.eco-title:hover { color: var(--bk-brand) !important; }\n\n.eco-pricing-row {\n    background: transparent !important;\n    border: none !important;\n    padding: 2px 0 0 0 !important;\n    display: flex;\n    align-items: baseline;\n    gap: 7px;\n}\n.eco-price-new { font-size: 16.5px !important; font-weight: 800 !important; color: var(--bk-brand) !important; }\n.eco-price-old { font-size: 12px !important; color: #94A3B8 !important; }\n.eco-rating-row { padding-top: 6px; border-top: 1px solid #F1F5F9; margin-top: 2px; }\n\n/* ================= 6. AUTO-DESIGNED LISTS, TABLES & TYPOGRAPHY IN DESCRIPTIONS ================= */\n.product-short-desc,\n#rendered-full-desc,\n#rendered-specs,\n.post-body-content {\n    color: var(--bk-body);\n    font-size: 15.5px;\n    line-height: 1.75;\n}\n\n/* Auto-Styled Unordered Lists (Clean Emerald Checkmark Cards) */\n.product-short-desc ul,\n#rendered-full-desc ul,\n#rendered-specs ul,\n.post-body-content ul {\n    list-style: none !important;\n    margin: 12px 0 18px 0 !important;\n    padding: 0 !important;\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n\n.product-short-desc ul li,\n#rendered-full-desc ul li,\n#rendered-specs ul li,\n.post-body-content ul li {\n    position: relative;\n    padding: 9px 12px 9px 38px !important;\n    margin: 0 !important;\n    background: #FFFFFF;\n    border: 1px solid var(--bk-border);\n    border-radius: 6px;\n    font-size: 14.5px;\n    line-height: 1.55;\n    color: var(--bk-text);\n}\n\n.product-short-desc ul li::before,\n#rendered-full-desc ul li::before,\n#rendered-specs ul li::before,\n.post-body-content ul li::before {\n    content: \"\\2713\";\n    position: absolute;\n    left: 11px;\n    top: 10px;\n    width: 19px;\n    height: 19px;\n    border-radius: 50%;\n    background: var(--bk-brand-light);\n    color: var(--bk-brand);\n    border: 1px solid var(--bk-brand-border);\n    font-size: 11px;\n    font-weight: 800;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    line-height: 1;\n}\n\n/* Compact style for Short Description bullets */\n.product-short-desc ul { gap: 6px; margin: 8px 0 14px 0 !important; }\n.product-short-desc ul li {\n    padding: 6px 10px 6px 34px !important;\n    background: #FAFAFA;\n    border-color: #F1F5F9;\n    font-size: 14px;\n}\n.product-short-desc ul li::before { left: 9px; top: 7px; width: 17px; height: 17px; font-size: 10px; }\n\n/* Auto-Styled Ordered Lists (Clean Numbered Badges) */\n.product-short-desc ol,\n#rendered-full-desc ol,\n#rendered-specs ol,\n.post-body-content ol {\n    list-style: none !important;\n    counter-reset: bk-list-counter;\n    margin: 12px 0 18px 0 !important;\n    padding: 0 !important;\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n\n.product-short-desc ol li,\n#rendered-full-desc ol li,\n#rendered-specs ol li,\n.post-body-content ol li {\n    counter-increment: bk-list-counter;\n    position: relative;\n    padding: 10px 12px 10px 42px !important;\n    margin: 0 !important;\n    background: #FFFFFF;\n    border: 1px solid var(--bk-border);\n    border-radius: 6px;\n    font-size: 14.5px;\n    line-height: 1.55;\n    color: var(--bk-text);\n}\n\n.product-short-desc ol li::before,\n#rendered-full-desc ol li::before,\n#rendered-specs ol li::before,\n.post-body-content ol li::before {\n    content: counter(bk-list-counter);\n    position: absolute;\n    left: 11px;\n    top: 10px;\n    width: 22px;\n    height: 22px;\n    border-radius: 6px;\n    background: var(--bk-slate);\n    color: #FFFFFF;\n    font-size: 11.5px;\n    font-weight: 800;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n/* Auto-Styled Spec Tables & Subheadings inside Description */\n#rendered-full-desc h2, #rendered-full-desc h3, #rendered-specs h2, #rendered-specs h3 {\n    font-size: 17px;\n    font-weight: 800;\n    color: var(--bk-text);\n    margin: 20px 0 10px 0;\n    padding-left: 10px;\n    border-left: 3px solid var(--bk-brand);\n    line-height: 1.3;\n}\n\n#rendered-full-desc table, #rendered-specs table, .post-body-content table {\n    width: 100% !important;\n    border-collapse: collapse;\n    border: 1px solid var(--bk-border);\n    border-radius: 8px;\n    overflow: hidden;\n    margin: 14px 0;\n    font-size: 14px;\n}\n#rendered-full-desc td, #rendered-full-desc th,\n#rendered-specs td, #rendered-specs th,\n.post-body-content td, .post-body-content th {\n    padding: 10px 12px;\n    border-bottom: 1px solid var(--bk-border);\n    text-align: left;\n}\n#rendered-full-desc th, #rendered-specs th, .post-body-content th {\n    background: #F8FAFC;\n    color: var(--bk-text);\n    font-weight: 700;\n}\n\n/* Sticky Product Gallery + Variants + Toast */\n@media (min-width: 992px) {\n    .product-gallery { top: 108px !important; }\n    .single-post-wrapper { max-width: 1360px !important; }\n}\n.size-options { flex-wrap: wrap !important; }\n.related-posts-bottom {\n    content-visibility: auto;\n    contain-intrinsic-size: 1px 400px;\n}\n.eco-toast {\n    position: fixed;\n    bottom: 70px;\n    left: 50%;\n    transform: translateX(-50%) translateY(40px);\n    background: #0F172A;\n    color: #FFFFFF;\n    padding: 10px 20px;\n    border-radius: 50px;\n    font-size: 13.5px;\n    font-weight: 700;\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    z-index: 9999999;\n    opacity: 0;\n    visibility: hidden;\n    transition: all 0.25s ease;\n    white-space: nowrap;\n}\n.eco-toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }\n\n/* ================= 7. CLEAN MINIMAL FOOTER (LIGHT/SLATE) ================= */\n.site-footer.bk-footer {\n    background: #FFFFFF !important;\n    color: var(--bk-muted) !important;\n    border-top: 1px solid var(--bk-border) !important;\n    margin-top: 32px !important;\n    padding: 28px 0 20px 0 !important;\n    font-size: 13px !important;\n}\n.bk-footer-cols {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    gap: 20px;\n    margin-bottom: 20px;\n}\n@media (min-width: 768px) {\n    .bk-footer-cols { grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr)); }\n}\n.bk-footer-h { font-size: 12.5px; font-weight: 800; color: var(--bk-text); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px; }\n.bk-footer-list { display: flex; flex-direction: column; gap: 7px; }\n.bk-footer-list a { color: var(--bk-muted); font-size: 13px; transition: color 0.15s; }\n.bk-footer-list a:hover { color: var(--bk-brand); }\n.bk-footer-copy {\n    padding-top: 14px;\n    border-top: 1px solid var(--bk-border);\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    flex-wrap: wrap;\n    gap: 8px;\n    font-size: 12px;\n    color: var(--bk-muted);\n}\n\n/* ================= 8. MOBILE 5-ITEM BOTTOM NAVIGATION ================= */\n.bk-mobile-bnav {\n    position: fixed;\n    bottom: 0;\n    left: 0;\n    right: 0;\n    height: var(--bk-bnav-h);\n    background: #FFFFFF;\n    border-top: 1px solid var(--bk-border);\n    display: grid;\n    grid-template-columns: repeat(5, minmax(0, 1fr));\n    z-index: 1090;\n}\n@media (min-width: 960px) { .bk-mobile-bnav { display: none !important; } }\nbody.is-product-page .bk-mobile-bnav { display: none !important; }\n.bk-bnav-btn {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    gap: 3px;\n    font-size: 10.5px;\n    font-weight: 600;\n    color: var(--bk-muted);\n    background: none;\n    border: none;\n    text-decoration: none;\n}\n.bk-bnav-btn i { font-size: 16px; }\n.bk-bnav-btn.active, .bk-bnav-btn:hover { color: var(--bk-brand); }\n\n/* ================= MINIMAL CLEANUP & AUTO-SLIDE IMAGE HERO ================= */\n/* অতিরিক্ত টেক্সট ও অপ্রয়োজনীয় ব্যাজ হাইড (প্রোডাক্ট ডিটেইলস পেজ বাদে) */\n.bk-offer-strip,\n.bk-hero-strip,\n.eco-rating-row,\n.bk-footer-cols p {\n    display: none !important;\n}\n\n.bk-emblem {\n    background: var(--bk-gold-grad) !important;\n    color: #1C1917 !important;\n    border: 1px solid #FACC15 !important;\n}\n\n.bk-btn-brand {\n    background: var(--bk-gold-grad) !important;\n    color: #1C1917 !important;\n    border-color: #EAB308 !important;\n    font-weight: 800 !important;\n}\n.bk-btn-brand:hover {\n    background: var(--bk-gold-grad-hover) !important;\n}\n\n/* Responsive Auto-Slide Image Hero Section */\n.bk-auto-hero {\n    position: relative;\n    width: 100%;\n    margin: 6px 0 16px 0;\n    border-radius: 12px;\n    overflow: hidden;\n    background: var(--bk-gold-grad-soft);\n    border: 1px solid var(--bk-brand-border);\n    aspect-ratio: 16 / 9;\n    user-select: none;\n}\n\n@media (min-width: 768px) {\n    .bk-auto-hero {\n        aspect-ratio: 21 / 8;\n        max-height: 380px;\n        margin: 8px 0 20px 0;\n    }\n}\n\n.bk-auto-slides {\n    position: relative;\n    width: 100%;\n    height: 100%;\n}\n\n.bk-auto-slide {\n    position: absolute;\n    inset: 0;\n    opacity: 0;\n    visibility: hidden;\n    transition: opacity 0.65s ease-in-out, visibility 0.65s ease-in-out;\n    display: block;\n}\n\n.bk-auto-slide.active {\n    opacity: 1;\n    visibility: visible;\n    z-index: 2;\n}\n\n.bk-auto-slide img {\n    width: 100%;\n    height: 100%;\n    object-fit: cover;\n    display: block;\n}\n\n/* Slider Arrows (PC Only for Ultra Clean Mobile) */\n.bk-hero-arrow {\n    position: absolute;\n    top: 50%;\n    transform: translateY(-50%);\n    z-index: 10;\n    width: 34px;\n    height: 34px;\n    border-radius: 50%;\n    background: rgba(255, 255, 255, 0.9);\n    border: 1px solid var(--bk-brand-border);\n    color: #1C1917;\n    display: none;\n    align-items: center;\n    justify-content: center;\n    font-size: 13px;\n    cursor: pointer;\n    opacity: 0;\n    transition: opacity 0.2s ease, background 0.2s ease;\n}\n\n@media (min-width: 768px) {\n    .bk-hero-arrow { display: flex; }\n    .bk-auto-hero:hover .bk-hero-arrow { opacity: 1; }\n}\n\n.bk-hero-arrow:hover {\n    background: var(--bk-gold-grad);\n}\n.bk-hero-prev { left: 12px; }\n.bk-hero-next { right: 12px; }\n\n/* Minimal Pill Dots */\n.bk-hero-dots {\n    position: absolute;\n    bottom: 10px;\n    left: 50%;\n    transform: translateX(-50%);\n    z-index: 10;\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    padding: 5px 10px;\n    border-radius: 99px;\n    background: rgba(15, 23, 42, 0.35);\n    backdrop-filter: blur(4px);\n}\n\n.bk-hero-dot {\n    width: 7px;\n    height: 7px;\n    border-radius: 99px;\n    border: none;\n    padding: 0;\n    background: rgba(255, 255, 255, 0.55);\n    cursor: pointer;\n    transition: all 0.25s ease;\n}\n\n.bk-hero-dot.active {\n    width: 22px;\n    background: var(--bk-gold-grad);\n}\n\n/* ১১টি ক্যাটাগরি বক্স ও আইকনে প্রিমিয়াম হলুদাভ লুক */\n.bk-cat-box:hover {\n    border-color: #EAB308 !important;\n    background: var(--bk-gold-grad-soft) !important;\n}\n.bk-cat-ico {\n    color: #92400E !important;\n    border-color: #FDE047 !important;\n    background: var(--bk-gold-grad-soft) !important;\n}\n\n/* ==========================================================================\n   PRODUCT DETAIL PAGE — ULTRA CLEAN, EYE-SOOTHING & THIN TYPOGRAPHY\n========================================================================== */\n.single-post-wrapper {\n    max-width: 1240px !important;\n    padding: 0 12px !important;\n    margin: 8px auto 2rem auto !important;\n}\n@media (min-width: 768px) {\n    .single-post-wrapper { padding: 0 20px !important; }\n}\n\n/* Breadcrumb & Top Spacing */\n.single-post-wrapper .breadcrumb {\n    font-size: 12.5px !important;\n    font-weight: 400 !important;\n    color: #64748B !important;\n    margin-bottom: 12px !important;\n    gap: 5px !important;\n}\n\n/* Main 2-Column Product Grid */\n.product-page-layout {\n    gap: 1.5rem !important;\n    margin-top: 0.5rem !important;\n    margin-bottom: 2.25rem !important;\n}\n@media (min-width: 992px) {\n    .product-page-layout {\n        gap: 2.75rem !important;\n        align-items: flex-start !important;\n    }\n    .product-gallery {\n        width: 44% !important;\n        top: 106px !important;\n    }\n}\n\n/* Soft Rounded Gallery & Thumbnails */\n.main-image-container {\n    border-radius: 12px !important;\n    border: 1px solid #EAECEF !important;\n    background: #FAFAFA !important;\n    margin-bottom: 10px !important;\n}\n.thumbnail-gallery {\n    gap: 8px !important;\n}\n.p-thumb {\n    border-radius: 8px !important;\n    border: 1px solid #EAECEF !important;\n    opacity: 0.6 !important;\n    transition: opacity 0.2s ease, border-color 0.2s ease !important;\n}\n.p-thumb.active-thumb,\n.p-thumb:hover {\n    opacity: 1 !important;\n    border-color: #EAB308 !important;\n}\n\n/* Eye-Soothing Thin Product Title & Rating */\n.product-title-eco {\n    font-size: 19px !important;\n    font-weight: 500 !important;\n    color: #1E293B !important;\n    line-height: 1.48 !important;\n    letter-spacing: -0.01em !important;\n    margin-bottom: 8px !important;\n}\n@media (min-width: 768px) {\n    .product-title-eco {\n        font-size: 24px !important;\n        line-height: 1.4 !important;\n    }\n}\n\n.product-reviews-mini {\n    font-size: 13px !important;\n    font-weight: 400 !important;\n    color: #64748B !important;\n    margin-bottom: 1.1rem !important;\n}\n\n/* Clean, Non-Glaring Pricing Row (Responsive Wrap on Small Phones) */\n.product-pricing {\n    display: flex !important;\n    flex-wrap: wrap !important;\n    align-items: center !important;\n    gap: 6px 10px !important;\n    margin-bottom: 1.2rem !important;\n    padding-bottom: 1.1rem !important;\n    border-bottom: 1px solid #F1F5F9 !important;\n    overflow: visible !important;\n    white-space: normal !important;\n}\n.product-pricing .new-p {\n    font-size: 24px !important;\n    font-weight: 600 !important;\n    color: #0F172A !important;\n    letter-spacing: -0.02em !important;\n}\n@media (min-width: 768px) {\n    .product-pricing .new-p { font-size: 29px !important; }\n}\n.product-pricing .new-p span.currency {\n    font-size: 18px !important;\n    font-weight: 400 !important;\n    color: #64748B !important;\n    margin-right: 3px !important;\n}\n.product-pricing .old-p {\n    font-size: 14.5px !important;\n    font-weight: 400 !important;\n    color: #94A3B8 !important;\n}\n.product-pricing .price-divider {\n    height: 16px !important;\n    background-color: #E2E8F0 !important;\n}\n.product-pricing .save-amount {\n    font-size: 12.5px !important;\n    font-weight: 500 !important;\n    color: #0D9488 !important;\n    background: #F0FDFA !important;\n    padding: 3px 8px !important;\n    border-radius: 6px !important;\n}\n.product-pricing .discount-tag {\n    background: #FEF9C3 !important;\n    color: #854D0E !important;\n    border: 1px solid #FDE047 !important;\n    font-size: 12px !important;\n    font-weight: 500 !important;\n    padding: 4px 10px !important;\n    border-radius: 6px !important;\n}\n\n/* Soft Short Description */\n.product-short-desc {\n    font-size: 14.5px !important;\n    font-weight: 400 !important;\n    color: #475569 !important;\n    line-height: 1.75 !important;\n    margin-bottom: 1.25rem !important;\n}\n\n/* Subtle Live Viewers & Stock Pill */\n.live-stock-wrapper {\n    background: #FAFAFA !important;\n    border: 1px solid #F1F5F9 !important;\n    border-radius: 8px !important;\n    padding: 8px 12px !important;\n    margin-top: 0 !important;\n    margin-bottom: 1.25rem !important;\n    font-size: 12.5px !important;\n    font-weight: 400 !important;\n    color: #475569 !important;\n    gap: 8px !important;\n    flex-wrap: wrap !important;\n    white-space: normal !important;\n}\n@media (min-width: 640px) {\n    .live-stock-wrapper { font-size: 13.5px !important; }\n}\n.live-viewers-plain strong,\n.stock-left-plain strong {\n    font-weight: 600 !important;\n    font-size: 13.5px !important;\n}\n\n/* Variants, Quantity & Action Buttons (1-Row Mobile Fit + Golden Theme) */\n.variant-label {\n    font-size: 12px !important;\n    font-weight: 500 !important;\n    color: #64748B !important;\n    letter-spacing: 0.03em !important;\n    margin-bottom: 8px !important;\n}\n.size-options {\n    gap: 8px !important;\n    margin-bottom: 1.25rem !important;\n}\n.size-btn {\n    padding: 7px 14px !important;\n    border: 1px solid #E2E8F0 !important;\n    border-radius: 8px !important;\n    font-size: 13px !important;\n    font-weight: 500 !important;\n    color: #334155 !important;\n    transition: all 0.15s ease !important;\n}\n.size-btn:hover {\n    border-color: #CBD5E1 !important;\n    background: #F8FAFC !important;\n}\n.size-btn.active {\n    background: var(--bk-gold-grad-soft, #FEFCE8) !important;\n    color: #78350F !important;\n    border-color: #EAB308 !important;\n    font-weight: 600 !important;\n}\n\n.action-row {\n    display: flex !important;\n    flex-wrap: nowrap !important;\n    gap: 10px !important;\n    margin-bottom: 10px !important;\n}\n.qty-selector {\n    width: 108px !important;\n    height: 44px !important;\n    border: 1px solid #E2E8F0 !important;\n    border-radius: 8px !important;\n    overflow: hidden !important;\n}\n.qty-btn {\n    width: 34px !important;\n    font-size: 16px !important;\n    font-weight: 400 !important;\n    color: #475569 !important;\n}\n.qty-input {\n    width: 40px !important;\n    font-size: 14.5px !important;\n    font-weight: 500 !important;\n    color: #1E293B !important;\n}\n.btn-add-cart {\n    min-width: 0 !important;\n    height: 44px !important;\n    border-radius: 8px !important;\n    border: 1px solid #CBD5E1 !important;\n    background: #FFFFFF !important;\n    color: #1E293B !important;\n    font-size: 14px !important;\n    font-weight: 500 !important;\n    letter-spacing: 0.01em !important;\n}\n.btn-add-cart:hover {\n    background: #FEFCE8 !important;\n    border-color: #EAB308 !important;\n    color: #78350F !important;\n}\n\n.buy-action-grid {\n    display: grid !important;\n    grid-template-columns: auto 1fr !important;\n    gap: 10px !important;\n    margin-bottom: 1.25rem !important;\n}\n@media (min-width: 640px) {\n    .buy-action-grid { grid-template-columns: 1fr 1.8fr !important; }\n}\n.btn-wa-contact {\n    height: 46px !important;\n    padding: 0 16px !important;\n    border-radius: 8px !important;\n    background: #F0FDF4 !important;\n    color: #15803D !important;\n    border: 1px solid #BBF7D0 !important;\n    font-size: 14px !important;\n    font-weight: 500 !important;\n}\n.btn-wa-contact:hover {\n    background: #DCFCE7 !important;\n}\n.btn-buy-now {\n    height: 46px !important;\n    border-radius: 8px !important;\n    background: var(--bk-gold-grad, linear-gradient(135deg, #FEF08A 0%, #FACC15 52%, #F59E0B 100%)) !important;\n    color: #1C1917 !important;\n    border: 1px solid #EAB308 !important;\n    font-size: 15px !important;\n    font-weight: 600 !important;\n    letter-spacing: 0.01em !important;\n    transform: none !important;\n}\n.btn-buy-now:hover {\n    background: var(--bk-gold-grad-hover, linear-gradient(135deg, #FDE047 0%, #EAB308 55%, #D97706 100%)) !important;\n}\n\n/* Calm & Minimal Offer Timer Box */\n.fomo-offer-box {\n    background: #FFFDF7 !important;\n    border: 1px solid #FDE68A !important;\n    border-radius: 10px !important;\n    padding: 14px 12px !important;\n    gap: 10px !important;\n}\n.fomo-offer-text {\n    font-size: 13px !important;\n    font-weight: 500 !important;\n    color: #78350F !important;\n}\n.fomo-time-block {\n    border-radius: 6px !important;\n    border: 1px solid #FDE68A !important;\n    font-size: 11px !important;\n    font-weight: 400 !important;\n    color: #78350F !important;\n}\n.fomo-time-block b {\n    font-weight: 600 !important;\n    font-size: 13px !important;\n    color: #92400E !important;\n}\n\n/* Clean Description Tabs & Comfortable Reading Typography */\n.tab-headers {\n    gap: 1.5rem !important;\n    overflow-x: auto !important;\n    scrollbar-width: none !important;\n    white-space: nowrap !important;\n    margin-bottom: 1.25rem !important;\n}\n.tab-headers::-webkit-scrollbar { display: none; }\n.tab-head {\n    font-size: 15px !important;\n    font-weight: 500 !important;\n    color: #64748B !important;\n    padding-bottom: 10px !important;\n    border-bottom-width: 2px !important;\n}\n.tab-head.active {\n    color: #0F172A !important;\n    border-bottom-color: #EAB308 !important;\n    font-weight: 600 !important;\n}\n\n#rendered-full-desc,\n#rendered-specs,\n.tab-body p,\n.tab-body li {\n    font-size: 15px !important;\n    font-weight: 400 !important;\n    color: #334155 !important;\n    line-height: 1.85 !important;\n}\n#rendered-full-desc h2,\n#rendered-full-desc h3,\n#rendered-specs h2,\n#rendered-specs h3 {\n    font-size: 16.5px !important;\n    font-weight: 600 !important;\n    color: #1E293B !important;\n    border-left: 3px solid #EAB308 !important;\n}\n.product-short-desc ul li,\n#rendered-full-desc ul li,\n#rendered-specs ul li {\n    font-weight: 400 !important;\n    color: #334155 !important;\n}\n\n/* Softened Review Summary & Related Section */\n.review-static-ui {\n    border-top: 1px solid #F1F5F9 !important;\n    padding-top: 1.25rem !important;\n}\n.review-header h3 {\n    font-size: 17px !important;\n    font-weight: 500 !important;\n    color: #1E293B !important;\n}\n.write-review-btn {\n    border-radius: 6px !important;\n    border: 1px solid #CBD5E1 !important;\n    color: #334155 !important;\n    font-size: 12.5px !important;\n    font-weight: 500 !important;\n    text-transform: none !important;\n    letter-spacing: 0 !important;\n}\n.write-review-btn:hover {\n    background: #FEFCE8 !important;\n    border-color: #EAB308 !important;\n    color: #78350F !important;\n}\n.review-score-big {\n    font-size: 48px !important;\n    font-weight: 500 !important;\n    color: #1E293B !important;\n}\n.bar-row {\n    font-weight: 400 !important;\n    color: #475569 !important;\n}\n.related-bottom-title {\n    font-size: 18px !important;\n    font-weight: 600 !important;\n    color: #1E293B !important;\n    border-left: 3px solid #EAB308 !important;\n}\n\n/* Mobile Floating Bottom Buy Bar (Clean & Soft) */\n@media (max-width: 768px) {\n    .mobile-floating-bar {\n        background: rgba(255, 255, 255, 0.96) !important;\n        backdrop-filter: blur(8px) !important;\n        border-top: 1px solid #EAECEF !important;\n        padding: 8px 12px !important;\n    }\n    .mfb-info h4 {\n        font-weight: 500 !important;\n        color: #1E293B !important;\n    }\n    .mfb-info span {\n        font-weight: 600 !important;\n        color: #92400E !important;\n    }\n    .mfb-wa {\n        border-radius: 8px !important;\n        background: #F0FDF4 !important;\n        color: #15803D !important;\n        border: 1px solid #BBF7D0 !important;\n    }\n    .mfb-buy {\n        border-radius: 8px !important;\n        background: var(--bk-gold-grad, linear-gradient(135deg, #FEF08A 0%, #FACC15 52%, #F59E0B 100%)) !important;\n        color: #1C1917 !important;\n        border: 1px solid #EAB308 !important;\n        font-weight: 600 !important;\n        text-transform: none !important;\n    }\n}\n",/*CSS:bk-ui-refinements*/"/* 1. Strict Single-Line Currency & Price (Kills <br> & line breaks everywhere) */\n#mfb-price, .eco-price-new, .eco-price-old, .new-p, .old-p,\n.chk-item-price, .chk-total-val, .eco-pricing-row, .product-pricing {\n    display: inline-flex !important;\n    align-items: baseline !important;\n    flex-wrap: nowrap !important;\n    white-space: nowrap !important;\n    word-break: keep-all !important;\n    overflow-wrap: normal !important;\n}\n#mfb-price *, .eco-price-new *, .eco-price-old *, .new-p *, .old-p *,\n.chk-item-price *, .chk-total-val * {\n    display: inline !important;\n    white-space: nowrap !important;\n    word-break: keep-all !important;\n    float: none !important;\n    width: auto !important;\n    margin: 0 !important;\n    padding: 0 !important;\n}\n#mfb-price br, .eco-price-new br, .eco-price-old br, .new-p br, .old-p br,\n.chk-item-price br, .chk-total-val br {\n    display: none !important;\n}\n\n/* Mobile Floating Bar Compact Single-Line Layout */\n.mobile-floating-bar {\n    display: flex !important;\n    align-items: center !important;\n    justify-content: space-between !important;\n    gap: 8px !important;\n    padding: 7px 10px !important;\n}\n.mfb-left {\n    display: flex !important;\n    align-items: center !important;\n    gap: 8px !important;\n    flex: 1 1 auto !important;\n    min-width: 0 !important;\n}\n.mfb-left img {\n    width: 38px !important;\n    height: 38px !important;\n    object-fit: cover !important;\n    flex-shrink: 0 !important;\n    border-radius: 4px !important;\n}\n.mfb-info {\n    display: flex !important;\n    flex-direction: column !important;\n    align-items: flex-start !important;\n    justify-content: center !important;\n    min-width: 0 !important;\n    flex: 1 1 auto !important;\n}\n#mfb-title {\n    width: 100% !important;\n    white-space: nowrap !important;\n    overflow: hidden !important;\n    text-overflow: ellipsis !important;\n    font-size: 12px !important;\n    line-height: 1.25 !important;\n    margin: 0 0 2px 0 !important;\n}\n#mfb-price {\n    display: inline-block !important;\n    font-size: 14px !important;\n    font-weight: 800 !important;\n    line-height: 1.2 !important;\n}\n.mfb-right {\n    display: flex !important;\n    align-items: center !important;\n    gap: 6px !important;\n    flex: 0 0 auto !important;\n}\n.mfb-btn {\n    white-space: nowrap !important;\n    border-radius: 5px !important;\n    height: 36px !important;\n    padding: 0 12px !important;\n    font-size: 12.5px !important;\n}\n\n/* 2. Minimal Top Spacing Between Header/Category Bar & Product Image */\n.bk-catbar {\n    margin-bottom: 0 !important;\n}\n.single-post-wrapper {\n    padding-top: 6px !important;\n    margin-top: 0 !important;\n}\n.single-post-flex,\n.single-main-col,\n.product-page-layout,\n.product-gallery {\n    padding-top: 0 !important;\n    margin-top: 0 !important;\n}\n.breadcrumb {\n    display: inline-flex !important;\n    align-items: center !important;\n    gap: 6px !important;\n    font-size: 11.5px !important;\n    color: #64748b !important;\n    background: #f8fafc !important;\n    border: 1px solid #e2e8f0 !important;\n    border-radius: 4px !important;\n    padding: 4px 10px !important;\n    margin: 0 0 10px 0 !important;\n    line-height: 1.2 !important;\n}\n.breadcrumb a {\n    color: #334155 !important;\n    font-weight: 600 !important;\n    text-decoration: none !important;\n}\n.breadcrumb i {\n    font-size: 9.5px !important;\n    color: #94a3b8 !important;\n}\n\n/* 3. Order / Checkout Modal: Full-Wide Single Box, Narrow Margin, Zero Nested Boxes */\n#tepCheckoutOverlay {\n    padding: 6px !important;\n    align-items: flex-start !important;\n}\n#ecoCheckoutWrap.chk-container {\n    width: 100% !important;\n    max-width: 780px !important;\n    margin: 0 auto !important;\n    border-radius: 6px !important;\n    background: #ffffff !important;\n    border: 1px solid #e2e8f0 !important;\n    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12) !important;\n    overflow: hidden !important;\n}\n#ecoCheckoutWrap .chk-header {\n    padding: 12px 14px !important;\n    border-bottom: 1px solid #f1f5f9 !important;\n    background: #ffffff !important;\n}\n#ecoCheckoutWrap #chkStepTitle {\n    display: flex !important;\n    align-items: center !important;\n    gap: 8px !important;\n    font-size: 15.5px !important;\n    font-weight: 800 !important;\n    color: #0f172a !important;\n    margin: 0 !important;\n}\n#ecoCheckoutWrap .step-num {\n    display: inline-flex !important;\n    align-items: center !important;\n    justify-content: center !important;\n    width: 22px !important;\n    height: 22px !important;\n    border-radius: 4px !important;\n    background: #0f172a !important;\n    color: #ffffff !important;\n    font-size: 12px !important;\n    font-weight: 800 !important;\n    line-height: 1 !important;\n    padding: 0 !important;\n}\n#ecoCheckoutWrap .chk-close {\n    font-size: 12px !important;\n    font-weight: 700 !important;\n    color: #475569 !important;\n    background: #f8fafc !important;\n    border: 1px solid #e2e8f0 !important;\n    border-radius: 4px !important;\n    padding: 5px 10px !important;\n}\n\n/* Strip All Nested Boxes Inside Step 1 */\n#chkStep1 {\n    padding: 12px 14px !important;\n}\n#chkStep1 .chk-split {\n    display: flex !important;\n    align-items: flex-start !important;\n    gap: 18px !important;\n    padding: 0 !important;\n}\n#chkStep1 .chk-right,\n#chkStep1 .chk-left {\n    background: transparent !important;\n    border: none !important;\n    border-radius: 0 !important;\n    box-shadow: none !important;\n    padding: 0 !important;\n}\n#chkStep1 .chk-right {\n    flex: 1 1 56% !important;\n}\n#chkStep1 .chk-left {\n    flex: 1 1 44% !important;\n    border-left: 1px solid #f1f5f9 !important;\n    padding-left: 16px !important;\n}\n#chkStep1 .chk-right .chk-form-title {\n    font-size: 14.5px !important;\n    font-weight: 800 !important;\n    color: #0f172a !important;\n    border-bottom: none !important;\n    padding-bottom: 0 !important;\n    margin-bottom: 10px !important;\n}\n#chkStep1 .chk-input-group {\n    margin-bottom: 10px !important;\n}\n#chkStep1 .chk-input-group label {\n    font-size: 12px !important;\n    font-weight: 700 !important;\n    color: #334155 !important;\n    margin-bottom: 4px !important;\n}\n#chkStep1 .chk-input-group input {\n    height: 40px !important;\n    border: 1px solid #cbd5e1 !important;\n    border-radius: 5px !important;\n    font-size: 13.5px !important;\n    padding: 0 11px !important;\n    background: #ffffff !important;\n}\n#chkStep1 .chk-input-group input:focus {\n    border-color: #0f172a !important;\n    box-shadow: none !important;\n    outline: none !important;\n}\n#chkStep1 .chk-btn {\n    height: 42px !important;\n    border-radius: 5px !important;\n    font-size: 14px !important;\n    margin-top: 8px !important;\n}\n\n/* Flat Minimal Order Summary (No Inner Box Borders) */\n#chkStep1 .chk-item-row {\n    background: transparent !important;\n    border: none !important;\n    border-bottom: 1px solid #f1f5f9 !important;\n    border-radius: 0 !important;\n    padding: 4px 0 10px 0 !important;\n    margin-bottom: 8px !important;\n    gap: 10px !important;\n}\n#chkStep1 .chk-item-img {\n    width: 42px !important;\n    height: 42px !important;\n    border-radius: 4px !important;\n    border: 1px solid #f1f5f9 !important;\n}\n#chkStep1 .chk-qty-wrap {\n    border: 1px solid #e2e8f0 !important;\n    border-radius: 4px !important;\n    height: 28px !important;\n}\n#chkStep1 .cross-sell-box {\n    background: #f8fafc !important;\n    border: none !important;\n    border-radius: 4px !important;\n    margin-bottom: 8px !important;\n}\n#chkStep1 .cs-header {\n    padding: 8px 10px !important;\n    font-size: 12px !important;\n}\n#chkStep1 .chk-breakdown {\n    padding: 6px 0 !important;\n    font-size: 12.5px !important;\n}\n#chkStep1 .chk-code-links {\n    display: flex !important;\n    flex-direction: row !important;\n    flex-wrap: nowrap !important;\n    align-items: center !important;\n    justify-content: space-between !important;\n    gap: 8px !important;\n    width: 100% !important;\n    border-top: 1px solid #f1f5f9 !important;\n    padding-top: 8px !important;\n    margin-top: 6px !important;\n}\n#chkStep1 .chk-code-links .chk-promo-btn {\n    display: inline-flex !important;\n    flex-direction: row !important;\n    flex-wrap: nowrap !important;\n    align-items: center !important;\n    white-space: nowrap !important;\n    word-break: keep-all !important;\n    width: auto !important;\n    flex: 0 0 auto !important;\n    gap: 5px !important;\n    font-size: clamp(11px, 3vw, 12.5px) !important;\n    padding: 4px 2px !important;\n    margin: 0 !important;\n}\n#chkStep1 .chk-code-links .chk-promo-btn i,\n#chkStep1 .chk-code-links .chk-promo-btn span {\n    display: inline-flex !important;\n    align-items: center !important;\n    white-space: nowrap !important;\n}\n#chkStep1 .chk-total-row {\n    border-top: 1px solid #e2e8f0 !important;\n    padding-top: 8px !important;\n    margin-top: 8px !important;\n}\n\n@media (max-width: 768px) {\n    #tepCheckoutOverlay {\n        padding: 4px !important;\n    }\n    #chkStep1 {\n        padding: 12px !important;\n    }\n    #chkStep1 .chk-split {\n        flex-direction: column !important;\n        gap: 14px !important;\n    }\n    #chkStep1 .chk-right,\n    #chkStep1 .chk-left {\n        width: 100% !important;\n        flex: 1 1 100% !important;\n        border-left: none !important;\n        padding-left: 0 !important;\n    }\n    #chkStep1 .chk-left {\n        border-top: 1px solid #e2e8f0 !important;\n        padding-top: 12px !important;\n    }\n}\n\n/* 4. Join Community Box: Minimal Black & White Buttons */\n.community-join-wrapper {\n    background: #ffffff !important;\n    border: 1px solid #e2e8f0 !important;\n    border-left: 1px solid #e2e8f0 !important;\n    border-radius: 6px !important;\n    padding: 16px !important;\n    text-align: center !important;\n}\n.community-title {\n    font-size: 16px !important;\n    font-weight: 800 !important;\n    color: #0f172a !important;\n    margin: 0 0 4px 0 !important;\n}\n.community-desc {\n    font-size: 12.5px !important;\n    color: #64748b !important;\n    margin: 0 0 12px 0 !important;\n}\n.community-buttons {\n    display: flex !important;\n    flex-wrap: wrap !important;\n    justify-content: center !important;\n    gap: 8px !important;\n}\n.community-buttons .btn-join,\n.community-buttons .btn-join.fb-join,\n.community-buttons .btn-join.tg-join,\n.community-buttons .btn-join.wa-join {\n    background: #ffffff !important;\n    color: #0f172a !important;\n    border: 1.5px solid #0f172a !important;\n    border-radius: 5px !important;\n    padding: 7px 14px !important;\n    font-size: 12.5px !important;\n    font-weight: 700 !important;\n    box-shadow: none !important;\n}\n.community-buttons .btn-join i {\n    color: #0f172a !important;\n}\n.community-buttons .btn-join:hover,\n.community-buttons .btn-join.fb-join:hover,\n.community-buttons .btn-join.tg-join:hover,\n.community-buttons .btn-join.wa-join:hover {\n    background: #0f172a !important;\n    color: #ffffff !important;\n}\n.community-buttons .btn-join:hover i {\n    color: #ffffff !important;\n}",/*CSS:bk-premium-cards-variants-footer*/"/* =========================================================\n   1. FLAT MINIMAL PRODUCT CARDS (ZERO SHADOW, ZERO HOVER EFFECT, LARGER IMAGE)\n   ========================================================= */\n.eco-grid-layout {\n    display: grid !important;\n    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;\n    gap: 8px !important;\n}\n@media (max-width: 1100px) {\n    .eco-grid-layout { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }\n}\n@media (max-width: 640px) {\n    .eco-grid-layout { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6px !important; }\n}\n\n.eco-product-card,\n.eco-product-card:hover {\n    position: relative !important;\n    display: flex !important;\n    flex-direction: column !important;\n    background: #ffffff !important;\n    border: 1px solid #eeeeee !important;\n    border-radius: 4px !important;\n    overflow: hidden !important;\n    box-shadow: none !important;\n    transform: none !important;\n    transition: none !important;\n}\n\n/* Maximized 1:1 Edge-to-Edge Product Image */\n.eco-product-card .eco-img-wrap {\n    position: relative !important;\n    display: block !important;\n    width: 100% !important;\n    aspect-ratio: 1 / 1 !important;\n    background: #fafafa !important;\n    overflow: hidden !important;\n    margin: 0 !important;\n    padding: 0 !important;\n}\n.eco-product-card .eco-img-wrap img,\n.eco-product-card:hover .eco-img-wrap img {\n    width: 100% !important;\n    height: 100% !important;\n    object-fit: cover !important;\n    transform: none !important;\n    transition: none !important;\n}\n\n.eco-product-card .eco-badge {\n    position: absolute !important;\n    top: 6px !important;\n    left: 6px !important;\n    padding: 3px 6px !important;\n    border-radius: 3px !important;\n    font-size: 9.5px !important;\n    font-weight: 700 !important;\n    letter-spacing: 0.3px !important;\n    text-transform: uppercase !important;\n    line-height: 1 !important;\n    box-shadow: none !important;\n}\n.eco-product-card .eco-badge.eco-sale { background: #0f172a !important; color: #ffffff !important; }\n.eco-product-card .eco-badge.eco-hot { background: #0d6e4c !important; color: #ffffff !important; }\n\n.eco-product-card .eco-wishlist,\n.eco-product-card .eco-wishlist:hover {\n    position: absolute !important;\n    top: 6px !important;\n    right: 6px !important;\n    width: 24px !important;\n    height: 24px !important;\n    border-radius: 50% !important;\n    background: rgba(255, 255, 255, 0.85) !important;\n    border: none !important;\n    box-shadow: none !important;\n    backdrop-filter: none !important;\n    display: flex !important;\n    align-items: center !important;\n    justify-content: center !important;\n    font-size: 12px !important;\n    color: #475569 !important;\n    cursor: pointer !important;\n    z-index: 2 !important;\n    transform: none !important;\n    transition: none !important;\n}\n.eco-product-card .eco-wishlist.fas {\n    color: #e11d48 !important;\n}\n\n/* Tight Compact Title & Pricing Spacing */\n.eco-product-card .eco-info {\n    display: flex !important;\n    flex-direction: column !important;\n    justify-content: flex-start !important;\n    flex: 1 1 auto !important;\n    padding: 6px 7px 7px 7px !important;\n    margin: 0 !important;\n    gap: 2px !important;\n}\n.eco-product-card .eco-info > a {\n    text-decoration: none !important;\n    margin: 0 !important;\n    padding: 0 !important;\n}\n.eco-product-card .eco-title,\n.eco-product-card:hover .eco-title {\n    font-size: 13px !important;\n    font-weight: 500 !important;\n    color: #0f172a !important;\n    line-height: 1.28 !important;\n    margin: 0 !important;\n    padding: 0 !important;\n    min-height: 0 !important;\n    display: -webkit-box !important;\n    -webkit-line-clamp: 2 !important;\n    -webkit-box-orient: vertical !important;\n    overflow: hidden !important;\n    transition: none !important;\n}\n\n.eco-product-card .eco-pricing-row {\n    display: flex !important;\n    align-items: baseline !important;\n    flex-wrap: nowrap !important;\n    gap: 5px !important;\n    margin: 1px 0 0 0 !important;\n    padding: 0 !important;\n}\n.eco-product-card .eco-price-new {\n    font-size: 15px !important;\n    font-weight: 800 !important;\n    color: #0d6e4c !important;\n}\n.eco-product-card .eco-price-old {\n    font-size: 11.5px !important;\n    font-weight: 400 !important;\n    color: #94a3b8 !important;\n    text-decoration: line-through !important;\n}\n\n.eco-product-card .eco-rating-row {\n    display: flex !important;\n    align-items: center !important;\n    justify-content: flex-start !important;\n    gap: 5px !important;\n    margin: 1px 0 0 0 !important;\n    padding: 0 !important;\n    font-size: 11px !important;\n    color: #64748b !important;\n}\n.eco-product-card .eco-stars {\n    display: inline-flex !important;\n    align-items: center !important;\n    gap: 1.5px !important;\n    color: #f59e0b !important;\n    font-size: 10px !important;\n}\n.eco-product-card .eco-sold-count {\n    font-size: 11px !important;\n    font-weight: 500 !important;\n    color: #64748b !important;\n}\n\n/* =========================================================\n   2. CLEAN & LARGE SIZE / VARIANT SELECTOR\n   ========================================================= */\n#dynamic-variants-container {\n    margin: 14px 0 16px 0 !important;\n    padding: 12px 0 !important;\n    border-top: 1px solid #f1f5f9 !important;\n    border-bottom: 1px solid #f1f5f9 !important;\n}\n#selected-variant-label,\n.variant-label {\n    display: block !important;\n    font-size: 13px !important;\n    font-weight: 700 !important;\n    color: #0f172a !important;\n    margin-bottom: 10px !important;\n}\n#rendered-size-options,\n.size-options {\n    display: flex !important;\n    flex-wrap: wrap !important;\n    align-items: center !important;\n    gap: 9px !important;\n}\n#rendered-size-options > *,\n.size-options > * {\n    display: inline-flex !important;\n    align-items: center !important;\n    justify-content: center !important;\n    min-width: 58px !important;\n    height: 44px !important;\n    padding: 0 18px !important;\n    margin: 0 !important;\n    background: #ffffff !important;\n    color: #0f172a !important;\n    border: 1.5px solid #cbd5e1 !important;\n    border-radius: 6px !important;\n    font-size: 14px !important;\n    font-weight: 700 !important;\n    cursor: pointer !important;\n    box-shadow: none !important;\n}\n#rendered-size-options > *.active,\n#rendered-size-options > *.selected,\n#rendered-size-options > *[aria-checked=\"true\"],\n.size-options > *.active,\n.size-options > *.selected {\n    background: #0f172a !important;\n    color: #ffffff !important;\n    border-color: #0f172a !important;\n}\n\n/* =========================================================\n   3. ULTRA-MINIMAL TEXT-ONLY NO-WRAP FOOTER (ZERO SHAPES/BOXES)\n   ========================================================= */\n.bk-text-footer {\n    background: #ffffff !important;\n    color: #475569 !important;\n    border-top: 1px solid #eaeaea !important;\n    padding: 26px 0 20px 0 !important;\n    margin-top: 28px !important;\n}\n.bk-text-footer,\n.bk-text-footer * {\n    white-space: nowrap !important;\n    box-shadow: none !important;\n}\n.bk-tf-grid {\n    display: grid !important;\n    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;\n    gap: 20px !important;\n    padding-bottom: 20px !important;\n    border-bottom: 1px solid #f1f5f9 !important;\n}\n.bk-tf-col {\n    display: flex !important;\n    flex-direction: column !important;\n    align-items: flex-start !important;\n    gap: 7px !important;\n    min-width: 0 !important;\n}\n.bk-tf-col h4 {\n    font-size: 12px !important;\n    font-weight: 700 !important;\n    color: #0f172a !important;\n    text-transform: uppercase !important;\n    letter-spacing: 0.4px !important;\n    margin: 0 0 3px 0 !important;\n    padding: 0 !important;\n    background: none !important;\n    border: none !important;\n}\n.bk-tf-col a,\n.bk-tf-pay-text {\n    display: inline-block !important;\n    font-size: 12.5px !important;\n    font-weight: 400 !important;\n    color: #64748b !important;\n    text-decoration: none !important;\n    background: none !important;\n    border: none !important;\n    padding: 0 !important;\n    margin: 0 !important;\n    max-width: 100% !important;\n    overflow: hidden !important;\n    text-overflow: ellipsis !important;\n}\n.bk-tf-col a:hover {\n    color: #0f172a !important;\n}\n.bk-tf-bottom {\n    display: flex !important;\n    align-items: center !important;\n    justify-content: space-between !important;\n    gap: 12px !important;\n    padding-top: 14px !important;\n    font-size: 12px !important;\n    color: #94a3b8 !important;\n}\n\n/* =========================================================\n   4. DESKTOP FOOTER PADDING FIX & MOBILE-ONLY STICKY BAR\n   ========================================================= */\n@media (min-width: 769px) {\n    html,\n    body,\n    .site-wrapper,\n    .main-wrapper,\n    .single-post-wrapper {\n        padding-bottom: 0 !important;\n        margin-bottom: 0 !important;\n    }\n    .site-footer,\n    .bk-text-footer {\n        padding-top: 20px !important;\n        padding-bottom: 14px !important;\n        margin-bottom: 0 !important;\n    }\n    .bk-tf-grid {\n        padding-bottom: 14px !important;\n    }\n    .bk-tf-bottom {\n        padding-top: 10px !important;\n    }\n\n    /* Hide Mobile Fixed Bottom Buy Bar & Bottom Spacer on Desktop */\n    .bk-mobile-only-bar,\n    .mobile-fixed-bar,\n    .mobile-bottom-bar,\n    .mobile-bottom-nav,\n    .mobile-sticky-bar,\n    .sticky-bottom-bar,\n    .product-sticky-bar,\n    .mfb-bar,\n    .mfb-wrap,\n    .mfb-container,\n    #mobileFixedBar,\n    #mobileBottomNav {\n        display: none !important;\n        visibility: hidden !important;\n        height: 0 !important;\n        overflow: hidden !important;\n        opacity: 0 !important;\n        pointer-events: none !important;\n    }\n}\n\n@media (max-width: 768px) {\n    .bk-tf-grid {\n        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n        gap: 18px 14px !important;\n    }\n    .bk-text-footer {\n        padding-bottom: 68px !important;\n    }\n}",/*CSS:tooltip*/"                .post-body a.b-tooltip-container { position: relative; display: inline-block; }\n                .post-body a.b-tooltip-container .b-tooltip { display: block !important; position: absolute; top: 100%; left: 50%; transform: translate(-20%, 1px); visibility: hidden; opacity: 0; z-index: 1; transition: opacity 0.2s ease-in-out; }\n                .post-body a.b-tooltip-container .b-tooltip iframe { width: 200px; height: 198px; max-width: none; border: none; border-radius: 20px; box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2); }\n                @media (hover: hover) { .post-body a.b-tooltip-container:hover .b-tooltip { visibility: visible; opacity: 1; } }\n              ",/*CSS:bk-no-scrollbar-fix*/"  \n  /* Lock Background Page Scroll When Order Modal is Open */\n  html.bk-modal-open,\n  body.bk-modal-open {\n      overflow: hidden !important;\n      height: 100% !important;\n  }\n\n  /* Single Scroll Layer & Zero Visible Scrollbar on Order Page */\n  #tepCheckoutOverlay {\n      overflow-y: auto !important;\n      overflow-x: hidden !important;\n      scrollbar-width: none !important;\n      -ms-overflow-style: none !important;\n  }\n  #tepCheckoutOverlay::-webkit-scrollbar,\n  #ecoCheckoutWrap::-webkit-scrollbar,\n  #ecoCheckoutWrap *::-webkit-scrollbar {\n      display: none !important;\n      width: 0 !important;\n      height: 0 !important;\n      background: transparent !important;\n  }\n  #ecoCheckoutWrap,\n  #ecoCheckoutWrap .chk-step,\n  #ecoCheckoutWrap .chk-split,\n  #ecoCheckoutWrap .chk-left,\n  #ecoCheckoutWrap .chk-right {\n      max-height: none !important;\n      height: auto !important;\n      overflow: visible !important;\n      scrollbar-width: none !important;\n      -ms-overflow-style: none !important;\n  }\n\n  /* Premium Action Icons */\n  .btn-add-cart, .btn-buy-now, .btn-wa-contact, .mfb-btn {\n      display: inline-flex !important;\n      align-items: center !important;\n      justify-content: center !important;\n      gap: 7px !important;\n  }\n\n  /* Smooth 3-4 Line Collapsible Description */\n  .bk-desc-collapse {\n      position: relative !important;\n      overflow: hidden !important;\n      max-height: 92px;\n      transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;\n  }\n  .bk-desc-collapse.is-expanded { max-height: 1600px; }\n  .bk-desc-collapse.no-collapse { max-height: none !important; }\n  .bk-desc-fade {\n      position: absolute !important;\n      left: 0; right: 0; bottom: 0;\n      height: 44px;\n      background: linear-gradient(to bottom, rgba(255,255,255,0), #ffffff 95%);\n      pointer-events: none;\n      transition: opacity 0.3s ease;\n  }\n  .bk-desc-collapse.is-expanded .bk-desc-fade,\n  .bk-desc-collapse.no-collapse .bk-desc-fade { opacity: 0 !important; }\n  .bk-desc-toggle-btn {\n      display: none;\n      align-items: center;\n      justify-content: center;\n      gap: 6px;\n      width: 100%;\n      margin-top: 10px;\n      padding: 8px 14px;\n      background: #f8fafc;\n      color: #0f172a;\n      border: 1px solid #e2e8f0;\n      border-radius: 5px;\n      font-size: 12.5px;\n      font-weight: 700;\n      cursor: pointer;\n  }\n  .bk-desc-toggle-btn:hover { background: #0f172a; color: #fff; border-color: #0f172a; }\n\n  /* Step 2 Passed Customer Bar */\n  .bk-passed-info-bar {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      flex-wrap: wrap;\n      gap: 6px;\n      background: #f8fafc;\n      border: 1px solid #e2e8f0;\n      border-radius: 5px;\n      padding: 8px 12px;\n      margin-bottom: 12px;\n      font-size: 12px;\n      color: #334155;\n      text-align: left;\n  }\n\n  /* Reviews Tab Demo Cards & See More -> Log in to View */\n  .bk-demo-reviews-wrap {\n      margin-top: 6px;\n  }\n  .bk-see-more-reviews-btn {\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      gap: 7px;\n      width: 100%;\n      margin-top: 14px;\n      padding: 10px 16px;\n      background: #ffffff;\n      color: #0f172a;\n      border: 1.5px solid #0f172a;\n      border-radius: 5px;\n      font-size: 13px;\n      font-weight: 700;\n      cursor: pointer;\n      transition: all 0.2s ease;\n  }\n  .bk-see-more-reviews-btn:hover {\n      background: #0f172a;\n      color: #ffffff;\n  }\n  .bk-login-gate-box {\n      display: none;\n      align-items: center;\n      justify-content: space-between;\n      flex-wrap: wrap;\n      gap: 10px;\n      margin-top: 14px;\n      padding: 12px 14px;\n      background: #f8fafc;\n      border: 1px solid #cbd5e1;\n      border-radius: 6px;\n  }\n  .bk-login-gate-text {\n      display: flex;\n      align-items: center;\n      gap: 8px;\n      font-size: 13px;\n      font-weight: 700;\n      color: #1e293b;\n  }\n  .bk-login-gate-btn {\n      display: inline-flex;\n      align-items: center;\n      gap: 6px;\n      padding: 7px 14px;\n      background: #0f172a;\n      color: #ffffff;\n      border: none;\n      border-radius: 5px;\n      font-size: 12.5px;\n      font-weight: 700;\n      cursor: pointer;\n      white-space: nowrap;\n  }\n  \n  ",];for(var i=0;i<css.length;i++){var s=document.createElement("style");s.textContent=css[i];document.head.appendChild(s);}})();
+/* External libraries originally in Blogger head (defer/async preserved as dynamic load) */
+(function(){var libs=[["https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",true],["https://cdn.jsdelivr.net/npm/sweetalert2@11",true],["https://www.googletagmanager.com/gtag/js?id=G-EWGN73KQS1",false]];libs.forEach(function(l){var s=document.createElement("script");s.src=l[0];if(l[1])s.defer=true;else s.async=true;document.head.appendChild(s);});})();
+
+/* ===== gtag-config (verbatim) ===== */
+    
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-EWGN73KQS1'); 
+    
+    
+
+/* ===== meta-pixel (verbatim) ===== */
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '25418337074463560');
+fbq('track', 'PageView');
+
+/* ===== body scripts: original order, after DOM parsed ===== */
+function bkAllBodyScripts(){
+
+/* ----- hero-slider (verbatim) ----- */
+                                (function(){
+                                  var hero = document.getElementById('bkAutoHero');
+                                  if(!hero) return;
+                                  var slides = hero.querySelectorAll('.bk-auto-slide');
+                                  var dots = hero.querySelectorAll('.bk-hero-dot');
+                                  var prev = hero.querySelector('.bk-hero-prev');
+                                  var next = hero.querySelector('.bk-hero-next');
+                                  var idx = 0, timer = null, startX = 0;
+                                  function go(n){
+                                    slides[idx].classList.remove('active');
+                                    dots[idx].classList.remove('active');
+                                    idx = (n + slides.length) % slides.length;
+                                    slides[idx].classList.add('active');
+                                    dots[idx].classList.add('active');
+                                  }
+                                  function start(){ stop(); timer = setInterval(function(){ go(idx + 1); }, 4000); }
+                                  function stop(){ if(timer) clearInterval(timer); }
+                                  if(prev) prev.onclick = function(){ go(idx - 1); start(); };
+                                  if(next) next.onclick = function(){ go(idx + 1); start(); };
+                                  for(var i=0; i<dots.length; i++){
+                                    dots[i].onclick = function(){ go(parseInt(this.getAttribute('data-idx'), 10)); start(); };
+                                  }
+                                  hero.addEventListener('mouseenter', stop);
+                                  hero.addEventListener('mouseleave', start);
+                                  hero.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; stop(); }, {passive: true});
+                                  hero.addEventListener('touchend', function(e){
+                                    var diff = startX - e.changedTouches[0].clientX;
+                                    if(Math.abs(diff) > 40) go(diff > 0 ? idx + 1 : idx - 1);
+                                    start();
+                                  }, {passive: true});
+                                  start();
+                                })();
+                                
+
+/* ----- countdown (verbatim) ----- */
+                        
+                            document.addEventListener('DOMContentLoaded', function() {
+                                let timeLeft = 5;
+                                const countdownElem = document.getElementById('countdown');
+                                const timer = setInterval(() => {
+                                    timeLeft--;
+                                    const bengaliNumerals = ['০', '১', '২', '৩', '৪', '৫'];
+                                    if(countdownElem && timeLeft >= 0) {
+                                        countdownElem.innerText = bengaliNumerals[timeLeft];
+                                    }
+                                    if(timeLeft <= 0) {
+                                        clearInterval(timer);
+                                        window.location.href = '/';
+                                    }
+                                }, 1000);
+                            });
+                        
+                        
+
+/* ----- google-translate (verbatim) ----- */
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({pageLanguage: 'bn', autoDisplay: false}, 'google_translate_element');
+    }
+
+    function applyTranslationEngine(langCode) {
+        // ১. সব সম্ভাব্য ডোমেইন লিস্ট করা হচ্ছে যাতে কোনো কুকি লুকিয়ে থাকতে না পারে
+        var currentDomain = window.location.hostname;
+        var baseDomain = currentDomain.replace('www.', '');
+        var domainsToClear = [
+            currentDomain,
+            '.' + currentDomain,
+            baseDomain,
+            '.' + baseDomain,
+            ''
+        ];
+
+        // ২. লুপ চালিয়ে প্রত্যেকটি ডোমেইন এবং সাব-ডোমেইনের googtrans কুকি ডিলিট করা
+        domainsToClear.forEach(function(d) {
+            document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + d;
+            document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+        });
+
+        window.localStorage.removeItem('googtrans');
+        window.sessionStorage.removeItem('googtrans');
+
+        // ৩. নতুন কুকি সেট করা (অবশ্যই /bn/ রাখতে হবে, কারণ আপনার সোর্স কোড বাংলায়)
+        if (langCode && langCode !== '') {
+            var transVal = "/bn/" + langCode;
+            
+            domainsToClear.forEach(function(d) {
+                if(d !== '') {
+                    document.cookie = "googtrans=" + transVal + "; path=/; domain=" + d;
+                }
+            });
+            document.cookie = "googtrans=" + transVal + "; path=/";
+        }
+
+        // ৪. URL এ থাকা #googtrans রিমুভ করা
+        var cleanUrl = window.location.href.split('#')[0];
+
+        // ৫. কুকি ব্রাউজারে সেভ হওয়ার জন্য ১০০ মিলি-সেকেন্ড সময় দিয়ে তারপর রিলোড করা
+        setTimeout(function() {
+            window.location.replace(cleanUrl);
+        }, 100);
+    }
+
+    function translatePage(langCode) { 
+        applyTranslationEngine(langCode); 
+    }
+    
+    function resetLanguage() { 
+        applyTranslationEngine(''); 
+    }
+window.googleTranslateElementInit=googleTranslateElementInit;window.translatePage=translatePage;window.resetLanguage=resetLanguage;
+/* translate element.js originally followed the block above */
+(function(){var s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";s.type="text/javascript";document.body.appendChild(s);})();
+
+/* ----- checkout-review-order (verbatim) ----- */
+  
+  (function () {
+      'use strict';
+
+      /* >>> এখানে আপনার Google Apps Script Web App URL বসান <<< */
+      var BK_STEP2_SHEET_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL';
+
+      /* Auto-capture Google Script URL if buykori.js calls fetch */
+      if (window.fetch) {
+          var origFetch = window.fetch;
+          window.fetch = function (input, init) {
+              try {
+                  var urlStr = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+                  if (urlStr.indexOf('script.google.com') !== -1) {
+                      localStorage.setItem('bk_detected_sheet_url', urlStr);
+                  }
+              } catch (e) {}
+              return origFetch.apply(this, arguments);
+          };
+      }
+
+      function sendStep2LeadToSheet(data) {
+          var targetUrl = (BK_STEP2_SHEET_URL && BK_STEP2_SHEET_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL')
+              ? BK_STEP2_SHEET_URL
+              : (localStorage.getItem('bk_detected_sheet_url') || window.SCRIPT_URL || window.GOOGLE_SHEET_URL || '');
+
+          if (!targetUrl) return;
+
+          /* Prevent duplicate sheet entries for identical lead in same session */
+          var leadKey = 'bk_lead_' + data.phone + '_' + data.product;
+          if (sessionStorage.getItem(leadKey)) return;
+          sessionStorage.setItem(leadKey, '1');
+
+          var formBody = new URLSearchParams();
+          formBody.append('name', data.name);
+          formBody.append('phone', data.phone);
+          formBody.append('email', data.email);
+          formBody.append('product', data.product);
+          formBody.append('products', data.product + ' (x' + data.qty + ')');
+          formBody.append('qty', data.qty);
+          formBody.append('total', data.total);
+          formBody.append('status', 'Step 2 Lead (Pending Payment)');
+          formBody.append('paymentMethod', 'Step-2 Lead');
+          formBody.append('trxId', 'LEAD-ONLY');
+          formBody.append('date', new Date().toLocaleString('en-GB'));
+
+          try {
+              fetch(targetUrl, {
+                  method: 'POST',
+                  mode: 'no-cors',
+                  headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+                  body: formBody.toString()
+              }).catch(function () {});
+          } catch (err) {}
+      }
+
+      /* 1. Step 1 -> Step 2 Data Passing + Instant Google Sheet Sync */
+      window.bkOrderCustomer = { name: '', phone: '', email: '', total: '' };
+
+      function syncCustomerData(pushToSheet) {
+          var name = (document.getElementById('chkName') || {}).value || '';
+          var phone = (document.getElementById('chkPhone') || {}).value || '';
+          var email = (document.getElementById('chkEmail') || {}).value || '';
+          var total = (document.getElementById('chkGrandTotal') || {}).innerText || '৳0';
+          var product = (document.getElementById('chkMainTitle') || {}).innerText || document.title;
+          var qty = (document.getElementById('chkQtyInput') || {}).value || '1';
+
+          name = name.trim();
+          phone = phone.trim();
+          email = email.trim();
+          total = total.trim();
+
+          if (name) window.bkOrderCustomer.name = name;
+          if (phone) window.bkOrderCustomer.phone = phone;
+          if (email) window.bkOrderCustomer.email = email;
+          if (total) window.bkOrderCustomer.total = total;
+
+          try {
+              localStorage.setItem('bk_saved_customer', JSON.stringify({
+                  name: window.bkOrderCustomer.name,
+                  phone: window.bkOrderCustomer.phone,
+                  email: window.bkOrderCustomer.email
+              }));
+          } catch (err) {}
+
+          var summaryBar = document.getElementById('step2CustomerSummary');
+          if (summaryBar && window.bkOrderCustomer.name) {
+              summaryBar.style.display = 'flex';
+              summaryBar.innerHTML =
+                  '<span><i class="fas fa-user-check" style="color:#0d6e4c;margin-right:5px;"></i><strong>' +
+                  window.bkOrderCustomer.name + '</strong> (' + window.bkOrderCustomer.phone + ')</span>' +
+                  '<span>মোট: <strong>' + window.bkOrderCustomer.total + '</strong></span>';
+          }
+
+          var gwAmount = document.getElementById('gwAmountDisplay');
+          if (gwAmount && window.bkOrderCustomer.total && (!gwAmount.innerText || gwAmount.innerText === '৳0')) {
+              gwAmount.innerText = window.bkOrderCustomer.total;
+          }
+
+          var rcptName = document.getElementById('rcptName');
+          if (rcptName && window.bkOrderCustomer.name) {
+              rcptName.innerText = window.bkOrderCustomer.name + (window.bkOrderCustomer.phone ? ' (' + window.bkOrderCustomer.phone + ')' : '');
+          }
+
+          if (pushToSheet && name && phone) {
+              sendStep2LeadToSheet({
+                  name: name,
+                  phone: phone,
+                  email: email,
+                  product: product.trim(),
+                  qty: qty,
+                  total: total
+              });
+          }
+      }
+
+      window.handleStep1Next = function (e) {
+          if (e && e.preventDefault) e.preventDefault();
+          syncCustomerData(true);
+
+          if (typeof window.goToStep2 === 'function') {
+              try { window.goToStep2(e || { preventDefault: function () {} }); } catch (err) {}
+          }
+
+          var s1 = document.getElementById('chkStep1');
+          var s2 = document.getElementById('chkStep2');
+          if (s2 && !s2.classList.contains('active')) {
+              if (s1) s1.classList.remove('active');
+              s2.classList.add('active');
+              var title = document.getElementById('chkStepTitle');
+              if (title) title.innerHTML = '<span class="step-num">২</span> পেমেন্ট মেথড নির্বাচন করুন';
+          }
+          return false;
+      };
+
+      /* 2. Collapsible Product Description */
+      var COLLAPSED_HEIGHT = 92;
+      window.toggleProductDesc = function () {
+          var box = document.getElementById('bkDescCollapse');
+          var desc = document.getElementById('rendered-full-desc');
+          var btn = document.getElementById('bkDescToggleBtn');
+          if (!box || !desc || !btn) return;
+          var expanded = box.classList.contains('is-expanded');
+          if (!expanded) {
+              box.classList.remove('is-collapsed');
+              box.classList.add('is-expanded');
+              box.style.maxHeight = desc.scrollHeight + 'px';
+              btn.innerHTML = '<span>সংক্ষিপ্ত করুন</span> <i class="fas fa-chevron-up"></i>';
+              setTimeout(function () { if (box.classList.contains('is-expanded')) box.style.maxHeight = 'none'; }, 410);
+          } else {
+              box.style.maxHeight = desc.scrollHeight + 'px';
+              void box.offsetHeight;
+              box.classList.remove('is-expanded');
+              box.classList.add('is-collapsed');
+              box.style.maxHeight = COLLAPSED_HEIGHT + 'px';
+              btn.innerHTML = '<span>সম্পূর্ণ বিবরণ দেখুন</span> <i class="fas fa-chevron-down"></i>';
+          }
+      };
+
+      function checkDescOverflow() {
+          var box = document.getElementById('bkDescCollapse');
+          var desc = document.getElementById('rendered-full-desc');
+          var btn = document.getElementById('bkDescToggleBtn');
+          if (!box || !desc || !btn || desc.scrollHeight === 0) return;
+          if (desc.scrollHeight > COLLAPSED_HEIGHT + 14) {
+              box.classList.remove('no-collapse');
+              btn.style.display = 'inline-flex';
+              if (!box.classList.contains('is-expanded')) {
+                  box.classList.add('is-collapsed');
+                  box.style.maxHeight = COLLAPSED_HEIGHT + 'px';
+              }
+          } else {
+              box.classList.remove('is-collapsed', 'is-expanded');
+              box.classList.add('no-collapse');
+              box.style.maxHeight = 'none';
+              btn.style.display = 'none';
+          }
+      }
+
+      /* 3. Reviews Tab: Exact Native Comment UI Match + Persist Even When Real Reviews Fetch */
+      var DEMO_REVIEW_POOL = [
+          { name: 'Tanvir Ahmed', initial: 'T', bg: '#84cc16', time: 'December 11, 2026 at 04:15PM', text: 'প্রোডাক্টটি হাতে পেয়ে খুবই ভালো লেগেছে। ছবির সাথে ১০০% মিল আছে এবং ডেলিভারিও খুব দ্রুত পেয়েছি।' },
+          { name: 'Sadia Islam', initial: 'S', bg: '#0ea5e9', time: 'December 09, 2026 at 08:32PM', text: 'কোয়ালিটি এক কথায় অসাধারণ! প্যাকেজিং অনেক সুন্দর ছিল, নিশ্চিন্তে অর্ডার করতে পারেন।' },
+          { name: 'Mahmudul Hasan', initial: 'M', bg: '#8b5cf6', time: 'December 07, 2026 at 11:20AM', text: 'দাম অনুযায়ী মান অনেক ভালো। আগেও এখান থেকে নিয়েছি, সার্ভিস সবসময়ই নির্ভরযোগ্য।' },
+          { name: 'Nusrat Jahan', initial: 'N', bg: '#10b981', time: 'December 05, 2026 at 06:45PM', text: 'খুব ভালো প্রোডাক্ট, ব্যবহার করে সন্তুষ্ট। কাস্টমার সাপোর্টের ব্যবহারও অনেক আন্তরিক।' },
+          { name: 'Rafiuzzaman', initial: 'R', bg: '#f59e0b', time: 'December 03, 2026 at 02:18PM', text: 'অরিজিনাল প্রোডাক্ট পেয়েছি। সময়মতো ডেলিভারি পেয়েছি ধন্যবাদ Buykori।' },
+          { name: 'Farhana Akter', initial: 'F', bg: '#ec4899', time: 'December 01, 2026 at 09:10PM', text: 'প্রথমে একটু দ্বিধায় ছিলাম, কিন্তু হাতে পাওয়ার পর সব চিন্তা দূর হয়ে গেছে। দারুণ কোয়ালিটি!' }
+      ];
+
+      /* Pick 3 or 4 random reviews once per page view so they stay consistent across re-renders */
+      var BK_PICKED_REVIEWS = (function () {
+          var shuffled = DEMO_REVIEW_POOL.slice().sort(function () { return 0.5 - Math.random(); });
+          var count = Math.random() < 0.5 ? 3 : 4;
+          return shuffled.slice(0, count);
+      })();
+
+      window.revealReviewLoginPrompt = function () {
+          var btn = document.getElementById('bkSeeMoreReviewsBtn');
+          var gate = document.getElementById('bkReviewLoginGate');
+          if (btn) btn.style.display = 'none';
+          if (gate) gate.style.display = 'flex';
+      };
+
+      window.triggerReviewLogin = function () {
+          var writeBtn = document.querySelector('.write-review-btn');
+          if (writeBtn && typeof window.openReviewIframeModal === 'function') {
+              window.openReviewIframeModal(writeBtn);
+              return;
+          }
+          var modal = document.getElementById('reviewIframeModal');
+          var iframe = document.getElementById('review-comment-iframe');
+          if (modal && iframe && writeBtn) {
+              var src = writeBtn.getAttribute('data-iframe-src');
+              if (src) iframe.src = src;
+              modal.classList.add('show');
+              modal.style.display = 'flex';
+          } else {
+              window.location.href = 'https://www.blogger.com/go/signin?continue=' + encodeURIComponent(window.location.href);
+          }
+      };
+
+      function injectFallbackReviewsIfEmpty() {
+          var tabReviews = document.getElementById('tab-reviews');
+          if (!tabReviews) return;
+
+          var targetContainer = tabReviews.querySelector('.comments-container') || tabReviews;
+          var existingDemo = document.getElementById('bkDemoReviewsWrap');
+
+          /* If already present inside the active container, keep it untouched */
+          if (existingDemo && targetContainer.contains(existingDemo)) return;
+          if (existingDemo) existingDemo.remove();
+
+          var html = '<div class="bk-demo-reviews-wrap" id="bkDemoReviewsWrap" style="width:100%;">';
+          BK_PICKED_REVIEWS.forEach(function (r) {
+              html +=
+                  '<div class="comment ps-comment-item bk-demo-review" style="width: 100%; border-bottom: 1px solid var(--border-color); padding: 20px 0; display: flex; flex-direction: column; gap: 12px;">' +
+                      '<div class="ps-comment-header" style="display: flex; align-items: center; gap: 14px;">' +
+                          '<div class="ps-avatar-wrap" data-author="' + r.name + '" style="width: 48px; height: 48px; border-radius: 50%; background: ' + r.bg + '; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; text-transform: uppercase; flex-shrink: 0;">' +
+                              r.initial +
+                          '</div>' +
+                          '<div class="ps-meta-wrap" style="display: flex; flex-direction: column; flex-grow: 1;">' +
+                              '<div style="display: flex; align-items: center;">' +
+                                  '<span style="font-size: 17px; font-weight: 700; color: var(--brand-900);">' + r.name + '</span>' +
+                              '</div>' +
+                              '<span style="font-size: 14px; color: var(--text-muted); margin-top: 2px;">' + r.time + '</span>' +
+                          '</div>' +
+                      '</div>' +
+                      '<div class="ps-comment-body" style="font-size: 17px; color: var(--text-main); line-height: 1.6; padding-left: 62px;">' +
+                          r.text +
+                      '</div>' +
+                      '<div class="ps-comment-actions" style="display: flex; align-items: center; gap: 16px; padding-left: 62px; margin-top: 4px; flex-wrap: wrap;">' +
+                          '<div style="display: flex; align-items: center; gap: 12px;">' +
+                              '<button type="button" class="btn-like-toggle" onclick="window.toggleLikeAction(this)" style="background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 5px; cursor: pointer; color: var(--text-muted); font-size: 14px; display: flex; align-items: center; gap: 6px; padding: 5px 12px; transition: 0.2s; outline: none;">' +
+                                  '<i class="far fa-thumbs-up"></i> <span style="font-size: 13px; font-weight: bold;"></span>' +
+                              '</button>' +
+                              '<button type="button" class="btn-dislike-toggle" onclick="window.toggleDislikeAction(this)" style="background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 5px; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 5px 12px; transition: 0.2s; outline: none;">' +
+                                  '<i class="far fa-thumbs-down"></i>' +
+                              '</button>' +
+                          '</div>' +
+                      '</div>' +
+                  '</div>';
+          });
+
+          html +=
+              '<button type="button" class="bk-see-more-reviews-btn" id="bkSeeMoreReviewsBtn" onclick="revealReviewLoginPrompt()">' +
+                  '<span>See More</span> <i class="fas fa-chevron-down"></i>' +
+              '</button>' +
+              '<div class="bk-login-gate-box" id="bkReviewLoginGate">' +
+                  '<div class="bk-login-gate-text"><i class="fas fa-lock" style="color:#0f172a;"></i> <span>Log in to view</span></div>' +
+                  '<button type="button" class="bk-login-gate-btn" onclick="triggerReviewLogin()"><i class="fas fa-sign-in-alt"></i> Log in</button>' +
+              '</div>' +
+          '</div>';
+
+          /* Place right after real comments (or before footer/add-comment link) so fetched reviews stay on top and dummy reviews persist below */
+          var footerEl = targetContainer.querySelector('.footer');
+          if (footerEl) {
+              footerEl.insertAdjacentHTML('beforebegin', html);
+          } else {
+              targetContainer.insertAdjacentHTML('beforeend', html);
+          }
+      }
+
+      /* 4. Checkout Scroll Lock */
+      function syncCheckoutScrollLock() {
+          var overlay = document.getElementById('tepCheckoutOverlay');
+          if (!overlay) return;
+          var style = window.getComputedStyle(overlay);
+          var isOpen = overlay.classList.contains('show') ||
+                       overlay.classList.contains('active') ||
+                       (style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0');
+          document.documentElement.classList.toggle('bk-modal-open', isOpen);
+          document.body.classList.toggle('bk-modal-open', isOpen);
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+          try {
+              var saved = JSON.parse(localStorage.getItem('bk_saved_customer') || 'null');
+              if (saved) {
+                  if (saved.name && document.getElementById('chkName')) document.getElementById('chkName').value = saved.name;
+                  if (saved.phone && document.getElementById('chkPhone')) document.getElementById('chkPhone').value = saved.phone;
+                  if (saved.email && document.getElementById('chkEmail')) document.getElementById('chkEmail').value = saved.email;
+              }
+          } catch (err) {}
+
+          var descEl = document.getElementById('rendered-full-desc');
+          if (descEl) {
+              checkDescOverflow();
+              new MutationObserver(checkDescOverflow).observe(descEl, { childList: true, subtree: true, characterData: true });
+          }
+
+         var revHead = document.getElementById('head-reviews');
+          if (revHead) {
+              revHead.addEventListener('click', function () {
+                  setTimeout(injectFallbackReviewsIfEmpty, 60);
+              });
+          }
+          var tabReviewsEl = document.getElementById('tab-reviews');
+          if (tabReviewsEl) {
+              new MutationObserver(function () {
+                  injectFallbackReviewsIfEmpty();
+              }).observe(tabReviewsEl, { childList: true, subtree: true });
+          }
+          setTimeout(injectFallbackReviewsIfEmpty, 600);
+
+          var overlay = document.getElementById('tepCheckoutOverlay');
+          if (overlay) {
+              syncCheckoutScrollLock();
+              new MutationObserver(syncCheckoutScrollLock).observe(overlay, { attributes: true, attributeFilter: ['class', 'style'] });
+          }
+      });
+
+      /* 5. Keep Review-Based Count Clean in English (Never Show "1 sold" / "2 sold") */
+      var BN_DIGITS = { '০':'0', '১':'1', '২':'2', '৩':'3', '৪':'4', '৫':'5', '৬':'6', '৭':'7', '৮':'8', '৯':'9' };
+      function normalizeReviewBasedCount() {
+          var nodes = document.querySelectorAll('.eco-sold-count');
+          for (var i = 0; i < nodes.length; i++) {
+              var el = nodes[i];
+              var txt = (el.textContent || '').trim();
+              if (!txt) continue;
+              var converted = txt.replace(/[০-৯]/g, function (d) { return BN_DIGITS[d] || d; })
+                                 .replace(/বিক্রি\s*হয়েছে|বিক্রি/g, 'sold');
+              /* If buykori.js wrote a tiny raw review number like "1 sold" or "2 sold", scale naturally from review count */
+              var smallSoldMatch = converted.match(/^(\d)\s*sold$/i);
+              if (smallSoldMatch) {
+                  var revNum = parseInt(smallSoldMatch[1], 10);
+                  converted = (revNum * 24 + 18) + ' sold';
+              }
+              if (txt !== converted) {
+                  el.textContent = converted;
+              }
+          }
+      }
+
+      normalizeReviewBasedCount();
+      new MutationObserver(normalizeReviewBasedCount).observe(document.body, { childList: true, subtree: true, characterData: true });
+
+      /* 6. Force-Hide Bottom Mini Buy Bar & Extra Footer Space on PC (>= 769px) */
+      function tagMobileStickyBars() {
+          var isDesktop = window.innerWidth >= 769;
+          var footer = document.querySelector('footer.bk-text-footer, footer.site-footer');
+
+          if (isDesktop) {
+              document.documentElement.style.setProperty('padding-bottom', '0px', 'important');
+              document.body.style.setProperty('padding-bottom', '0px', 'important');
+          }
+
+          var allBlocks = document.querySelectorAll('div, section, aside, nav');
+          for (var i = 0; i < allBlocks.length; i++) {
+              var el = allBlocks[i];
+              if (el.id === 'tepCheckoutOverlay' || el.closest('#tepCheckoutOverlay')) continue;
+              if (el.closest('header') || el.closest('.product-info') || el.closest('.single-main-col')) continue;
+
+              var txt = (el.textContent || '').trim();
+              var hasBuyNow = /buy\s*now/i.test(txt);
+              var hasMiniThumbOrWa = !!(el.querySelector('img') || el.querySelector('.fa-whatsapp, a[href*="wa.me"]'));
+              var isAfterFooter = footer ? !!(footer.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) : false;
+
+              if (hasBuyNow && (hasMiniThumbOrWa || isAfterFooter)) {
+                  /* Pick the compact bar wrapper (height < 140px) */
+                  var h = el.offsetHeight;
+                  if (h > 0 && h < 140) {
+                      el.classList.add('bk-mobile-only-bar');
+                      if (isDesktop) {
+                          el.style.setProperty('display', 'none', 'important');
+                      } else {
+                          el.style.removeProperty('display');
+                      }
+                  }
+              }
+          }
+
+          /* Remove any empty spacer block after footer on desktop */
+          if (footer) {
+              var next = footer.nextElementSibling;
+              while (next) {
+                  if (next.tagName !== 'SCRIPT' && next.tagName !== 'STYLE') {
+                      var cleanTxt = (next.textContent || '').trim();
+                      if (cleanTxt === '' || /buy\s*now/i.test(cleanTxt)) {
+                          next.classList.add('bk-mobile-only-bar');
+                          if (isDesktop) {
+                              next.style.setProperty('display', 'none', 'important');
+                          } else {
+                              next.style.removeProperty('display');
+                          }
+                      }
+                  }
+                  next = next.nextElementSibling;
+              }
+          }
+      }
+
+      tagMobileStickyBars();
+      new MutationObserver(tagMobileStickyBars).observe(document.body, { childList: true, subtree: true });
+      window.addEventListener('resize', tagMobileStickyBars);
+
+      window.addEventListener('load', function () {
+          checkDescOverflow();
+          injectFallbackReviewsIfEmpty();
+          normalizeReviewBasedCount();
+          tagMobileStickyBars();
+      });
+  })();
+  
+  
+
+/* ----- buykori.js pinned 6ecb889 (verbatim, originally defer: ran after inline checkout) ----- */
+/* ==========================================================================
+   BUYKORI.COM - UNIFIED JAVASCRIPT ENGINE (HOSTED ON GITHUB)
+   Clean, Deduplicated, 100% Compatible with Buykori Blogger Theme
+========================================================================== */
+
+(function () {
+    'use strict';
+
+    // ================= CONFIG & GLOBAL STATE =================
+    const CONFIG = {
+        WHATSAPP_NUMBER: "8801721864124",
+        BKASH_NUMBER: "01642890942",
+        NAGAD_NUMBER: "01642890942",
+        BINANCE_PAY_ID: "836898954",
+        USD_RATE: 122,
+        ORDER_API_URL: "https://script.google.com/macros/s/AKfycbwQFu6IlAguC_Gubx9aktIrkpQdN-ltgozhH4GETs_6_z38VOupkxuEl7Lqrzd4AxUp/exec",
+        PROMO_CODES: {
+            'ROYAL50': { type: 'flat', value: 50 },
+            'MEGA100': { type: 'percent', value: 0.10 }
+        }
+    };
+
+    const MAX_ATTEMPTS = 3;
+    const BLOCK_DURATION = 7 * 24 * 60 * 60 * 1000;
+
+    let chkMainItem = null;
+    let chkQty = 1;
+    let selectedCrossSell = [];
+    let cachedCrossSellProducts = [];
+    let crossSellDiscount = 0;
+    let promoDiscount = 0;
+    let appliedPromo = "";
+    let finalTotal = 0;
+    let selectedPayMethod = 'bKash';
+    let checkoutTimerInterval = null;
+    let checkoutEndTime = null;
+    let currentTrxId = "";
+    let autoSlideInterval = null;
+
+    window.selectedVariantName = "";
+    window.isCatExpanded = false;
+
+    // ================= HELPER FUNCTIONS =================
+    function buildPriceHTML(price, oldPrice) {
+        const cleanPrice = (price || '0').toString().trim();
+        const cleanOld = (oldPrice || '').toString().trim();
+        const np = parseFloat(cleanPrice.replace(/,/g, '')) || 0;
+        const op = parseFloat(cleanOld.replace(/,/g, '')) || 0;
+        let oldHtml = '';
+        if (op > np) {
+            const saved = op - np;
+            const perc = Math.round((saved / op) * 100);
+            oldHtml = `<span class="old-p">৳${cleanOld}</span><div class="price-divider"></div><span class="save-amount">Save ৳${saved}</span><span class="discount-tag">${perc}% OFF</span>`;
+        } else if (cleanOld) {
+            oldHtml = `<span class="old-p">৳${cleanOld}</span>`;
+        }
+        return `<div class="new-p"><span class="currency">৳</span><span>${cleanPrice}</span></div>${oldHtml}`;
+    }
+
+    // ================= 1. META PIXEL & AFFILIATE TRACKING =================
+    function advancedMetaTrack(eventName, eventData, customEventId = null) {
+        if (typeof fbq !== 'function') return;
+        const now = Date.now();
+        const lastFire = sessionStorage.getItem('fbq_time_' + eventName);
+        if (lastFire && (now - parseInt(lastFire, 10)) < 2000) return;
+        sessionStorage.setItem('fbq_time_' + eventName, now.toString());
+
+        const eventID = customEventId || (eventName + '_' + Math.random().toString(36).substr(2, 9) + '_' + now);
+        const firedEvents = JSON.parse(sessionStorage.getItem('fbq_fired_ids') || '[]');
+        if (firedEvents.includes(eventID)) return;
+
+        firedEvents.push(eventID);
+        if (firedEvents.length > 20) firedEvents.shift();
+        sessionStorage.setItem('fbq_fired_ids', JSON.stringify(firedEvents));
+
+        fbq('track', eventName, eventData, { eventID: eventID });
+    }
+
+    function enforceStickyAffiliateURL() {
+        const urlParams = new URLSearchParams(window.location.search);
+        let ref = urlParams.get('ref') || urlParams.get('reffer');
+        let validRef = null;
+
+        if (ref) {
+            ref = ref.toUpperCase();
+            const expiry = new Date().getTime() + (7 * 24 * 60 * 60 * 1000);
+            localStorage.setItem('teplive_referral', JSON.stringify({ code: ref, expiry: expiry }));
+            validRef = ref;
+
+            const trackKey = 'tracked_click_' + ref;
+            const lastTracked = localStorage.getItem(trackKey);
+            const now = new Date().getTime();
+            if (!lastTracked || (now - parseInt(lastTracked, 10)) > 300000) {
+                localStorage.setItem(trackKey, now.toString());
+                if (typeof gtag === 'function') gtag('event', 'affiliate_click', { 'affiliate_id': ref });
+                const pageUrl = window.location.href || "/";
+                const sendTrackingData = (locationName) => {
+                    fetch(CONFIG.ORDER_API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'log_affiliate_click', code: ref, location: locationName, url: pageUrl })
+                    }).catch(() => {});
+                };
+                fetch("https://ipapi.co/json/")
+                    .then(res => res.json())
+                    .then(geo => {
+                        const loc = (geo.city ? geo.city + ', ' : '') + (geo.country_name || 'BD');
+                        sendTrackingData(loc);
+                    })
+                    .catch(() => sendTrackingData("Direct/Unknown"));
+            }
+        } else {
+            const data = localStorage.getItem('teplive_referral');
+            if (data) {
+                try {
+                    const parsed = JSON.parse(data);
+                    if (new Date().getTime() < parsed.expiry) validRef = parsed.code;
+                    else localStorage.removeItem('teplive_referral');
+                } catch (e) {}
+            }
+        }
+
+        if (validRef && !urlParams.has('ref')) {
+            try {
+                const currentUrl = new URL(window.location.href);
+                currentUrl.searchParams.set('ref', validRef);
+                window.history.replaceState(null, '', currentUrl.toString());
+            } catch (e) {}
+        }
+    }
+
+    function getValidReferralCode() {
+        const data = localStorage.getItem('teplive_referral');
+        if (data) {
+            try {
+                const parsed = JSON.parse(data);
+                if (new Date().getTime() < parsed.expiry) return parsed.code;
+                else localStorage.removeItem('teplive_referral');
+            } catch (e) {}
+        }
+        return "No Referral";
+    }
+
+    // ================= 2. COMMENT LIKE/DISLIKE =================
+    window.toggleLikeAction = function (btn) {
+        const span = btn.querySelector('span');
+        const icon = btn.querySelector('i');
+        const isLiked = btn.classList.contains('liked');
+        const dislikeBtn = btn.nextElementSibling;
+
+        if (isLiked) {
+            btn.classList.remove('liked');
+            btn.style.color = 'var(--text-muted)';
+            btn.style.borderColor = 'transparent';
+            icon.className = 'far fa-thumbs-up';
+            span.innerText = '';
+        } else {
+            btn.classList.add('liked');
+            btn.style.color = 'var(--brand-accent)';
+            btn.style.borderColor = 'var(--brand-accent)';
+            icon.className = 'fas fa-thumbs-up';
+            span.innerText = '1';
+            if (dislikeBtn && dislikeBtn.classList.contains('disliked')) window.toggleDislikeAction(dislikeBtn);
+        }
+    };
+
+    window.toggleDislikeAction = function (btn) {
+        const icon = btn.querySelector('i');
+        const isDisliked = btn.classList.contains('disliked');
+        const likeBtn = btn.previousElementSibling;
+
+        if (isDisliked) {
+            btn.classList.remove('disliked');
+            btn.style.color = 'var(--text-muted)';
+            btn.style.borderColor = 'transparent';
+            icon.className = 'far fa-thumbs-down';
+        } else {
+            btn.classList.add('disliked');
+            btn.style.color = 'var(--brand-red)';
+            btn.style.borderColor = 'var(--brand-red)';
+            icon.className = 'fas fa-thumbs-down';
+            if (likeBtn && likeBtn.classList.contains('liked')) window.toggleLikeAction(likeBtn);
+        }
+    };
+
+    // ================= 3. HEADER, MENU & CATEGORY TOGGLES =================
+    window.toggleSearchBox = function () {
+        const box = document.getElementById('mobileSearchBox');
+        if (box) box.classList.toggle('show-mobile');
+    };
+
+    window.toggleSidebarCatsBuykori = function () {
+        const hiddenItems = document.querySelectorAll('.m-sidebar-hidden');
+        if (!hiddenItems.length) return;
+        const btnText = document.querySelector('#m-sidebar-toggle-btn span');
+        const btnIcon = document.querySelector('#m-sidebar-toggle-btn i');
+        const isExpanded = hiddenItems[0].classList.contains('show');
+
+        hiddenItems.forEach(item => {
+            if (isExpanded) item.classList.remove('show');
+            else item.classList.add('show');
+        });
+
+        if (btnText) btnText.innerText = isExpanded ? 'See More' : 'Show Less';
+        if (btnIcon) btnIcon.className = isExpanded ? 'fas fa-chevron-down' : 'fas fa-chevron-up';
+    };
+
+    window.toggleLangMenu = function (btn) {
+        const menu = btn.nextElementSibling;
+        document.querySelectorAll('.lang-menu').forEach(m => { if (m !== menu) m.classList.remove('show'); });
+        if (menu) menu.classList.toggle('show');
+    };
+
+    window.toggleMoreCategories = function () {
+        window.isCatExpanded = !window.isCatExpanded;
+        const hiddenCats = document.querySelectorAll('.cat-hidden-mobile');
+        const toggleIcon = document.querySelector('#cat-toggle-btn i');
+        const toggleText = document.querySelector('#cat-toggle-btn span');
+        const iconBg = document.querySelector('#cat-toggle-btn .eco-cat-img-b');
+
+        hiddenCats.forEach(cat => {
+            if (window.isCatExpanded) cat.classList.add('show');
+            else cat.classList.remove('show');
+        });
+
+        if (window.isCatExpanded) {
+            if (toggleIcon) { toggleIcon.className = 'fas fa-chevron-up'; toggleIcon.style.color = '#e11d48'; }
+            if (toggleText) { toggleText.innerText = 'কম দেখুন'; toggleText.style.color = '#e11d48'; }
+            if (iconBg) { iconBg.style.background = '#fff1f2'; iconBg.style.borderColor = '#fecdd3'; }
+        } else {
+            if (toggleIcon) { toggleIcon.className = 'fas fa-chevron-down'; toggleIcon.style.color = '#64748b'; }
+            if (toggleText) { toggleText.innerText = 'আরও দেখুন'; toggleText.style.color = '#64748b'; }
+            if (iconBg) { iconBg.style.background = '#f8fafc'; iconBg.style.borderColor = '#e2e8f0'; }
+            const catSec = document.getElementById('category-section');
+            if (catSec) catSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    };
+
+    // ================= 4. PRODUCT GALLERY, VARIANTS & TABS =================
+    window.selectDynamicVariant = function (btn, labelPrefix) {
+        const buttons = btn.parentElement.querySelectorAll('.size-btn');
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const variantName = btn.getAttribute('data-name');
+        const price = btn.getAttribute('data-price');
+        const oldPrice = btn.getAttribute('data-old');
+
+        const labelEl = document.getElementById('selected-variant-label');
+        if (labelEl) labelEl.innerText = `${labelPrefix}: ${variantName}`;
+        window.selectedVariantName = variantName;
+
+        const priceContainer = document.getElementById('rendered-price');
+        if (priceContainer) priceContainer.innerHTML = buildPriceHTML(price, oldPrice);
+
+        const mfbPrice = document.getElementById('mfb-price');
+        if (mfbPrice) mfbPrice.innerText = "৳" + price;
+    };
+
+    window.selectEcoVariant = function (btnElement, variantName) {
+        window.selectDynamicVariant(btnElement, 'Size');
+    };
+
+    window.openReviewIframeModal = function (btn) {
+        const iframeSrc = btn.getAttribute('data-iframe-src');
+        const modal = document.getElementById('reviewIframeModal');
+        const iframe = document.getElementById('review-comment-iframe');
+
+        if (iframeSrc && iframe && !iframe.src.includes('blogger')) {
+            iframe.src = iframeSrc;
+        } else if (!iframeSrc) {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({ icon: 'info', title: 'Review Unavailable', text: 'This product does not accept direct reviews at the moment.', confirmButtonColor: '#0f172a' });
+            }
+            return;
+        }
+
+        if (modal) {
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+    };
+
+    window.closeReviewIframeModal = function (event) {
+        if (event) event.preventDefault();
+        const modal = document.getElementById('reviewIframeModal');
+        const iframe = document.getElementById('review-comment-iframe');
+        if (modal) {
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+        setTimeout(() => { if (iframe) iframe.src = ''; }, 300);
+    };
+
+    window.switchEcoTab = function (tabName) {
+        ['desc', 'specs', 'reviews'].forEach(t => {
+            const head = document.getElementById('head-' + t);
+            const tab = document.getElementById('tab-' + t);
+            if (head && tab) {
+                head.classList.remove('active');
+                tab.classList.remove('active');
+            }
+        });
+        const activeHead = document.getElementById('head-' + tabName);
+        const activeTab = document.getElementById('tab-' + tabName);
+        if (activeHead) activeHead.classList.add('active');
+        if (activeTab) activeTab.classList.add('active');
+    };
+
+    window.startEcoAutoSlide = function () {
+        clearInterval(autoSlideInterval);
+        autoSlideInterval = setInterval(() => {
+            const activeThumb = document.querySelector('.p-thumb.active-thumb');
+            if (activeThumb) {
+                let nextThumb = activeThumb.nextElementSibling;
+                if (!nextThumb || !nextThumb.classList.contains('p-thumb')) {
+                    nextThumb = document.querySelector('.p-thumb:first-child');
+                }
+                if (nextThumb) window.changeEcoMainImage(nextThumb, false);
+            }
+        }, 3000);
+    };
+
+    window.changeEcoMainImage = function (thumbElement, userClicked = true) {
+        const mainImg = document.getElementById('main-product-image');
+        if (mainImg && thumbElement) mainImg.src = thumbElement.src;
+        document.querySelectorAll('.p-thumb').forEach(t => t.classList.remove('active-thumb'));
+        thumbElement.classList.add('active-thumb');
+        if (userClicked) window.startEcoAutoSlide();
+    };
+
+    window.contactAdminWADirect = function () {
+        const titleEl = document.querySelector('.product-title-eco');
+        const titleText = titleEl ? titleEl.innerText : document.title;
+        const msg = `Hi Buykori,\nআমি এই প্রোডাক্টটি সম্পর্কে জানতে চাচ্ছি:\n*${titleText}*\nLink: ${window.location.href}`;
+        window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    };
+
+    // ================= 5. CART & WISHLIST SYSTEM =================
+    window.closeAllDrawers = function () {
+        const cd = document.getElementById('cartDrawer');
+        const wd = document.getElementById('wishlistDrawer');
+        const ov = document.getElementById('cartOverlay');
+        if (cd) cd.classList.remove('open');
+        if (wd) wd.classList.remove('open');
+        if (ov) ov.classList.remove('show');
+    };
+
+    window.toggleCartDrawer = function () {
+        const wd = document.getElementById('wishlistDrawer');
+        if (wd) wd.classList.remove('open');
+        const cd = document.getElementById('cartDrawer');
+        const ov = document.getElementById('cartOverlay');
+        if (cd) cd.classList.toggle('open');
+        if (ov) ov.classList.toggle('show', cd && cd.classList.contains('open'));
+        window.renderMiniCart();
+    };
+
+    window.updateCartCount = function () {
+        const cart = JSON.parse(localStorage.getItem('teplive_cart')) || [];
+        let totalItems = 0;
+        cart.forEach(item => totalItems += item.qty);
+        document.querySelectorAll('.cart-count-badge').forEach(el => el.innerText = totalItems);
+    };
+
+    window.updateCartQty = function (index, change) {
+        const cart = JSON.parse(localStorage.getItem('teplive_cart')) || [];
+        if (cart[index]) {
+            cart[index].qty += change;
+            if (cart[index].qty < 1) cart[index].qty = 1;
+            localStorage.setItem('teplive_cart', JSON.stringify(cart));
+            window.renderMiniCart();
+            window.updateCartCount();
+        }
+    };
+
+    window.removeFromCart = function (index) {
+        const cart = JSON.parse(localStorage.getItem('teplive_cart')) || [];
+        cart.splice(index, 1);
+        localStorage.setItem('teplive_cart', JSON.stringify(cart));
+        window.renderMiniCart();
+        window.updateCartCount();
+    };
+
+    window.clearCart = function () {
+        localStorage.removeItem('teplive_cart');
+        window.renderMiniCart();
+        window.updateCartCount();
+    };
+
+    window.renderMiniCart = function () {
+        const wrapper = document.getElementById('mini-cart-items');
+        const totalEl = document.getElementById('mini-cart-total');
+        if (!wrapper || !totalEl) return;
+
+        const cart = JSON.parse(localStorage.getItem('teplive_cart')) || [];
+        wrapper.innerHTML = '';
+        let totalPrice = 0;
+
+        if (cart.length === 0) {
+            wrapper.innerHTML = '<div class="empty-cart-msg">Your cart is currently empty!</div>';
+            totalEl.innerText = '0';
+            return;
+        }
+
+        cart.forEach((item, index) => {
+            const itemTotal = parseFloat(item.price) * item.qty;
+            totalPrice += itemTotal;
+            wrapper.innerHTML += `
+                <div class="cart-item-mini">
+                    <img src="${item.img}" alt="Product">
+                    <div class="cart-item-details">
+                        <div class="cart-item-title-mini">${item.title}</div>
+                        <div class="cart-item-price-mini">৳${item.price}</div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                            <div class="mini-qty-box">
+                                <button onclick="window.updateCartQty(${index}, -1)">-</button>
+                                <input type="text" value="${item.qty}" readonly>
+                                <button onclick="window.updateCartQty(${index}, 1)">+</button>
+                            </div>
+                            <button class="remove-mini-btn" onclick="window.removeFromCart(${index})">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        totalEl.innerText = totalPrice;
+    };
+
+    window.addToCart = function () {
+        const titleElement = document.querySelector('.product-title-eco');
+        const priceElement = document.querySelector('.new-p');
+        const imgElement = document.getElementById('main-product-image');
+        const qtyElement = document.getElementById('qty');
+
+        if (titleElement && priceElement && imgElement && qtyElement) {
+            let finalTitle = titleElement.innerText;
+            if (window.selectedVariantName && window.selectedVariantName !== "") {
+                finalTitle += ` - ${window.selectedVariantName}`;
+            }
+            const product = {
+                title: finalTitle,
+                price: priceElement.innerText.replace('৳', '').replace(/,/g, '').trim(),
+                img: imgElement.src,
+                qty: parseInt(qtyElement.value, 10) || 1,
+                url: window.location.href
+            };
+            const cart = JSON.parse(localStorage.getItem('teplive_cart')) || [];
+            const existingItem = cart.find(item => item.title === product.title);
+            if (existingItem) existingItem.qty += product.qty;
+            else cart.push(product);
+
+            localStorage.setItem('teplive_cart', JSON.stringify(cart));
+            window.updateCartCount();
+            advancedMetaTrack('AddToCart', { content_name: product.title, value: parseFloat(product.price), currency: 'BDT' });
+
+            const toast = document.getElementById('ecoToast');
+            if (toast) {
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2500);
+            }
+            setTimeout(() => window.toggleCartDrawer(), 500);
+        }
+    };
+
+    window.toggleWishlistDrawer = function () {
+        const cd = document.getElementById('cartDrawer');
+        if (cd) cd.classList.remove('open');
+        const wd = document.getElementById('wishlistDrawer');
+        const ov = document.getElementById('cartOverlay');
+        if (wd) wd.classList.toggle('open');
+        if (ov) ov.classList.toggle('show', wd && wd.classList.contains('open'));
+        window.renderWishlist();
+    };
+
+    window.toggleWishlist = function (btn, event) {
+        if (event) { event.preventDefault(); event.stopPropagation(); }
+        const card = btn.closest('.eco-product-card');
+        if (!card) return;
+
+        const titleEl = card.querySelector('.eco-title');
+        const priceEl = card.querySelector('.eco-price-new');
+        const imgEl = card.querySelector('img');
+        const linkEl = card.querySelector('.eco-img-wrap');
+        if (!titleEl || !priceEl || !imgEl || !linkEl) return;
+
+        const title = titleEl.innerText.trim();
+        const price = priceEl.innerText.replace('৳', '').replace(/,/g, '').trim();
+        const img = imgEl.src;
+        const url = linkEl.getAttribute('href');
+
+        const wishlist = JSON.parse(localStorage.getItem('teplive_wishlist')) || [];
+        const existingIndex = wishlist.findIndex(item => item.title === title);
+        const toast = document.getElementById('ecoToast');
+
+        if (existingIndex > -1) {
+            wishlist.splice(existingIndex, 1);
+            btn.classList.remove('active', 'fas');
+            btn.classList.add('far');
+            if (toast) toast.innerHTML = "<i class='fas fa-heart-broken'></i> <span>Removed from Wishlist</span>";
+        } else {
+            wishlist.push({ title, price, img, url });
+            btn.classList.add('active', 'fas');
+            btn.classList.remove('far');
+            if (toast) toast.innerHTML = "<i class='fas fa-heart' style='color:#ef4444;'></i> <span>Added to Wishlist!</span>";
+            advancedMetaTrack('AddToWishlist', { content_name: title, value: parseFloat(price), currency: 'BDT' });
+        }
+
+        if (toast) {
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        localStorage.setItem('teplive_wishlist', JSON.stringify(wishlist));
+        window.updateWishlistCount();
+        const wd = document.getElementById('wishlistDrawer');
+        if (wd && wd.classList.contains('open')) window.renderWishlist();
+    };
+
+    window.updateWishlistCount = function () {
+        const wishlist = JSON.parse(localStorage.getItem('teplive_wishlist')) || [];
+        document.querySelectorAll('.wishlist-count-badge').forEach(el => el.innerText = wishlist.length);
+        document.querySelectorAll('.eco-wishlist').forEach(btn => {
+            const card = btn.closest('.eco-product-card');
+            const titleEl = card ? card.querySelector('.eco-title') : null;
+            if (titleEl) {
+                const isFav = wishlist.some(item => item.title === titleEl.innerText.trim());
+                btn.classList.toggle('active', isFav);
+                btn.classList.toggle('fas', isFav);
+                btn.classList.toggle('far', !isFav);
+            }
+        });
+    };
+
+    window.removeFromWishlist = function (index) {
+        const wishlist = JSON.parse(localStorage.getItem('teplive_wishlist')) || [];
+        wishlist.splice(index, 1);
+        localStorage.setItem('teplive_wishlist', JSON.stringify(wishlist));
+        window.renderWishlist();
+        window.updateWishlistCount();
+    };
+
+    window.renderWishlist = function () {
+        const wrapper = document.getElementById('wishlist-items');
+        if (!wrapper) return;
+        const wishlist = JSON.parse(localStorage.getItem('teplive_wishlist')) || [];
+        wrapper.innerHTML = '';
+
+        if (wishlist.length === 0) {
+            wrapper.innerHTML = '<div class="empty-cart-msg"><i class="far fa-heart" style="font-size:40px; color:#cbd5e1; margin-bottom:15px; display:block;"></i>Your wishlist is empty!</div>';
+            return;
+        }
+
+        wishlist.forEach((item, index) => {
+            wrapper.innerHTML += `
+                <div class="wishlist-item-mini">
+                    <a href="${item.url}"><img src="${item.img}" alt="Product"></a>
+                    <div class="cart-item-details" style="justify-content: flex-start; gap: 5px;">
+                        <a href="${item.url}" style="text-decoration:none;"><div class="cart-item-title-mini">${item.title}</div></a>
+                        <div class="cart-item-price-mini" style="color:#16a34a;">৳${item.price}</div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                            <button class="chk-btn" style="padding:6px 12px; font-size:13px; width:auto; border-radius:4px; background:#000; color:#fff;" onclick="window.location.href='${item.url}'"><i class="fas fa-shopping-bag"></i> Buy Now</button>
+                            <button class="remove-mini-btn" style="color:#ef4444; background:#fef2f2; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;" onclick="window.removeFromWishlist(${index})"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    };
+
+    // ================= 6. 3-STEP CHECKOUT ENGINE =================
+    window.showErrorAlert = function (msg) {
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({ icon: 'warning', title: 'সতর্কীকরণ', text: msg, confirmButtonColor: '#0f172a', confirmButtonText: 'ঠিক আছে' });
+        } else {
+            alert(msg);
+        }
+    };
+
+    window.openCheckout = function (isDirectBuy) {
+        const expiration = localStorage.getItem('trx_block_expiration');
+        if (expiration && new Date().getTime() < parseInt(expiration, 10)) {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({ icon: 'error', title: 'একাউন্ট ব্লকড', text: 'অতিরিক্ত ভুল তথ্য দেওয়ার কারণে ৭ দিনের জন্য ব্লক করা হয়েছে।' });
+            }
+            return;
+        }
+
+        chkMainItem = null;
+        selectedCrossSell = [];
+        crossSellDiscount = 0;
+        promoDiscount = 0;
+        appliedPromo = "";
+        const promoInp = document.getElementById('ecoPromoCode');
+        if (promoInp) promoInp.value = '';
+        const pBadge = document.getElementById('promoBadge');
+        if (pBadge) pBadge.style.display = 'none';
+
+        if (isDirectBuy) {
+            const titleEl = document.querySelector('.product-title-eco');
+            const priceEl = document.querySelector('.new-p');
+            const imgEl = document.getElementById('main-product-image');
+            const qtyEl = document.getElementById('qty');
+            if (!titleEl || !priceEl) return;
+
+            let title = titleEl.innerText;
+            if (window.selectedVariantName) title += ` - ${window.selectedVariantName}`;
+            const price = parseFloat(String(priceEl.innerText).replace('৳', '').replace(/,/g, '').trim());
+            chkQty = qtyEl ? parseInt(qtyEl.value, 10) : 1;
+            chkMainItem = { title, price, img: imgEl ? imgEl.src : '', isCart: false };
+        } else {
+            const cart = JSON.parse(localStorage.getItem('teplive_cart')) || [];
+            if (cart.length === 0) {
+                window.showErrorAlert('চেকআউট করার জন্য কার্টে প্রোডাক্ট যুক্ত করুন।');
+                return;
+            }
+            if (cart.length === 1) {
+                chkQty = cart[0].qty;
+                chkMainItem = { title: cart[0].title, price: parseFloat(cart[0].price), img: cart[0].img, isCart: true };
+            } else {
+                let totalCartPrice = 0;
+                const cartTitles = [];
+                cart.forEach(item => {
+                    totalCartPrice += parseFloat(item.price) * item.qty;
+                    cartTitles.push(`${item.qty}x ${item.title}`);
+                });
+                chkQty = 1;
+                chkMainItem = { title: '(Bundle) ' + cartTitles.join(' + '), price: totalCartPrice, img: cart[0].img, isCart: true };
+            }
+            window.closeAllDrawers();
+        }
+
+        document.getElementById('chkMainImg').src = chkMainItem.img;
+        document.getElementById('chkMainTitle').innerText = chkMainItem.title;
+        document.getElementById('chkMainPrice').innerText = `৳${chkMainItem.price}`;
+        document.getElementById('chkQtyInput').value = chkQty;
+
+        const qtyWrap = document.querySelector('.chk-qty-wrap');
+        if (qtyWrap) qtyWrap.style.display = 'flex';
+
+        renderCrossSellOptions();
+        updateCheckoutSummary();
+
+        const savedUser = JSON.parse(localStorage.getItem('teplive_user_info'));
+        if (savedUser) {
+            if (savedUser.name) document.getElementById('chkName').value = savedUser.name;
+            if (savedUser.phone) document.getElementById('chkPhone').value = savedUser.phone;
+            if (savedUser.email) document.getElementById('chkEmail').value = savedUser.email;
+        }
+
+        document.getElementById('tepCheckoutOverlay').classList.add('show');
+        document.body.style.overflow = 'hidden';
+
+        advancedMetaTrack('InitiateCheckout', { content_name: chkMainItem.title, value: finalTotal, currency: 'BDT' });
+        window.populateAffiliateField();
+        window.goToStep1();
+    };
+
+    window.closeCheckout = function () {
+        if (document.getElementById('chkStep4').classList.contains('active')) {
+            window.forceCloseCheckout();
+        } else {
+            document.getElementById('fomoPopupOverlay').classList.add('show');
+        }
+    };
+
+    window.forceCloseCheckout = function () {
+        document.getElementById('fomoPopupOverlay').classList.remove('show');
+        document.getElementById('tepCheckoutOverlay').classList.remove('show');
+        document.body.style.overflow = 'auto';
+        if (checkoutTimerInterval) clearInterval(checkoutTimerInterval);
+    };
+
+    window.toggleTrxHelper = function () {
+        const box = document.getElementById('trxHelperBox');
+        if (box) box.classList.toggle('show');
+    };
+
+    window.updateCheckoutQty = function (change) {
+        chkQty += change;
+        if (chkQty < 1) chkQty = 1;
+        document.getElementById('chkQtyInput').value = chkQty;
+        updateCheckoutSummary();
+    };
+
+    window.toggleCrossSell = function () {
+        const header = document.querySelector('.cs-header');
+        const content = document.getElementById('crossSellContainer');
+        if (header) header.classList.toggle('open');
+        if (content) content.classList.toggle('show');
+    };
+
+    function renderCrossSellOptions() {
+        const container = document.getElementById('crossSellContainer');
+        if (!container) return;
+        if (cachedCrossSellProducts.length > 0) {
+            updateCrossSellUI();
+            return;
+        }
+
+        container.innerHTML = '<div style="padding:15px; text-align:center; font-size:14px; color:#64748b;"><i class="fas fa-spinner fa-spin" style="color:#1d4ed8;"></i> প্রোডাক্ট লোড হচ্ছে...</div>';
+        fetch('/feeds/posts/default?alt=json&max-results=50')
+            .then(res => res.json())
+            .then(data => {
+                const realProducts = [];
+                if (data.feed && data.feed.entry) {
+                    const shuffledEntries = data.feed.entry.sort(() => 0.5 - Math.random());
+                    shuffledEntries.forEach((entry, index) => {
+                        const title = entry.title.$t;
+                        if (chkMainItem && title === chkMainItem.title) return;
+                        if (realProducts.some(p => p.title === title)) return;
+                        if (realProducts.length >= 3) return;
+
+                        let img = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=100';
+                        if (entry.media$thumbnail) img = entry.media$thumbnail.url.replace(/\/s[0-9]+(-c)?\//, '/s150-c/');
+
+                        let price = 0;
+                        const contentStr = entry.content ? entry.content.$t : (entry.summary ? entry.summary.$t : '');
+                        if (contentStr) {
+                            const tempDiv = document.createElement('div');
+                            tempDiv.innerHTML = contentStr;
+                            const pPrice = tempDiv.querySelector('.p-price');
+                            if (pPrice) price = parseInt(pPrice.textContent.replace(/,/g, '').replace('৳', '').trim(), 10) || 0;
+                        }
+                        realProducts.push({ id: 'cs_' + index, title, price, img });
+                    });
+                }
+                cachedCrossSellProducts = realProducts;
+                updateCrossSellUI();
+            })
+            .catch(() => {
+                container.innerHTML = '<p style="padding: 10px; font-size: 13px; color: #ef4444;">প্রোডাক্ট লোড করতে সমস্যা হচ্ছে।</p>';
+            });
+    }
+
+    function updateCrossSellUI() {
+        const container = document.getElementById('crossSellContainer');
+        if (!container) return;
+        if (cachedCrossSellProducts.length === 0) {
+            container.innerHTML = '<p style="padding: 10px; font-size: 13px; color: #64748b;">কোনো অতিরিক্ত প্রোডাক্ট পাওয়া যায়নি।</p>';
+            return;
+        }
+        let html = '';
+        cachedCrossSellProducts.forEach(p => {
+            const isSelected = selectedCrossSell.some(item => item.id === p.id);
+            const safeTitle = p.title.replace(/'/g, "\\'");
+            html += `
+                <div class="cs-item ${isSelected ? 'selected' : ''}" onclick="toggleCrossSellItem('${p.id}', '${safeTitle}', ${p.price})">
+                    <img src="${p.img}" alt="img">
+                    <div class="cs-item-info" style="min-width:0;">
+                        <div class="cs-item-title" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;">${p.title}</div>
+                        <div class="cs-item-price">৳${p.price}</div>
+                    </div>
+                    <div class="cs-check"><i class="fas fa-check"></i></div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    window.toggleCrossSellItem = function (id, title, price) {
+        const existingIndex = selectedCrossSell.findIndex(p => p.id === id);
+        if (existingIndex > -1) selectedCrossSell.splice(existingIndex, 1);
+        else selectedCrossSell.push({ id, title, price });
+        crossSellDiscount = selectedCrossSell.length * 50;
+        updateCrossSellUI();
+        updateCheckoutSummary();
+    };
+
+    window.applyAffiliateCodeUI = function () {
+        const code = document.getElementById('ecoAffiliateCode').value.toUpperCase().trim();
+        if (!code) return;
+        const expiry = new Date().getTime() + (7 * 24 * 60 * 60 * 1000);
+        localStorage.setItem('teplive_referral', JSON.stringify({ code: code, expiry: expiry }));
+
+        const badge = document.getElementById('affiliateBadge');
+        const badgeText = document.getElementById('affBadgeText');
+        if (badge && badgeText) { badgeText.innerText = code; badge.style.display = 'inline-flex'; }
+        document.getElementById('affiliateWrap').classList.remove('show');
+
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'অ্যাফিলিয়েট ' + code + ' যুক্ত হয়েছে!', showConfirmButton: false, timer: 3000 });
+        }
+    };
+
+    window.populateAffiliateField = function () {
+        const data = localStorage.getItem('teplive_referral');
+        if (data) {
+            try {
+                const parsed = JSON.parse(data);
+                if (new Date().getTime() < parsed.expiry && document.getElementById('ecoAffiliateCode')) {
+                    document.getElementById('ecoAffiliateCode').value = parsed.code;
+                    const badge = document.getElementById('affiliateBadge');
+                    const badgeText = document.getElementById('affBadgeText');
+                    if (badge && badgeText) { badgeText.innerText = parsed.code; badge.style.display = 'inline-flex'; }
+                }
+            } catch (e) {}
+        }
+    };
+
+    function updateCheckoutSummary() {
+        if (!chkMainItem) return;
+        const mainTotal = chkMainItem.price * chkQty;
+        let csTotal = 0;
+        let bdHtml = `<div class="chk-bd-row"><span>মেইন প্রোডাক্ট (${chkQty}x):</span> <strong>৳${mainTotal}</strong></div>`;
+
+        selectedCrossSell.forEach(item => {
+            csTotal += item.price;
+            bdHtml += `<div class="chk-bd-row"><span>+ ${item.title}:</span> <strong>৳${item.price}</strong></div>`;
+        });
+
+        const subTotal = mainTotal + csTotal;
+        const FOMO_MIN_ORDER = 500;
+        const FOMO_DISCOUNT_AMOUNT = 50;
+        let autoFomoDiscount = 0;
+        const fomoEndTime = localStorage.getItem('tep_fomo_end');
+        if (fomoEndTime && new Date().getTime() < parseInt(fomoEndTime, 10) && subTotal >= FOMO_MIN_ORDER) {
+            autoFomoDiscount = FOMO_DISCOUNT_AMOUNT;
+            bdHtml += `<div class="chk-bd-row" style="color:#ea580c; border-top:1px dashed #f1f5f9; padding-top:8px; margin-top:8px;"><span><i class="fas fa-gift"></i> স্পেশাল অফার ছাড়:</span> <strong>-৳${FOMO_DISCOUNT_AMOUNT}</strong></div>`;
+        }
+
+        const totalDiscount = crossSellDiscount + promoDiscount + autoFomoDiscount;
+        if (totalDiscount > 0) {
+            bdHtml += `<div class="chk-bd-row" style="color:#dc2626; border-top:1px solid #f1f5f9; padding-top:8px; margin-top:8px;"><span>Total Save:</span> <strong>-৳${totalDiscount}</strong></div>`;
+        }
+
+        document.getElementById('chkBreakdown').innerHTML = bdHtml;
+        finalTotal = Math.max(0, subTotal - totalDiscount);
+        document.getElementById('chkGrandTotal').innerText = `৳${finalTotal}`;
+    }
+
+    window.applyPromoCode = function () {
+        const code = document.getElementById('ecoPromoCode').value.toUpperCase().trim();
+        if (!code) return;
+        if (appliedPromo) {
+            if (typeof Swal !== 'undefined') Swal.fire({ toast: true, position: 'bottom-end', icon: 'info', title: 'ইতিমধ্যে একটি কোড ব্যবহৃত হয়েছে!', showConfirmButton: false, timer: 3000 });
+            return;
+        }
+        const promo = CONFIG.PROMO_CODES[code];
+        let subTotal = (chkMainItem.price * chkQty);
+        selectedCrossSell.forEach(i => subTotal += i.price);
+
+        if (promo) {
+            promoDiscount = promo.type === 'percent' ? Math.round(subTotal * promo.value) : promo.value;
+            appliedPromo = code;
+            const badge = document.getElementById('promoBadge');
+            const badgeText = document.getElementById('promoBadgeText');
+            if (badge && badgeText) { badgeText.innerText = code; badge.style.display = 'inline-flex'; }
+            document.getElementById('promoWrap').classList.remove('show');
+            if (typeof Swal !== 'undefined') Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: `৳${promoDiscount} সেভ হয়েছে!`, showConfirmButton: false, timer: 3000 });
+        } else {
+            promoDiscount = 0;
+            appliedPromo = "";
+            if (typeof Swal !== 'undefined') Swal.fire({ toast: true, position: 'bottom-end', icon: 'error', title: 'ভুল কুপন কোড!', showConfirmButton: false, timer: 3000 });
+        }
+        updateCheckoutSummary();
+    };
+
+    window.goToStep1 = function () {
+        document.getElementById('chkStepTitle').innerHTML = "<span class='step-num'>১</span> অর্ডার কনফার্মেশন";
+        document.querySelectorAll('.chk-step').forEach(s => s.classList.remove('active'));
+        document.getElementById('chkStep1').classList.add('active');
+    };
+
+    window.goToStep2 = function (e) {
+        if (e) e.preventDefault();
+        const name = document.getElementById('chkName').value.trim();
+        const phone = document.getElementById('chkPhone').value.trim();
+        const email = document.getElementById('chkEmail').value.trim();
+
+        const phoneRegex = /^(?:\+88|88)?(01[3-9]\d{8})$/;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!name) return window.showErrorAlert("দয়া করে আপনার নাম লিখুন।");
+        if (!phoneRegex.test(phone)) return window.showErrorAlert("দয়া করে সঠিক ১১ ডিজিটের মোবাইল নাম্বার দিন।");
+        if (!emailRegex.test(email)) return window.showErrorAlert("দয়া করে সঠিক ইমেইল এড্রেস দিন।");
+
+        localStorage.setItem('teplive_user_info', JSON.stringify({ name, phone, email }));
+        document.getElementById('chkStepTitle').innerHTML = "<span class='step-num'>২</span> পেমেন্ট মেথড নির্বাচন";
+        document.querySelectorAll('.chk-step').forEach(s => s.classList.remove('active'));
+        document.getElementById('chkStep2').classList.add('active');
+    };
+
+    window.selectGateway = function (method, element) {
+        selectedPayMethod = method;
+        document.querySelectorAll('.pay-option').forEach(el => el.classList.remove('selected'));
+        element.classList.add('selected');
+    };
+
+    window.goToStep3 = function () {
+        document.getElementById('chkStepTitle').innerHTML = "<span class='step-num'>৩</span> পেমেন্ট ভেরিফিকেশন";
+        document.querySelectorAll('.chk-step').forEach(s => s.classList.remove('active'));
+
+        let gwTheme = '#1d4ed8';
+        let number = '';
+        let amount = '';
+        let instructionTitle = 'SEND MONEY TO THIS NUMBER';
+
+        if (selectedPayMethod === 'bKash') {
+            number = CONFIG.BKASH_NUMBER;
+            amount = `৳${finalTotal}`;
+            gwTheme = '#e2136e';
+            document.getElementById('gwInstText').innerHTML = `আপনার <b>bKash</b> অ্যাপ থেকে নিচের নাম্বারে <b style='color:${gwTheme};'>Send Money</b> করুন।`;
+        } else if (selectedPayMethod === 'Nagad') {
+            number = CONFIG.NAGAD_NUMBER;
+            amount = `৳${finalTotal}`;
+            gwTheme = '#ed1c24';
+            document.getElementById('gwInstText').innerHTML = `আপনার <b>Nagad</b> অ্যাপ থেকে নিচের নাম্বারে <b style='color:${gwTheme};'>Send Money</b> করুন।`;
+        } else if (selectedPayMethod === 'Binance') {
+            number = CONFIG.BINANCE_PAY_ID;
+            amount = `$${(finalTotal / CONFIG.USD_RATE).toFixed(2)}`;
+            gwTheme = '#fcd535';
+            instructionTitle = 'BINANCE PAY ID';
+            document.getElementById('gwInstText').innerHTML = `আপনার <b>Binance</b> অ্যাপ থেকে নিচের Pay ID তে <b style='color:#d97706;'>Send</b> করুন। <br><span style='font-size:11px; color:#64748b;'>(Rate: ৳${CONFIG.USD_RATE}/$)</span>`;
+        }
+
+        document.getElementById('gwTargetLbl').innerText = instructionTitle;
+        document.getElementById('gwAccountNo').innerText = number;
+        document.getElementById('gwAmountDisplay').innerText = amount;
+
+        const btn = document.getElementById('gwSubmitBtn');
+        btn.style.background = gwTheme;
+        btn.style.color = selectedPayMethod === 'Binance' ? '#000' : '#fff';
+
+        document.getElementById('chkStep3').classList.add('active');
+        startCheckoutTimer();
+    };
+
+    function startCheckoutTimer() {
+        checkoutEndTime = new Date().getTime() + (10 * 60 * 1000);
+        if (checkoutTimerInterval) clearInterval(checkoutTimerInterval);
+        checkoutTimerInterval = setInterval(() => {
+            const diff = checkoutEndTime - new Date().getTime();
+            if (diff <= 0) {
+                clearInterval(checkoutTimerInterval);
+                document.getElementById('timerMin').innerText = '00';
+                document.getElementById('timerSec').innerText = '00';
+                return;
+            }
+            const m = Math.floor(diff / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+            document.getElementById('timerMin').innerText = m.toString().padStart(2, '0');
+            document.getElementById('timerSec').innerText = s.toString().padStart(2, '0');
+        }, 1000);
+    }
+
+    window.copyToClipboard = function (text, btn) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+
+        const originalText = btn.innerText;
+        btn.innerText = 'COPIED';
+        btn.style.background = '#dcfce7';
+        btn.style.color = '#16a34a';
+        btn.style.borderColor = '#16a34a';
+        setTimeout(() => {
+            btn.innerText = originalText;
+            btn.style.background = 'transparent';
+            btn.style.color = '#0ea5e9';
+            btn.style.borderColor = '#0ea5e9';
+        }, 2000);
+    };
+
+    window.submitFinalOrder = function (e) {
+        e.preventDefault();
+        const trxId = document.getElementById('gwTrxId').value.trim().toUpperCase();
+        const isBkash = selectedPayMethod === 'bKash';
+        const isNagad = selectedPayMethod === 'Nagad';
+        const isBinance = selectedPayMethod === 'Binance';
+
+        document.getElementById('btnText').innerText = "VERIFYING...";
+        document.getElementById('btnSpinner').classList.remove('hidden');
+        document.getElementById('gwSubmitBtn').disabled = true;
+
+        setTimeout(() => {
+            let isValid = false;
+            const bkashRegex = /^(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]{10}$/;
+            const nagadRegex = /^(?=.*[A-Z])(?=.*[0-9])[A-Z0-9]{8}$/;
+
+            if (isBkash && bkashRegex.test(trxId)) isValid = true;
+            else if (isNagad && nagadRegex.test(trxId)) isValid = true;
+            else if (isBinance && trxId.length >= 6) isValid = true;
+
+            if (isValid) {
+                localStorage.removeItem('trx_fails');
+                sendOrderToSheet(trxId);
+            } else {
+                document.getElementById('btnText').innerText = "Verify Payment";
+                document.getElementById('btnSpinner').classList.add('hidden');
+                document.getElementById('gwSubmitBtn').disabled = false;
+
+                const fails = parseInt(localStorage.getItem('trx_fails') || '0', 10) + 1;
+                localStorage.setItem('trx_fails', fails);
+
+                if (fails >= MAX_ATTEMPTS) {
+                    localStorage.setItem('trx_block_expiration', new Date().getTime() + BLOCK_DURATION);
+                    Swal.fire({ icon: 'error', title: 'একাউন্ট ব্লকড!', text: 'অতিরিক্ত ভুল তথ্য দেওয়ার কারণে ৭ দিনের জন্য ব্লক করা হয়েছে।', confirmButtonColor: '#dc2626' })
+                        .then(() => window.forceCloseCheckout());
+                } else {
+                    Swal.fire({ icon: 'error', title: 'ভেরিফিকেশন ফেইল্ড!', text: 'আপনার ট্রানজেকশন আইডিটি খুঁজে পাওয়া যায়নি। দয়া করে সঠিক TrxID দিন বা পেমেন্ট সম্পন্ন করুন।', confirmButtonColor: '#0f172a' });
+                }
+            }
+        }, 2500);
+    };
+
+    function sendOrderToSheet(trxId) {
+        const name = document.getElementById('chkName').value;
+        const phone = document.getElementById('chkPhone').value;
+        const email = document.getElementById('chkEmail').value;
+
+        let productNames = `${chkQty}x ${chkMainItem.title}`;
+        if (selectedCrossSell.length > 0) {
+            productNames += ` + ${selectedCrossSell.map(p => p.title).join(', ')}`;
+        }
+
+        currentTrxId = trxId;
+        const payload = {
+            action: "step2",
+            Timestamp: new Date().toLocaleString('en-GB'),
+            ProductName: productNames,
+            Name: name,
+            Phone: phone,
+            Email: email,
+            PaymentMethod: selectedPayMethod,
+            Amount: `৳${finalTotal}`,
+            TrxID: trxId,
+            Coupon: appliedPromo || "No Coupon",
+            ReferralCode: getValidReferralCode(),
+            Status: "Pending Verification"
+        };
+
+        advancedMetaTrack('Purchase', { content_name: productNames, value: finalTotal, currency: 'BDT', order_id: trxId }, 'purchase_' + trxId);
+        if (typeof gtag === 'function') {
+            gtag('event', 'purchase', {
+                transaction_id: trxId,
+                value: finalTotal,
+                currency: 'BDT',
+                coupon: appliedPromo,
+                items: [{ item_name: productNames, price: finalTotal, quantity: 1 }]
+            });
+        }
+
+        fetch(CONFIG.ORDER_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+        }).finally(() => showReceipt(productNames));
+    }
+
+    function showReceipt(productNames) {
+        clearInterval(checkoutTimerInterval);
+        document.getElementById('chkStepTitle').innerText = 'অর্ডার সাকসেস';
+        document.querySelectorAll('.chk-step').forEach(s => s.classList.remove('active'));
+
+        const now = new Date();
+        document.getElementById('rcptOrderId').innerText = currentTrxId;
+        document.getElementById('rcptDate').innerText = now.toLocaleDateString('en-GB') + ', ' + now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('rcptName').innerText = document.getElementById('chkName').value;
+        document.getElementById('rcptProducts').innerHTML = productNames;
+        document.getElementById('rcptTotal').innerText = `৳${finalTotal}`;
+
+        if (chkMainItem && chkMainItem.isCart) {
+            localStorage.removeItem('teplive_cart');
+            window.updateCartCount();
+        }
+        document.getElementById('chkStep4').classList.add('active');
+    }
+
+    window.contactAdminWA = function () {
+        const msg = `Hi Buykori,\nI have placed an order.\n\nOrder ID/TrxID: ${currentTrxId}\nProducts: ${document.getElementById('rcptProducts').innerText}\nAmount Paid: ৳${finalTotal}\n\nPlease verify and process my order.`;
+        window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    };
+
+    window.downloadReceipt = function () {
+        const element = document.getElementById('receiptCard');
+        if (typeof html2canvas !== 'undefined' && element) {
+            html2canvas(element, { scale: 2, backgroundColor: '#ffffff' }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `Invoice_${currentTrxId}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        } else {
+            alert("Download failed. Please take a screenshot.");
+        }
+    };
+
+    // ================= 7. RELATED & CATEGORY FEED CALLBACKS =================
+    window.processAdvancedRelated = function (data) {
+        const container = document.getElementById('advanced-related-posts');
+        if (!container) return;
+        const currentUrl = container.getAttribute('data-current');
+        container.innerHTML = '';
+
+        if (data.feed && data.feed.entry && data.feed.entry.length > 0) {
+            let count = 0;
+            data.feed.entry.forEach(entry => {
+                if (count >= 18) return;
+                const title = entry.title.$t;
+                let url = '#';
+                entry.link.forEach(link => { if (link.rel === 'alternate') url = link.href; });
+                if (url === currentUrl) return;
+
+                let img = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=400&q=80';
+                if (entry.media$thumbnail) {
+                    const thumbUrl = entry.media$thumbnail.url;
+                    img = thumbUrl.includes('youtube.com')
+                        ? thumbUrl.replace('default.jpg', 'hqdefault.jpg')
+                        : thumbUrl.replace(/\/(s|w|h)[0-9]+[^\/]*\//g, '/w400-h400-c/').replace(/=(s|w|h)[0-9]+.*/g, '=w400-h400-c');
+                }
+
+                let priceHtml = "<span class='eco-price-new'>৳0</span>";
+                const contentStr = entry.content ? entry.content.$t : (entry.summary ? entry.summary.$t : '');
+                let charSum = 0;
+                for (let i = 0; i < title.length; i++) charSum += title.charCodeAt(i);
+                const reviewCount = (charSum * 43) % 800 + 800;
+                const soldNum = reviewCount + (charSum * 17) % 700 + 500;
+                const soldHtml = `<span class='eco-sold-count'><i class="fas fa-fire" style="color:#ef4444; margin-right:4px;"></i>${soldNum} sold</span>`;
+
+                if (contentStr) {
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = contentStr;
+                    const pPrice = tempDiv.querySelector('.p-price');
+                    const pOld = tempDiv.querySelector('.p-old-price');
+                    if (pPrice && pPrice.textContent.trim() !== '') {
+                        const oldPriceHtml = pOld ? `<span class='eco-price-old'>৳${pOld.textContent.trim()}</span>` : "";
+                        priceHtml = `<span class='eco-price-new'>৳${pPrice.textContent.trim()}</span> ${oldPriceHtml}`;
+                    }
+                }
+
+                const article = document.createElement('article');
+                article.className = 'eco-product-card group';
+                article.innerHTML = `
+                    <a class='eco-img-wrap' href='${url}'>
+                        <img src='${img}' alt='${title.replace(/'/g, "&apos;")}' loading='lazy'/>
+                    </a>
+                    <i class='far fa-heart eco-wishlist' onclick='window.toggleWishlist(this, event)'></i>
+                    <div class='eco-info'>
+                        <a href='${url}'><h3 class='eco-title'>${title}</h3></a>
+                        <div class='eco-pricing-row'>${priceHtml}</div>
+                        <div class='eco-rating-row'>
+                            <span class='eco-stars'><i class='fas fa-star'></i><i class='fas fa-star'></i><i class='fas fa-star'></i><i class='fas fa-star'></i><i class='fas fa-star'></i></span>
+                            ${soldHtml}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(article);
+                count++;
+            });
+            window.updateWishlistCount();
+            if (count === 0) container.innerHTML = '<p style="grid-column: 1/-1; color: var(--text-muted); font-size: 17px;">এই ক্যাটাগরিতে আরও কোনো প্রোডাক্ট নেই।</p>';
+        } else {
+            container.innerHTML = '<p style="grid-column: 1/-1; color: var(--text-muted); font-size: 17px;">এই ক্যাটাগরিতে আরও কোনো প্রোডাক্ট নেই।</p>';
+        }
+    };
+
+    window.loadCategoryPosts = function (label, containerId) {
+        window['processCat_' + containerId] = function (data) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = '';
+            if (data.feed && data.feed.entry && data.feed.entry.length > 0) {
+                let count = 0;
+                data.feed.entry.forEach(entry => {
+                    if (count >= 18) return;
+                    const title = entry.title.$t;
+                    let url = '#';
+                    entry.link.forEach(l => { if (l.rel === 'alternate') url = l.href; });
+                    let img = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=400&q=80';
+                    if (entry.media$thumbnail) {
+                        const thumbUrl = entry.media$thumbnail.url;
+                        img = thumbUrl.includes('youtube.com')
+                            ? thumbUrl.replace('default.jpg', 'hqdefault.jpg')
+                            : thumbUrl.replace(/\/(s|w|h)[0-9]+[^\/]*\//g, '/w400-h400-c/').replace(/=(s|w|h)[0-9]+.*/g, '=w400-h400-c');
+                    }
+                    let priceHtml = "<span class='eco-price-new'>৳0</span>";
+                    const contentStr = entry.content ? entry.content.$t : (entry.summary ? entry.summary.$t : '');
+                    if (contentStr) {
+                        const tempDiv = document.createElement('div');
+                        tempDiv.innerHTML = contentStr;
+                        const pPrice = tempDiv.querySelector('.p-price');
+                        const pOld = tempDiv.querySelector('.p-old-price');
+                        if (pPrice && pPrice.textContent.trim() !== '') {
+                            const oldPriceHtml = pOld ? `<span class='eco-price-old'>৳${pOld.textContent.trim()}</span>` : "";
+                            priceHtml = `<span class='eco-price-new'>৳${pPrice.textContent.trim()}</span> ${oldPriceHtml}`;
+                        }
+                    }
+                    container.innerHTML += `
+                        <article class='eco-product-card group'>
+                            <a class='eco-img-wrap' href='${url}'><img src='${img}' alt='${title.replace(/'/g, "&apos;")}' loading='lazy'/></a>
+                            <i class='far fa-heart eco-wishlist' onclick='window.toggleWishlist(this, event)'></i>
+                            <div class='eco-info'>
+                                <a href='${url}'><h3 class='eco-title'>${title}</h3></a>
+                                <div class='eco-pricing-row'>${priceHtml}</div>
+                                <div class='eco-rating-row'>
+                                    <span class='eco-stars'><i class='fas fa-star'></i><i class='fas fa-star'></i><i class='fas fa-star'></i><i class='fas fa-star'></i><i class='fas fa-star'></i></span>
+                                    <span class='eco-sold-count' style='display:none;'></span>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                    count++;
+                });
+            } else {
+                container.innerHTML = '<p style="grid-column: 1/-1; color: var(--text-muted); font-size: 17px;">এই ক্যাটাগরিতে কোনো প্রোডাক্ট নেই।</p>';
+            }
+        };
+        const script = document.createElement('script');
+        script.src = '/feeds/posts/default/-/' + encodeURIComponent(label) + '?alt=json-in-script&max-results=18&callback=processCat_' + containerId;
+        document.body.appendChild(script);
+    };
+
+    // ================= 8. FOMO TIMER & LIVE VIEWERS =================
+    window.initFomoTimer = function () {
+        const FOMO_MINUTES = 15;
+        const FOMO_MIN_ORDER = 500;
+        const FOMO_DISCOUNT_AMOUNT = 50;
+
+        const fomoBox = document.getElementById('fomoOfferBox');
+        const fomoTextWrap = document.querySelector('.fomo-offer-text span');
+        const dayEl = document.getElementById('fomoDay');
+        const hourEl = document.getElementById('fomoHour');
+        const minEl = document.getElementById('fomoMin');
+        const secEl = document.getElementById('fomoSec');
+        if (!fomoBox || !minEl || !secEl) return;
+
+        if (fomoTextWrap) fomoTextWrap.innerText = `${FOMO_MIN_ORDER} টাকার বেশি অর্ডারে ৳${FOMO_DISCOUNT_AMOUNT} ফ্ল্যাট ডিসকাউন্ট! অফারটি শেষ হবে:`;
+
+        const now = new Date().getTime();
+        let fomoEndTime = localStorage.getItem('tep_fomo_end');
+        if (!fomoEndTime || now > parseInt(fomoEndTime, 10)) {
+            fomoEndTime = now + (FOMO_MINUTES * 60 * 1000);
+            localStorage.setItem('tep_fomo_end', fomoEndTime);
+        }
+
+        fomoBox.style.display = 'flex';
+        const updateFomoTimer = setInterval(() => {
+            const diff = parseInt(fomoEndTime, 10) - new Date().getTime();
+            if (diff <= 0) {
+                clearInterval(updateFomoTimer);
+                fomoBox.style.display = 'none';
+                localStorage.removeItem('tep_fomo_end');
+                const ov = document.getElementById('tepCheckoutOverlay');
+                if (ov && ov.classList.contains('show')) updateCheckoutSummary();
+            } else {
+                const d = Math.floor(diff / 86400000);
+                const h = Math.floor((diff % 86400000) / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                const s = Math.floor((diff % 60000) / 1000);
+                if (dayEl) dayEl.innerText = d.toString().padStart(2, '0');
+                if (hourEl) hourEl.innerText = h.toString().padStart(2, '0');
+                minEl.innerText = m.toString().padStart(2, '0');
+                secEl.innerText = s.toString().padStart(2, '0');
+            }
+        }, 1000);
+    };
+
+    window.initLiveViewers = function () {
+        const viewerEl = document.getElementById('liveViewerCount');
+        if (!viewerEl) return;
+        let currentViewers = Math.floor(Math.random() * 26) + 15;
+        viewerEl.innerText = currentViewers;
+
+        setInterval(() => {
+            const isUp = Math.random() > 0.5;
+            const change = Math.floor(Math.random() * 5) + 1;
+            currentViewers += isUp ? change : -change;
+            if (currentViewers < 12) currentViewers += Math.floor(Math.random() * 8) + 5;
+            if (currentViewers > 80) currentViewers -= Math.floor(Math.random() * 8) + 5;
+            viewerEl.innerText = currentViewers;
+        }, Math.floor(Math.random() * 15000) + 8000);
+    };
+
+    window.triggerCustomCheckout = function () { return; };
+
+    // ================= 9. MAIN INITIALIZER (SAFE ON LOAD OR READY) =================
+    function initBuykori() {
+        enforceStickyAffiliateURL();
+
+        // Footer Copyright Year
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.innerText = new Date().getFullYear();
+
+        // Comment Avatars
+        const avatarColors = ['#ef4444', '#f97316', '#f59e0b', '#84cc16', '#10b981', '#06b6d4', '#0ea5e9', '#3b82f6', '#6366f1', '#8b5cf6', '#a855f7', '#d946ef', '#ec4899', '#f43f5e'];
+        document.querySelectorAll('.ps-avatar-wrap:not(.colored)').forEach(wrap => {
+            const author = wrap.getAttribute('data-author') || 'U';
+            let charCode = 0;
+            for (let i = 0; i < author.length; i++) charCode += author.charCodeAt(i);
+            wrap.style.backgroundColor = avatarColors[charCode % avatarColors.length];
+            wrap.innerText = author.charAt(0).toUpperCase();
+            wrap.classList.add('colored');
+        });
+
+        // Hero Slider
+        const heroSlides = document.querySelectorAll('.eco-hero-slide');
+        const heroDots = document.querySelectorAll('.hero-dot');
+        if (heroSlides.length > 0) {
+            let currentHeroSlide = 0;
+            const updateHeroSlider = (index) => {
+                heroSlides.forEach(s => s.classList.remove('active'));
+                heroDots.forEach(d => d.classList.remove('active'));
+                heroSlides[index].classList.add('active');
+                if (heroDots[index]) heroDots[index].classList.add('active');
+                currentHeroSlide = index;
+            };
+            let heroSlideInterval = setInterval(() => updateHeroSlider((currentHeroSlide + 1) % heroSlides.length), 4500);
+            window.goToHeroSlide = function (index) {
+                clearInterval(heroSlideInterval);
+                updateHeroSlider(index);
+                heroSlideInterval = setInterval(() => updateHeroSlider((currentHeroSlide + 1) % heroSlides.length), 4500);
+            };
+        }
+
+        // Homepage & Label Grid Price + Bengali Sold Extractor
+        document.querySelectorAll('.eco-product-card').forEach(card => {
+            const template = card.querySelector('.raw-post-data');
+            if (!template) return;
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = template.innerHTML;
+            const pPrice = tempDiv.querySelector('.p-price');
+            const pOld = tempDiv.querySelector('.p-old-price');
+
+            if (pPrice && pPrice.textContent.trim() !== '') {
+                const newPriceEl = card.querySelector('.eco-price-new');
+                if (newPriceEl) newPriceEl.textContent = '৳' + pPrice.textContent.trim();
+
+                const soldEl = card.querySelector('.eco-sold-count');
+                const titleEl = card.querySelector('.eco-title');
+                if (soldEl && titleEl) {
+                    const t = titleEl.innerText;
+                    let charSum = 0;
+                    for (let i = 0; i < t.length; i++) charSum += t.charCodeAt(i);
+                    const reviewCount = (charSum * 43) % 800 + 800;
+                    const soldNum = reviewCount + (charSum * 17) % 700 + 500;
+                    const salesDisplay = soldNum >= 1000 ? (soldNum / 1000).toFixed(1).replace('.0', '') + 'k+' : soldNum;
+                    const enToBn = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
+                    const bnSalesDisplay = salesDisplay.toString().split('').map(c => enToBn[c] || c).join('');
+                    soldEl.innerHTML = `<span style="color:#64748b; font-size:11px; font-weight:500; margin-left:4px; font-family: 'Noto Serif Bengali', serif;">(${bnSalesDisplay} Sold)</span>`;
+                    soldEl.style.display = 'inline-block';
+                }
+            }
+            if (pOld && pOld.textContent.trim() !== '') {
+                const oldEl = card.querySelector('.eco-price-old');
+                if (oldEl) { oldEl.textContent = '৳' + pOld.textContent.trim(); oldEl.style.display = 'inline'; }
+            }
+            template.remove();
+        });
+
+        // Single Product Page Builder
+        const rawContent = document.getElementById('raw-article-content');
+        if (rawContent) {
+            const mainImg = document.getElementById('main-product-image');
+            const thumbGallery = document.getElementById('product-thumbnails');
+            const priceContainer = document.getElementById('rendered-price');
+            const shortDescContainer = document.getElementById('rendered-short-desc');
+            const fullDescContainer = document.getElementById('rendered-full-desc');
+            const specsContainer = document.getElementById('rendered-specs');
+
+            const images = Array.from(rawContent.querySelectorAll('img'));
+            if (images.length > 0 && mainImg && thumbGallery) {
+                mainImg.src = images[0].src;
+                let thumbsHtml = '';
+                const maxThumbs = Math.min(images.length, 5);
+                for (let i = 0; i < maxThumbs; i++) {
+                    thumbsHtml += `<img src="${images[i].src}" class="p-thumb ${i === 0 ? 'active-thumb' : ''}" onclick="window.changeEcoMainImage(this)"/>`;
+                    const parentA = images[i].closest('a');
+                    if (parentA) parentA.style.display = 'none';
+                    images[i].style.display = 'none';
+                }
+                thumbGallery.innerHTML = thumbsHtml;
+            }
+
+            let currentPrice = '0';
+            let currentOldPrice = '';
+            const pPrice = rawContent.querySelector('.p-price');
+            const pOld = rawContent.querySelector('.p-old-price');
+            if (pPrice) { currentPrice = pPrice.textContent.trim(); pPrice.style.display = 'none'; }
+            if (pOld) { currentOldPrice = pOld.textContent.trim(); pOld.style.display = 'none'; }
+
+            if (priceContainer) priceContainer.innerHTML = buildPriceHTML(currentPrice, currentOldPrice);
+
+            const schemaEl = document.getElementById('dynamic-product-schema');
+            if (schemaEl && currentPrice !== '0') {
+                try {
+                    const schemaJson = JSON.parse(schemaEl.innerText);
+                    schemaJson.offers.price = currentPrice.replace(/,/g, '');
+                    schemaEl.innerText = JSON.stringify(schemaJson);
+                } catch (e) {}
+            }
+
+            const pShortDesc = rawContent.querySelector('.p-short-desc');
+            if (pShortDesc && shortDescContainer) { shortDescContainer.innerHTML = pShortDesc.innerHTML; pShortDesc.style.display = 'none'; }
+            const pFullDesc = rawContent.querySelector('.p-full-desc');
+            if (pFullDesc && fullDescContainer) { fullDescContainer.innerHTML = pFullDesc.innerHTML; pFullDesc.style.display = 'none'; }
+            const specsData = rawContent.querySelector('.p-specs');
+            if (specsContainer) {
+                if (specsData) { specsContainer.innerHTML = specsData.innerHTML; specsData.style.display = 'none'; }
+                else specsContainer.innerHTML = '<p>No specific specifications provided for this product.</p>';
+            }
+
+            const pVariants = rawContent.querySelector('.p-variants');
+            const variantContainer = document.getElementById('dynamic-variants-container');
+            const variantLabel = document.getElementById('selected-variant-label');
+            const sizeOptions = document.getElementById('rendered-size-options');
+            if (pVariants && variantContainer && sizeOptions) {
+                variantContainer.style.display = 'block';
+                const labelText = pVariants.getAttribute('data-label') || 'Options';
+                const options = pVariants.querySelectorAll('span');
+                let buttonsHtml = '';
+                options.forEach((opt, index) => {
+                    const optName = opt.textContent.trim();
+                    const optPrice = opt.getAttribute('data-price') || currentPrice;
+                    const optOldPrice = opt.getAttribute('data-old-price') || '';
+                    const isActive = opt.classList.contains('active') || (index === 0 && !pVariants.querySelector('.active'));
+                    if (isActive) {
+                        if (variantLabel) variantLabel.innerText = `${labelText}: ${optName}`;
+                        window.selectedVariantName = optName;
+                        if (priceContainer) priceContainer.innerHTML = buildPriceHTML(optPrice, optOldPrice);
+                    }
+                    buttonsHtml += `<button class="size-btn ${isActive ? 'active' : ''}" data-name="${optName}" data-price="${optPrice}" data-old="${optOldPrice}" onclick="window.selectDynamicVariant(this, '${labelText}')">${optName}</button>`;
+                });
+                sizeOptions.innerHTML = buttonsHtml;
+                pVariants.style.display = 'none';
+            }
+
+            rawContent.style.display = 'none';
+
+            // Play Store Dynamic Reviews
+            const reviewSection = document.getElementById('dynamic-review-section');
+            const reviewContent = document.getElementById('dynamic-review-content');
+            const topReviewMini = document.getElementById('dynamic-top-reviews');
+            if (reviewSection && reviewContent) {
+                const t = document.querySelector('.product-title-eco') ? document.querySelector('.product-title-eco').innerText : document.title;
+                let charSum = 0;
+                for (let i = 0; i < t.length; i++) charSum += t.charCodeAt(i);
+                const reviewCount = (charSum * 43) % 800 + 800;
+                const soldNum = reviewCount + (charSum * 17) % 700 + 500;
+                const rating = (4.5 + (charSum % 5) / 10).toFixed(1);
+                const fiveStar = 75 + (charSum % 10);
+                const fourStar = 15 + (charSum % 5);
+                const threeStar = 100 - fiveStar - fourStar;
+
+                if (topReviewMini) {
+                    topReviewMini.innerHTML = `<i class='fas fa-star' style='color:#fbbf24;'></i><i class='fas fa-star' style='color:#fbbf24;'></i><i class='fas fa-star' style='color:#fbbf24;'></i><i class='fas fa-star' style='color:#fbbf24;'></i><i class='fas fa-star-half-alt' style='color:#fbbf24;'></i> <span style='font-size:13px; font-weight:700; color:#64748b; margin-left:6px;'>(${reviewCount} Reviews) &bull; ${soldNum}+ Sold</span>`;
+                }
+                reviewContent.innerHTML = `
+                    <div class='review-stars-col'>
+                        <div class='review-score-big'>${rating}</div>
+                        <div class='stars-wrap'><i class='fas fa-star'></i><i class='fas fa-star'></i><i class='fas fa-star'></i><i class='fas fa-star'></i><i class='fas fa-star-half-alt'></i></div>
+                        <div class='rev-count'>${reviewCount} reviews</div>
+                    </div>
+                    <div class='progress-bars-area'>
+                        <div class='bar-row'><span>5</span><div class='bar-track'><div class='bar-fill' style='width: ${fiveStar}%;'></div></div></div>
+                        <div class='bar-row'><span>4</span><div class='bar-track'><div class='bar-fill' style='width: ${fourStar}%;'></div></div></div>
+                        <div class='bar-row'><span>3</span><div class='bar-track'><div class='bar-fill' style='width: ${threeStar}%;'></div></div></div>
+                        <div class='bar-row'><span>2</span><div class='bar-track'><div class='bar-fill' style='width: 0%;'></div></div></div>
+                        <div class='bar-row'><span>1</span><div class='bar-track'><div class='bar-fill' style='width: 0%;'></div></div></div>
+                    </div>
+                `;
+                reviewSection.style.display = 'block';
+            }
+
+            setTimeout(() => {
+                const commentsArea = document.querySelector('.comments-section-area');
+                const reviewsTab = document.getElementById('tab-reviews');
+                if (commentsArea && reviewsTab) reviewsTab.appendChild(commentsArea);
+
+                document.body.classList.add('is-product-page');
+                const titleText = document.querySelector('.product-title-eco') ? document.querySelector('.product-title-eco').innerText : document.title;
+                const mainSrc = mainImg ? mainImg.src : '';
+                const currentDisplayedPrice = priceContainer && priceContainer.querySelector('.new-p') ? priceContainer.querySelector('.new-p').innerText : '৳0';
+
+                const mfbImg = document.getElementById('mfb-img');
+                const mfbTitle = document.getElementById('mfb-title');
+                const mfbPrice = document.getElementById('mfb-price');
+                const mfbWa = document.getElementById('mfb-wa');
+                if (mfbImg) mfbImg.src = mainSrc;
+                if (mfbTitle) mfbTitle.innerText = titleText;
+                if (mfbPrice) mfbPrice.innerText = currentDisplayedPrice;
+                if (mfbWa) mfbWa.href = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=` + encodeURIComponent("Hi Buykori, I want to order: " + titleText);
+
+                if (images.length > 1) window.startEcoAutoSlide();
+            }, 400);
+        }
+
+        // Lazy Related Products Loader
+        const advContainer = document.getElementById("advanced-related-posts");
+        if (advContainer) {
+            const label = advContainer.getAttribute("data-label");
+            if (label && label.trim() !== "") {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    if (entries[0].isIntersecting) {
+                        const scriptTag = document.createElement("script");
+                        scriptTag.src = "/feeds/posts/default/-/" + encodeURIComponent(label) + "?alt=json-in-script&max-results=18&callback=processAdvancedRelated";
+                        document.body.appendChild(scriptTag);
+                        obs.disconnect();
+                    }
+                }, { rootMargin: "300px" });
+                observer.observe(advContainer);
+            } else {
+                advContainer.innerHTML = '<p style="grid-column: 1/-1; color: var(--text-muted); font-size: 17px;">সম্পর্কিত প্রোডাক্ট নেই।</p>';
+            }
+        }
+
+        // Custom Virtual Product Engine (?pt=Title&pp=Price&ref=Code)
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('pt') && params.has('pp')) {
+            const pTitle = decodeURIComponent(params.get('pt'));
+            const pPrice = parseFloat(decodeURIComponent(params.get('pp')));
+            const refCode = params.has('ref') ? decodeURIComponent(params.get('ref')).trim().toUpperCase() : '';
+            if (refCode) {
+                localStorage.setItem('teplive_referral', JSON.stringify({ code: refCode, expiry: new Date().getTime() + 604800000 }));
+            }
+            const mainContent = document.getElementById('main-content');
+            const homeView = document.getElementById('home-view');
+            if (homeView) homeView.style.display = 'none';
+            const pImg = "https://blogger.googleusercontent.com/img/a/AVvXsEiyjS0qFZQ-HoqqIqWktyu-FW1U1nqZUGYPpLJmOhM02aRMRLdRsKXcKoAXs9AKK_4H4qJsZJz6Nxuo9ImErDqdXdOYxyRMgcBFThn5npvICOgZ3qnnHpF492MTR0RDa11vv7f9NLBmNFUSzWuIk7ym9trDz3-yG1kNDIhuP1h2f3LnFiQwscG0LUkbMWc";
+            if (mainContent) {
+                mainContent.innerHTML = `
+                <div class="single-post-wrapper" style="max-width:1240px; margin:2rem auto; padding:20px; background:#fff; border-radius:8px; border:1px solid #e2e8f0; box-shadow:0 2px 10px rgba(0,0,0,0.03);">
+                    <div style="display:flex; flex-wrap:wrap; gap:3rem;">
+                        <div style="flex:1; min-width:300px; max-width:450px; margin:0 auto;">
+                            <div style="width:100%; aspect-ratio:1/1; border-radius:12px; background:#f8fafc; border:1px solid #f1f5f9; display:flex; align-items:center; justify-content:center; padding:2rem;">
+                                <img id="main-product-image" src="${pImg}" style="width:100%; height:100%; object-fit:contain; border-radius:8px;" alt="${pTitle.replace(/'/g, "\\'")}"/>
+                            </div>
+                        </div>
+                        <div style="flex:1.5; min-width:300px; display:flex; flex-direction:column; justify-content:center;">
+                            <span style="background:#16a34a; color:#fff; font-size:11px; font-weight:bold; padding:4px 10px; border-radius:4px; width:max-content; margin-bottom:12px; text-transform:uppercase; letter-spacing:1px;"><i class="fas fa-check-circle"></i> In Stock</span>
+                            <h1 class="product-title-eco" style="font-size:28px; font-weight:800; color:#0f172a; margin-bottom:10px; line-height:1.3;">${pTitle}</h1>
+                            <div style="display:flex; align-items:center; gap:8px; margin-bottom:20px; color:#fbbf24; font-size:13px;">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                <span style="color:#64748b; font-weight:bold; margin-left:5px;">(Verified Service)</span>
+                            </div>
+                            <div class="new-p" style="font-size:38px; font-weight:900; color:#000; margin-bottom:20px;">৳${pPrice}</div>
+                            <input type="hidden" id="qty" value="1"/>
+                            <div style="background:#f0f9ff; border:1px solid #bae6fd; padding:15px; border-radius:8px; margin-bottom:25px; color:#0369a1; font-size:15px; line-height:1.6;">
+                                <strong>অর্ডার প্রসেস:</strong> আপনি একটি কাস্টম/স্পেশাল লিংক এর মাধ্যমে এই পেজে এসেছেন। পেমেন্ট সম্পন্ন করতে নিচের বাটনে ক্লিক করে চেকআউট করুন। পেমেন্ট কনফার্ম হওয়ার পর আপনার সার্ভিসটি দ্রুত ডেলিভারি করা হবে।
+                            </div>
+                            <button onclick="openCheckout(true)" style="background:#1d4ed8; color:#fff; font-size:16px; font-weight:bold; padding:16px; border:none; border-radius:8px; cursor:pointer; text-transform:uppercase; letter-spacing:0.5px; box-shadow:0 4px 15px rgba(29, 78, 216, 0.3); transition:all 0.3s;">
+                                <i class="fas fa-lock" style="margin-right:8px;"></i> Secure Checkout (Buy Now)
+                            </button>
+                            <div style="margin-top:15px; text-align:center; color:#64748b; font-size:12px; font-weight:bold;">
+                                <i class="fas fa-shield-alt"></i> 100% Secure Payment Powered by Buykori
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }
+        }
+
+        // Lazy Load Post Images
+        document.querySelectorAll('.post-body-content img').forEach(img => {
+            if (!img.hasAttribute('loading')) {
+                img.setAttribute('loading', 'lazy');
+                img.style.opacity = "0";
+                img.style.transition = "opacity 0.6s ease-in-out";
+                img.onload = () => { img.style.opacity = "1"; };
+            }
+        });
+
+        // Close Community Popup Button
+        const closePopupBtn = document.getElementById('closePopupBtn');
+        const joinPopup = document.getElementById('joinCommunityPopup');
+        if (closePopupBtn && joinPopup) {
+            closePopupBtn.addEventListener('click', () => joinPopup.classList.remove('show'));
+        }
+
+        window.updateCartCount();
+        window.updateWishlistCount();
+        setTimeout(() => {
+            window.initFomoTimer();
+            window.initLiveViewers();
+        }, 600);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initBuykori);
+    } else {
+        initBuykori();
+    }
+})();
+
+}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",bkAllBodyScripts);}else{bkAllBodyScripts();}
