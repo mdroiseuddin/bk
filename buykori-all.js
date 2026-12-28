@@ -1,3 +1,4 @@
+/* Buykori v9 (2026-12-28) personalization + COD */
 /* Buykori v8 (2026-12-28) checkout state-scope bridge fix */
 /* BuyKori.com - all CSS + JavaScript in one file. v7 2026-12-28 (order page premium fix per V7-SPEC.md).
    Teplive theme updates ported (SEO/skeleton/404/schema/a11y/speed/
@@ -1486,6 +1487,12 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
             amount = `৳${finalTotal}`;
             gwTheme = '#ed1c24';
             document.getElementById('gwInstText').innerHTML = `আপনার <b>Nagad</b> অ্যাপ থেকে নিচের নাম্বারে <b style='color:${gwTheme};'>Send Money</b> করুন।`;
+        } else if (selectedPayMethod === 'COD') {
+            number = 'COD';
+            amount = `৳${finalTotal}`;
+            gwTheme = '#16a34a';
+            instructionTitle = 'CASH ON DELIVERY';
+            document.getElementById('gwInstText').innerHTML = `পণ্য হাতে পেয়ে ডেলিভারি ম্যানকে <b style='color:#16a34a;'>ক্যাশ টাকা</b> দিন। এখন কোনো পেমেন্ট লাগবে না।`;
         } else if (selectedPayMethod === 'Binance') {
             number = CONFIG.BINANCE_PAY_ID;
             amount = `$${(finalTotal / CONFIG.USD_RATE).toFixed(2)}`;
@@ -1555,7 +1562,8 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
 
     window.submitFinalOrder = function (e) {
         e.preventDefault();
-        const trxId = document.getElementById('gwTrxId').value.trim().toUpperCase();
+        const isCOD = selectedPayMethod === 'COD';
+        const trxId = isCOD ? 'COD' : document.getElementById('gwTrxId').value.trim().toUpperCase();
         const isBkash = selectedPayMethod === 'bKash';
         const isNagad = selectedPayMethod === 'Nagad';
         const isBinance = selectedPayMethod === 'Binance';
@@ -1572,6 +1580,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
             if (isBkash && bkashRegex.test(trxId)) isValid = true;
             else if (isNagad && nagadRegex.test(trxId)) isValid = true;
             else if (isBinance && trxId.length >= 6) isValid = true;
+            else if (isCOD) isValid = true;
 
             if (isValid) {
                 localStorage.removeItem('trx_fails');
@@ -4533,6 +4542,306 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
     if (window.__bkState.chkMainItem && window.__bkState.chkMainItem.price > 0 && !setupDone7) setup7(window.__bkState.chkMainItem, window.__bkState.chkQty);
     if (setupDone7) renderBreakdown7();
   }, 2500);
+})();
+
+
+/* ===== Buykori v9 (2026-12-28) sales + futuristic UX + homepage algorithm ===== */
+/*BK9-ENGINE-START*/
+(function () {
+  'use strict';
+  function bn9(s){var m={'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
+    var t=String(s==null?'':s).replace(/[০-৯]/g,function(c){return m[c];}).replace(/[^0-9.]/g,'');
+    var n=parseFloat(t);return isNaN(n)?0:n;}
+  function slug9(u){return String(u||'').replace(/^https?:\/\/[^/]+/,'').replace(/^\//,'')
+    .replace(/\.html.*$/,'').replace(/\?.*$/,'').toLowerCase();}
+  function emptyAff(){return {views:[],searches:[],cats:{},updated:0};}
+  function decayCats(cats,now){var out={};Object.keys(cats||{}).forEach(function(k){
+    var c=cats[k],days=Math.max(0,(now-(c.ts||now))/86400000);
+    var s=(c.score||0)*Math.pow(0.9,days); if(s>0.05)out[k]={score:s,ts:c.ts||now};});return out;}
+  function trackAff(aff,ev,now){
+    aff=aff||emptyAff(); now=now||Date.now();
+    aff.cats=decayCats(aff.cats,now);
+    var w={view:1,click:1.5,search:1,cart:3,wishlist:2.5,buy:4,catview:0.5}[ev.type]||1;
+    (ev.labels||[]).forEach(function(l){l=String(l).trim();if(!l)return;
+      var c=aff.cats[l]||{score:0,ts:now};c.score+=w;c.ts=now;aff.cats[l]=c;});
+    if(ev.slug&&(ev.type==='view'||ev.type==='click'||ev.type==='cart'||ev.type==='buy')){
+      aff.views=aff.views.filter(function(v){return v.slug!==ev.slug;});
+      aff.views.unshift({slug:ev.slug,title:ev.title||'',price:bn9(ev.price),old:bn9(ev.old),
+        img:ev.img||'',labels:ev.labels||[],url:ev.url||('/'+ev.slug+'.html'),ts:now});
+      aff.views=aff.views.slice(0,60);}
+    if(ev.type==='search'&&ev.term){aff.searches.unshift({term:String(ev.term).toLowerCase(),ts:now});
+      aff.searches=aff.searches.slice(0,20);}
+    aff.updated=now;return aff;}
+  function keywords(t){return String(t||'').toLowerCase().split(/[^a-z0-9\u0980-\u09FF]+/)
+    .filter(function(x){return x.length>2;});}
+  function scoreProducts(products,aff,now){
+    aff=aff||emptyAff();now=now||Date.now();
+    var cats=decayCats(aff.cats,now);
+    var viewedSlugs={},viewedKw={},prices=[];
+    (aff.views||[]).forEach(function(v){viewedSlugs[v.slug]=1;
+      keywords(v.title).forEach(function(k){viewedKw[k]=1;});
+      if(bn9(v.price)>0)prices.push(bn9(v.price));});
+    var avg=prices.length?prices.reduce(function(a,b){return a+b;},0)/prices.length:0;
+    var cold=!Object.keys(cats).length&&!(aff.views||[]).length;
+    var scored=(products||[]).filter(function(p){return p&&bn9(p.price)>0&&!viewedSlugs[p.slug];})
+    .map(function(p){
+      var s=0,labels=p.labels||[];
+      labels.forEach(function(l){if(cats[l])s+=cats[l].score*3;});
+      var kwHit=0;keywords(p.title).forEach(function(k){if(viewedKw[k])kwHit++;});
+      s+=Math.min(kwHit,4)*2;
+      (aff.searches||[]).slice(0,5).forEach(function(q){
+        if(String(p.title).toLowerCase().indexOf(q.term)>-1)s+=3;});
+      if(avg>0){var ratio=bn9(p.price)/avg;
+        if(ratio>=0.5&&ratio<=1.6)s+=1*(1-Math.abs(1-ratio));}
+      var disc=(bn9(p.old)>bn9(p.price))?(1-bn9(p.price)/bn9(p.old))*100:0;
+      s+=disc/100* (cold?3:1);
+      var ageDays=p.published?Math.max(0,(now-p.published)/86400000):30;
+      s+=Math.max(0,1-ageDays/30)*(cold?1.5:0.5);
+      return {p:p,score:s,disc:disc};});
+    scored.sort(function(a,b){return b.score-a.score;});
+    /* diversity: max 3 per category in top 12 */
+    var out=[],perCat={},rest=[];
+    scored.forEach(function(x){var c=(x.p.labels&&x.p.labels[0])||'other';
+      if(out.length<12&&(perCat[c]||0)<3){out.push(x);perCat[c]=(perCat[c]||0)+1;}
+      else rest.push(x);});
+    while(out.length<12&&rest.length)out.push(rest.shift());
+    return {items:out.map(function(x){return x.p;}),cold:cold,
+      scores:out.map(function(x){return x.score;})};}
+  function flashProducts(products,n){
+    return (products||[]).filter(function(p){return bn9(p.old)>bn9(p.price)&&bn9(p.price)>0;})
+      .map(function(p){return {p:p,d:(1-bn9(p.price)/bn9(p.old))*100};})
+      .sort(function(a,b){return b.d-a.d;}).slice(0,n||8).map(function(x){return x.p;});}
+  function codPayload(base){var p={};Object.keys(base||{}).forEach(function(k){p[k]=base[k];});
+    p.PaymentMethod='COD';p.TrxID='COD';p.Status='Pending COD Confirmation';return p;}
+  function isDigitalItem(slug,labels,title){
+    if(!slug||slug==='virtual')return true;
+    if((labels||[]).some(function(l){return /digital/i.test(l);}))return true;
+    return false;}
+  var api={bn9:bn9,slug9:slug9,emptyAff:emptyAff,decayCats:decayCats,trackAff:trackAff,
+    scoreProducts:scoreProducts,flashProducts:flashProducts,codPayload:codPayload,
+    isDigitalItem:isDigitalItem};
+  if(typeof window!=='undefined')window.bk9=api;
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})();
+/*BK9-ENGINE-END*/
+
+(function () {
+  'use strict';
+  var bk9=window.bk9, params9=new URLSearchParams(location.search);
+  var isCk9=params9.has('c')||params9.has('p')||params9.get('page')==='checkout';
+  var esc9=window.bkEsc||function(s){return String(s==null?'':s);};
+  function $(id){return document.getElementById(id);}
+  /* ---- affinity storage ---- */
+  function loadAff(){try{return JSON.parse(localStorage.getItem('bk_affinity_v1')||'null')||bk9.emptyAff();}
+    catch(e){return bk9.emptyAff();}}
+  function saveAff(a){try{localStorage.setItem('bk_affinity_v1',JSON.stringify(a));}catch(e){}}
+  function track(ev){saveAff(bk9.trackAff(loadAff(),ev,Date.now()));}
+  window.bk9Track=track;
+  function pageLabels(){var out=[];
+    document.querySelectorAll('a[href*="/search/label/"]').forEach(function(a){
+      var t=a.textContent.trim();if(t&&t.length<40&&out.indexOf(t)<0)out.push(t);});
+    return out.slice(0,4);}
+  /* product view */
+  var titleEl=document.querySelector('.product-title-eco');
+  if(titleEl&&!isCk9){
+    var imgEl=$('main-product-image'),priceEl=document.querySelector('.new-p')||document.querySelector('.p-price');
+    var oldEl=document.querySelector('.old-p')||document.querySelector('.p-old-price');
+    track({type:'view',slug:bk9.slug9(location.pathname),title:titleEl.textContent.trim(),
+      price:priceEl?priceEl.textContent:0,old:oldEl?oldEl.textContent:0,
+      img:imgEl?imgEl.src:'',labels:pageLabels(),url:location.pathname});
+  }
+  if(params9.get('q'))track({type:'search',term:params9.get('q'),labels:[]});
+  /* card click + quick view delegation */
+  document.addEventListener('click',function(e){
+    var qv=e.target.closest?e.target.closest('[data-bk9-qv]'):null;
+    if(qv){e.preventDefault();openQuickView(qv.getAttribute('data-bk9-qv'));return;}
+    var card=e.target.closest?e.target.closest('.eco-product-card'):null;
+    if(card){var a=card.querySelector('a[href]'),t=card.querySelector('.eco-title');
+      var sec=card.closest('[data-bk-cat-label]');
+      if(a)track({type:'click',slug:bk9.slug9(a.getAttribute('href')),
+        title:t?t.textContent.trim():'',labels:sec?[sec.getAttribute('data-bk-cat-label')]:[],
+        url:a.getAttribute('href')});}
+  });
+  ['addToCart','toggleWishlist','openCheckout'].forEach(function(fn){
+    var orig=window[fn];if(typeof orig!=='function'||orig.bk9)return;
+    var wrapped=function(){try{track({type:fn==='openCheckout'?'buy':fn==='addToCart'?'cart':'wishlist',
+      slug:bk9.slug9(location.pathname),title:titleEl?titleEl.textContent.trim():'',
+      labels:pageLabels(),url:location.pathname});}catch(e){}
+      return orig.apply(this,arguments);};
+    wrapped.bk9=true;window[fn]=wrapped;});
+  /* ---- CSS ---- */
+  var st=document.createElement('style');st.textContent=
+   '.bk9-sec{max-width:1280px;margin:18px auto;padding:0 14px}'+
+   '.bk9-sec h2{font-size:20px;font-weight:900;margin:0 0 12px;display:flex;gap:8px;align-items:center}'+
+   '.bk9-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}'+
+   '@media(max-width:900px){.bk9-rail{grid-template-columns:repeat(3,1fr)}}'+
+   '@media(max-width:640px){.bk9-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}'+
+   '.bk9-rail>*{flex:0 0 46%;scroll-snap-align:start}}'+
+   '.bk9-flash{background:linear-gradient(90deg,#DC2626,#F97316);color:#fff;border-radius:14px;padding:12px 16px;'+
+   'display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}'+
+   '.bk9-flash b{font-size:18px}.bk9-timer{font-family:monospace;font-weight:900;font-size:18px;'+
+   'background:rgba(0,0,0,.25);padding:4px 12px;border-radius:999px}'+
+   '.bk9-qv-btn{position:absolute;right:8px;bottom:8px;z-index:3;background:rgba(15,23,42,.85);color:#fff;'+
+   'border:0;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer}'+
+   '.eco-product-card{position:relative}'+
+   '.bk9-modal{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:9999;display:none;'+
+   'align-items:center;justify-content:center;padding:16px}'+
+   '.bk9-modal.show{display:flex}.bk9-modal-card{background:#fff;border-radius:18px;max-width:760px;width:100%;'+
+   'display:grid;grid-template-columns:1fr 1fr;overflow:hidden;max-height:92vh}'+
+   '@media(max-width:640px){.bk9-modal-card{grid-template-columns:1fr}}'+
+   '.bk9-modal-card img{width:100%;height:100%;object-fit:cover;min-height:240px}'+
+   '.bk9-modal-body{padding:20px}.bk9-modal-body h3{margin:0 0 10px;font-size:19px}'+
+   '.bk9-price{font-size:24px;font-weight:900;color:#16A34A}.bk9-old{color:#94A3B8;text-decoration:line-through;margin-left:8px}'+
+   '.bk9-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}'+
+   '.bk9-btn{flex:1;text-align:center;padding:13px;border-radius:12px;font-weight:900;text-decoration:none;cursor:pointer;border:0}'+
+   '.bk9-buy{background:#16A34A;color:#fff}.bk9-details{background:#F1F5F9;color:#0F172A}'+
+   '.bk9-close{position:absolute;top:10px;right:12px;background:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;z-index:2}'+
+   '.bk9-recent-card{background:#fff;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden}'+
+   '.bk9-recent-card img{width:100%;aspect-ratio:1;object-fit:cover}'+
+   '.bk9-recent-body{padding:10px}.bk9-recent-title{font-size:13px;font-weight:700;height:34px;overflow:hidden}'+
+   '@media(prefers-reduced-motion:no-preference){.bk9-sec{animation:bk9fade .5s ease both}'+
+   '@keyframes bk9fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}';
+  document.head.appendChild(st);
+  /* ---- quick view ---- */
+  var qvData={};
+  function openQuickView(key){
+    var p=qvData[key];if(!p)return;
+    var m=$('bk9Modal');
+    if(!m){m=document.createElement('div');m.id='bk9Modal';m.className='bk9-modal';
+      m.innerHTML='<div class="bk9-modal-card" style="position:relative"><button class="bk9-close" aria-label="Close">×</button>'+
+      '<img id="bk9QvImg" alt=""/><div class="bk9-modal-body"><h3 id="bk9QvTitle"></h3>'+
+      '<div><span class="bk9-price" id="bk9QvPrice"></span><span class="bk9-old" id="bk9QvOld"></span></div>'+
+      '<div class="bk9-actions"><a class="bk9-btn bk9-buy" id="bk9QvBuy">এখনই কিনুন</a>'+
+      '<a class="bk9-btn bk9-details" id="bk9QvDetails">বিস্তারিত দেখুন</a></div></div></div>';
+      document.body.appendChild(m);
+      m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.bk9-close'))m.classList.remove('show');});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape')m.classList.remove('show');});}
+    $('bk9QvImg').src=p.img||'';$('bk9QvTitle').textContent=p.title;
+    $('bk9QvPrice').textContent='৳'+p.price;
+    $('bk9QvOld').textContent=p.old>p.price?'৳'+p.old:'';
+    $('bk9QvBuy').href='/'+p.slug+'.html?p=1&v=0';
+    $('bk9QvDetails').href=p.url;
+    m.classList.add('show');
+    track({type:'click',slug:p.slug,title:p.title,price:p.price,old:p.old,img:p.img,labels:p.labels,url:p.url});
+  }
+  window.bk9QuickView=openQuickView;
+  function addQuickButtons(scope,products){
+    (products||[]).forEach(function(p){qvData[p.slug]=p;});
+    scope.querySelectorAll('.eco-product-card').forEach(function(card){
+      if(card.querySelector('[data-bk9-qv]'))return;
+      var a=card.querySelector('a[href]');if(!a)return;
+      var slug=bk9.slug9(a.getAttribute('href'));
+      if(!qvData[slug]){var t=card.querySelector('.eco-title'),im=card.querySelector('img'),
+        pr=card.querySelector('.eco-price-new');
+        qvData[slug]={slug:slug,title:t?t.textContent.trim():'',img:im?im.src:'',
+          price:bk9.bn9(pr?pr.textContent:0),old:0,labels:[],url:a.getAttribute('href')};}
+      var b=document.createElement('button');b.type='button';b.className='bk9-qv-btn';
+      b.setAttribute('data-bk9-qv',slug);b.textContent='Quick View';
+      card.appendChild(b);});
+  }
+  /* ---- homepage algorithm ---- */
+  function entryToProduct(e){
+    var url='#',links=e.link||[];
+    for(var i=0;i<links.length;i++)if(links[i].rel==='alternate')url=links[i].href;
+    var pr=window.bkParseEntryPrice?window.bkParseEntryPrice(e):null;
+    var img='';if(e.media$thumbnail&&e.media$thumbnail.url)
+      img=e.media$thumbnail.url.replace(/\/(s|w|h)[0-9]+[^\/]*\//g,'/w400-h400-c/');
+    var labels=(e.category||[]).map(function(c){return c.term;}).filter(Boolean);
+    return {entry:e,title:(e.title&&e.title.$t)||'',url:url,slug:bk9.slug9(url),
+      price:pr?bk9.bn9(pr.price):0,old:pr?bk9.bn9(pr.old):0,img:img,labels:labels,
+      published:e.published?Date.parse(e.published.$t):0};}
+  function cardHtml(p){return window.bkCardHTML?window.bkCardHTML(p.entry):
+    '<article class="eco-product-card"><a href="'+esc9(p.url)+'"><h3 class="eco-title">'+esc9(p.title)+'</h3></a></article>';}
+  function skeleton(n){var h='';for(var i=0;i<n;i++)h+='<div class="bk-skel" style="aspect-ratio:.78;border-radius:14px"></div>';return h;}
+  var hero=$('bkAutoHero');
+  var isHome=hero&&(location.pathname==='/'||location.pathname==='/index.html');
+  if(isHome&&!isCk9){
+    var aff=loadAff();
+    var wrap=document.createElement('div');wrap.id='bk9Home';
+    wrap.innerHTML=
+     '<section class="bk9-sec" id="bk9FlashSec"><div class="bk9-flash"><b>⚡ ফ্ল্যাশ ডিল</b>'+
+     '<span>আজকের সেরা ডিসকাউন্ট</span><span class="bk9-timer" id="bk9FlashTimer">--:--:--</span></div>'+
+     '<div class="bk9-rail" id="bk9FlashRail">'+skeleton(4)+'</div></section>'+
+     '<section class="bk9-sec" id="bk9ForYouSec"><h2 id="bk9ForYouTitle">আপনার জন্য বাছাই করা</h2>'+
+     '<div class="bk9-rail" id="bk9ForYouRail">'+skeleton(4)+'</div></section>'+
+     '<section class="bk9-sec" id="bk9RecentSec" style="display:none"><h2>সম্প্রতি দেখেছেন</h2>'+
+     '<div class="bk9-rail" id="bk9RecentRail"></div></section>';
+    hero.parentNode.insertBefore(wrap,hero.nextSibling);
+    /* flash countdown to midnight */
+    (function tick(){var now=new Date(),end=new Date(now);end.setHours(23,59,59,999);
+      var d=Math.max(0,end-now),h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);
+      var el=$('bk9FlashTimer');if(el)el.textContent=[h,m,s].map(function(x){return String(x).padStart(2,'0');}).join(':');
+      setTimeout(tick,1000);})();
+    /* recently viewed */
+    if((aff.views||[]).length>=2){
+      $('bk9RecentSec').style.display='';
+      $('bk9RecentRail').innerHTML=aff.views.slice(0,8).map(function(v){
+        qvData[v.slug]=v;
+        return '<div class="bk9-recent-card"><a href="'+esc9(v.url)+'"><img src="'+esc9(v.img)+'" alt="'+esc9(v.title)+'" loading="lazy"/></a>'+
+        '<div class="bk9-recent-body"><div class="bk9-recent-title">'+esc9(v.title)+'</div>'+
+        '<div class="bk9-price" style="font-size:16px">৳'+v.price+'</div>'+
+        '<a class="bk9-btn bk9-buy" style="display:block;padding:9px;margin-top:8px" href="/'+v.slug+'.html?p=1&v=0">এখনই কিনুন</a></div></div>';}).join('');
+    }
+    /* reorder category sections by affinity */
+    var cats=bk9.decayCats(aff.cats,Date.now());
+    var secs=[].slice.call(document.querySelectorAll('.bk-cat-section[data-bk-cat-label]'));
+    if(secs.length&&Object.keys(cats).length){
+      var parent=secs[0].parentNode;
+      secs.sort(function(a,b){
+        var sa=(cats[a.getAttribute('data-bk-cat-label')]||{}).score||0;
+        var sb=(cats[b.getAttribute('data-bk-cat-label')]||{}).score||0;return sb-sa;});
+      secs.forEach(function(s){parent.appendChild(s);});
+    }
+    if(window.bkFetchFeed)window.bkFetchFeed(null,50).then(function(entries){
+      var products=entries.map(entryToProduct).filter(function(p){return p.price>0;});
+      var res=bk9.scoreProducts(products,aff,Date.now());
+      if(res.cold)$('bk9ForYouTitle').textContent='জনপ্রিয় ও সেরা অফার';
+      $('bk9ForYouRail').innerHTML=res.items.map(cardHtml).join('');
+      addQuickButtons($('bk9ForYouRail'),res.items);
+      var flash=bk9.flashProducts(products,8);
+      if(flash.length){$('bk9FlashRail').innerHTML=flash.map(cardHtml).join('');
+        addQuickButtons($('bk9FlashRail'),flash);}
+      else $('bk9FlashSec').style.display='none';
+      if(window.bkBindImageSkeletons)window.bkBindImageSkeletons(wrap);
+    }).catch(function(){$('bk9FlashSec').style.display='none';$('bk9ForYouSec').style.display='none';});
+  }
+  /* quick view buttons on existing cards */
+  setTimeout(function(){addQuickButtons(document,[]);},1500);
+  /* ---- COD ---- */
+  if(isCk9){
+    var methods=document.querySelector('.pay-methods');
+    var slugCk=bk9.slug9(params9.get('c')||location.pathname);
+    var digital=bk9.isDigitalItem(slugCk,pageLabels(),'');
+    if(methods&&!digital&&!methods.querySelector('[data-bk9-cod]')){
+      var row=document.createElement('label');row.className='pay-option';
+      row.setAttribute('data-bk9-cod','1');
+      row.setAttribute('onclick',"selectGateway('COD', this)");
+      row.innerHTML='<span style="font-size:26px">💵</span><span><b>ক্যাশ অন ডেলিভারি</b><br/>'+
+        '<small>পণ্য হাতে পেয়ে টাকা দিন</small></span>';
+      methods.appendChild(row);
+    }
+    var origGo3=window.goToStep3;
+    if(typeof origGo3==='function'&&!origGo3.bk9){
+      var wrappedGo3=function(){origGo3.apply(this,arguments);
+        var isCOD=window.__bkState&&window.__bkState.selectedPayMethod==='COD';
+        var trx=$('gwTrxId');
+        if(trx){var wrapEl=trx.closest('div');if(wrapEl)wrapEl.style.display=isCOD?'none':'';}
+        document.querySelectorAll('.gw-copy-box').forEach(function(b){b.style.display=isCOD?'none':'';});
+        var btnText=$('btnText');if(btnText)btnText.textContent=isCOD?'Confirm Order':'Verify Payment';
+        var band=$('bk6BrandName');if(band&&isCOD)band.textContent='Cash on Delivery';
+        var summary=$('bk9CodSummary');
+        if(isCOD&&!summary){summary=document.createElement('div');summary.id='bk9CodSummary';
+          summary.style.cssText='background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:14px;margin:12px 0;font-weight:700';
+          var step3=$('chkStep3');if(step3)step3.querySelector('.bk6-panel-body,.eco-gateway-box,div').appendChild(summary);}
+        if(summary){summary.style.display=isCOD?'':'none';
+          if(isCOD){var nm=$('chkName'),ph=$('chkPhone');
+            summary.innerHTML='✅ অর্ডার কনফার্ম করুন — পণ্য হাতে পেয়ে <b>'+
+            esc9(($('gwAmountDisplay')||{}).textContent||'')+'</b> টাকা দিন।<br/>'+
+            esc9(nm?nm.value:'')+' · '+esc9(ph?ph.value:'');}}
+      };
+      wrappedGo3.bk9=true;window.goToStep3=wrappedGo3;
+    }
+  }
 })();
 
 }
