@@ -4827,6 +4827,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
         var trx=$('gwTrxId');
         if(trx){var wrapEl=trx.closest('div');if(wrapEl)wrapEl.style.display=isCOD?'none':'';}
         document.querySelectorAll('.gw-copy-box').forEach(function(b){b.style.display=isCOD?'none':'';});
+        document.querySelectorAll('.bk6-steps,.eco-timer-box,.gw-instruction,.eco-gw-steps').forEach(function(b){b.style.display=isCOD?'none':'';});
         var btnText=$('btnText');if(btnText)btnText.textContent=isCOD?'Confirm Order':'Verify Payment';
         var band=$('bk6BrandName');if(band&&isCOD)band.textContent='Cash on Delivery';
         var summary=$('bk9CodSummary');
