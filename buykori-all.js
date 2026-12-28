@@ -4639,7 +4639,10 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
   window.bk9Track=track;
   function pageLabels(){var out=[];
     document.querySelectorAll('a[href*="/search/label/"]').forEach(function(a){
-      var t=a.textContent.trim();if(t&&t.length<40&&out.indexOf(t)<0)out.push(t);});
+      if(a.closest('.bk-catbar,header,nav,footer,.bk9-sec'))return;
+      var m=(a.getAttribute('href')||'').match(/\/search\/label\/([^/?#]+)/);
+      var t=m?decodeURIComponent(m[1]):a.textContent.trim();
+      if(t&&t.length<40&&out.indexOf(t)<0)out.push(t);});
     return out.slice(0,4);}
   /* product view */
   var titleEl=document.querySelector('.product-title-eco');
