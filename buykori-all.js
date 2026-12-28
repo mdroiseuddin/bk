@@ -1,3 +1,4 @@
+/* Buykori v8 (2026-12-28) checkout state-scope bridge fix */
 /* BuyKori.com - all CSS + JavaScript in one file. v7 2026-12-28 (order page premium fix per V7-SPEC.md).
    Teplive theme updates ported (SEO/skeleton/404/schema/a11y/speed/
    liquid-glass) per PORTING-CHECKLIST.md A-K; Buykori cart/checkout/
@@ -583,6 +584,20 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
         }
     };
     window.BK_CONFIG = CONFIG; /* v2: step-2 lead reuses ORDER_API_URL */
+    /* v8 state bridge: later blocks live outside this IIFE */
+    window.__bkState = {};
+    [['chkMainItem',function(){return chkMainItem;},function(v){chkMainItem=v;}],
+     ['chkQty',function(){return chkQty;},function(v){chkQty=v;}],
+     ['selectedCrossSell',function(){return selectedCrossSell;},function(v){selectedCrossSell=v;}],
+     ['cachedCrossSellProducts',function(){return cachedCrossSellProducts;},function(v){cachedCrossSellProducts=v;}],
+     ['crossSellDiscount',function(){return crossSellDiscount;},function(v){crossSellDiscount=v;}],
+     ['promoDiscount',function(){return promoDiscount;},function(v){promoDiscount=v;}],
+     ['appliedPromo',function(){return appliedPromo;},function(v){appliedPromo=v;}],
+     ['finalTotal',function(){return finalTotal;},function(v){finalTotal=v;}],
+     ['selectedPayMethod',function(){return selectedPayMethod;},function(v){selectedPayMethod=v;}]
+    ].forEach(function(d){Object.defineProperty(window.__bkState,d[0],{get:d[1],set:d[2],enumerable:true});});
+    window.__bkState.updateCheckoutSummary=function(){return updateCheckoutSummary();};
+    window.__bkState.advancedMetaTrack=function(a,b,c){return advancedMetaTrack(a,b,c);};
 
     const MAX_ATTEMPTS = 3;
     const BLOCK_DURATION = 7 * 24 * 60 * 60 * 1000;
@@ -3135,14 +3150,14 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
     var container = document.getElementById('crossSellContainer');
     if (!container) return;
     var countEl = csCountEl();
-    if (!cachedCrossSellProducts.length) {
+    if (!window.__bkState.cachedCrossSellProducts.length) {
       container.innerHTML = '<div class="bk-cs-error">কোনো অফার প্রোডাক্ট পাওয়া যায়নি।</div>';
       if (countEl) countEl.textContent = '';
       return;
     }
-    if (countEl) countEl.textContent = bnDigits(cachedCrossSellProducts.length) + 'টি অফার প্রোডাক্ট — প্রতিটিতে ৳৫০ ছাড়';
-    container.innerHTML = cachedCrossSellProducts.map(function (p) {
-      var sel = selectedCrossSell.some(function (item) { return item.id === p.id; });
+    if (countEl) countEl.textContent = bnDigits(window.__bkState.cachedCrossSellProducts.length) + 'টি অফার প্রোডাক্ট — প্রতিটিতে ৳৫০ ছাড়';
+    container.innerHTML = window.__bkState.cachedCrossSellProducts.map(function (p) {
+      var sel = window.__bkState.selectedCrossSell.some(function (item) { return item.id === p.id; });
       return '<div class="cs-item' + (sel ? ' selected' : '') + '" data-cs-id="' + esc(p.id) + '" role="button" tabindex="0" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
         '<img src="' + esc(p.img) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async" width="56" height="56"/>' +
         '<div class="cs-item-info"><div class="cs-item-title">' + esc(p.title) + '</div>' +
@@ -3151,12 +3166,12 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
     }).join('');
   }
   window.toggleCrossSellItem = function (id, title, price) {
-    var i = selectedCrossSell.findIndex(function (p) { return p.id === id; });
-    if (i > -1) selectedCrossSell.splice(i, 1);
-    else selectedCrossSell.push({ id: id, title: title, price: price });
-    crossSellDiscount = selectedCrossSell.length * 50;
+    var i = window.__bkState.selectedCrossSell.findIndex(function (p) { return p.id === id; });
+    if (i > -1) window.__bkState.selectedCrossSell.splice(i, 1);
+    else window.__bkState.selectedCrossSell.push({ id: id, title: title, price: price });
+    window.__bkState.crossSellDiscount = window.__bkState.selectedCrossSell.length * 50;
     renderCrossSellUIV4();
-    updateCheckoutSummary();
+    window.__bkState.updateCheckoutSummary();
   };
   (function () {
     var container = document.getElementById('crossSellContainer');
@@ -3164,7 +3179,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
     container.addEventListener('click', function (e) {
       var item = e.target.closest ? e.target.closest('.cs-item[data-cs-id]') : null;
       if (!item) return;
-      var p = cachedCrossSellProducts.filter(function (x) { return x.id === item.getAttribute('data-cs-id'); })[0];
+      var p = window.__bkState.cachedCrossSellProducts.filter(function (x) { return x.id === item.getAttribute('data-cs-id'); })[0];
       if (p) window.toggleCrossSellItem(p.id, p.title, p.price);
     });
     container.addEventListener('keydown', function (e) {
@@ -3172,7 +3187,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
       var item = e.target.closest ? e.target.closest('.cs-item[data-cs-id]') : null;
       if (!item) return;
       e.preventDefault();
-      var p = cachedCrossSellProducts.filter(function (x) { return x.id === item.getAttribute('data-cs-id'); })[0];
+      var p = window.__bkState.cachedCrossSellProducts.filter(function (x) { return x.id === item.getAttribute('data-cs-id'); })[0];
       if (p) window.toggleCrossSellItem(p.id, p.title, p.price);
     });
   })();
@@ -3183,8 +3198,8 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
     if (header) header.classList.add('open');
     container.classList.add('show');
     function applyAll(all) {
-      var curUrl = norm((chkMainItem && chkMainItem.url) || '');
-      var curTitle = String((chkMainItem && chkMainItem.title) || '').split(' - ')[0].trim().toLowerCase();
+      var curUrl = norm((window.__bkState.chkMainItem && window.__bkState.chkMainItem.url) || '');
+      var curTitle = String((window.__bkState.chkMainItem && window.__bkState.chkMainItem.title) || '').split(' - ')[0].trim().toLowerCase();
       var seen = {}, list = [];
       (all || []).forEach(function (p) {
         if (!p || !(p.price > 0)) return;
@@ -3194,7 +3209,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
         if (seen[key]) return;
         seen[key] = 1; list.push(p);
       });
-      cachedCrossSellProducts = list.slice(0, 12);
+      window.__bkState.cachedCrossSellProducts = list.slice(0, 12);
       renderCrossSellUIV4();
     }
     if (!force) {
@@ -3349,12 +3364,12 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
       if (left0) left0.classList.add('bk6-loading');
       return;
     }
-    chkMainItem = item;
-    chkQty = Math.max(1, Math.min(99, parseInt(qty, 10) || 1));
-    selectedCrossSell = [];
-    crossSellDiscount = 0;
-    promoDiscount = 0;
-    appliedPromo = '';
+    window.__bkState.chkMainItem = item;
+    window.__bkState.chkQty = Math.max(1, Math.min(99, parseInt(qty, 10) || 1));
+    window.__bkState.selectedCrossSell = [];
+    window.__bkState.crossSellDiscount = 0;
+    window.__bkState.promoDiscount = 0;
+    window.__bkState.appliedPromo = '';
     var promoInp = document.getElementById('ecoPromoCode');
     if (promoInp) promoInp.value = '';
     var pBadge = document.getElementById('promoBadge');
@@ -3366,7 +3381,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
     var priceEl = document.getElementById('chkMainPrice');
     if (priceEl) priceEl.innerText = '৳' + item.price;
     var qtyInput = document.getElementById('chkQtyInput');
-    if (qtyInput) qtyInput.value = chkQty;
+    if (qtyInput) qtyInput.value = window.__bkState.chkQty;
     var qtyWrap = document.querySelector('.chk-qty-wrap');
     if (qtyWrap) qtyWrap.style.display = 'flex';
     try {
@@ -3379,7 +3394,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
     } catch (e) {}
     if (typeof window.populateAffiliateField === 'function') window.populateAffiliateField();
     window.bkRenderCrossSellV4(false);
-    updateCheckoutSummary();
+    window.__bkState.updateCheckoutSummary();
     var leftOk = document.querySelector('.chk-left');
     if (leftOk) leftOk.classList.remove('bk6-loading');
     var errOk = document.getElementById('bk6ItemError');
@@ -3387,8 +3402,8 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
     var nbOk = document.getElementById('chkNextBtn');
     if (nbOk) { nbOk.disabled = false; nbOk.innerHTML = 'পরবর্তী ধাপ <i class="fas fa-arrow-right"></i>'; }
     if (typeof window.goToStep1 === 'function') window.goToStep1();
-    if (typeof advancedMetaTrack === 'function') {
-      advancedMetaTrack('InitiateCheckout', { content_name: item.title, value: finalTotal, currency: 'BDT' });
+    if (typeof window.__bkState.advancedMetaTrack === 'function') {
+      window.__bkState.advancedMetaTrack('InitiateCheckout', { content_name: item.title, value: window.__bkState.finalTotal, currency: 'BDT' });
     }
   }
   function fetchProductItem(productPath, variant, qty) {
@@ -3508,7 +3523,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
         var left = end - Date.now();
         if (left <= 0) {
           if (banner) banner.style.display = 'none';
-          if (chkMainItem) updateCheckoutSummary();
+          if (window.__bkState.chkMainItem) window.__bkState.updateCheckoutSummary();
           return;
         }
         var m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
@@ -3986,7 +4001,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
   }
   function syncBrand() {
     var band = $('bk6BrandBand'); if (!band) return;
-    var m = (typeof selectedPayMethod !== 'undefined' && selectedPayMethod) || 'bKash';
+    var m = (typeof window.__bkState.selectedPayMethod !== 'undefined' && window.__bkState.selectedPayMethod) || 'bKash';
     band.className = 'bk6-brand-band' + (m === 'Nagad' ? ' bk6-nagad' : m === 'Binance' ? ' bk6-binance' : '');
     var nm = $('bk6BrandName'); if (nm) nm.textContent = m === 'Binance' ? 'Binance Pay' : m;
     var am = $('bk6BrandAmount'), gw = $('gwAmountDisplay');
@@ -3996,7 +4011,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
   var origGo2 = window.goToStep2;
   if (typeof origGo2 === 'function' && !origGo2.bk6) {
     var wrapped = function (e) {
-      if (!chkMainItem || !(parseFloat(chkMainItem.price) > 0)) {
+      if (!window.__bkState.chkMainItem || !(parseFloat(window.__bkState.chkMainItem.price) > 0)) {
         if (e) e.preventDefault();
         var nb = $('chkNextBtn');
         if (nb) { nb.disabled = true; nb.innerHTML = 'প্রোডাক্ট লোড হচ্ছে...'; }
@@ -4008,7 +4023,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
     window.goToStep2 = wrapped;
   }
   function syncItemState() {
-    var ok = chkMainItem && parseFloat(chkMainItem.price) > 0;
+    var ok = window.__bkState.chkMainItem && parseFloat(window.__bkState.chkMainItem.price) > 0;
     var nb = $('chkNextBtn');
     if (ok && nb && nb.disabled) {
       nb.disabled = false;
@@ -4300,24 +4315,24 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
   var setupDone7 = false;
 
   function renderBreakdown7() {
-    if (!chkMainItem) return;
-    var math = bk7.breakdownMath(chkMainItem.price, chkQty, selectedCrossSell,
-      Math.max(0, (chkMainItem.price * chkQty +
-        selectedCrossSell.reduce(function (a, i) { return a + bk7.bnNum(i.price); }, 0)) - finalTotal));
+    if (!window.__bkState.chkMainItem) return;
+    var math = bk7.breakdownMath(window.__bkState.chkMainItem.price, window.__bkState.chkQty, window.__bkState.selectedCrossSell,
+      Math.max(0, (window.__bkState.chkMainItem.price * window.__bkState.chkQty +
+        window.__bkState.selectedCrossSell.reduce(function (a, i) { return a + bk7.bnNum(i.price); }, 0)) - window.__bkState.finalTotal));
     var bd = $('chkBreakdown');
     if (bd) {
-      var html = '<div class="chk-bd-row"><span>সাবটোটাল (' + chkQty + 'x):</span><strong>৳' +
-        (chkMainItem.price * chkQty) + '</strong></div>';
-      selectedCrossSell.forEach(function (i) {
+      var html = '<div class="chk-bd-row"><span>সাবটোটাল (' + window.__bkState.chkQty + 'x):</span><strong>৳' +
+        (window.__bkState.chkMainItem.price * window.__bkState.chkQty) + '</strong></div>';
+      window.__bkState.selectedCrossSell.forEach(function (i) {
         html += '<div class="chk-bd-row"><span>+ ' + esc7(i.title) + ':</span><strong>৳' + i.price + '</strong></div>';
       });
       html += '<div class="chk-bd-row"><span>ডেলিভারি:</span><strong style="color:#16A34A">ফ্রি</strong></div>';
       if (math.discount > 0) html += '<div class="chk-bd-row" style="color:#DC2626"><span>মোট ছাড়:</span><strong>-৳' + math.discount + '</strong></div>';
-      html += '<div class="chk-bd-row" style="border-top:1px solid #E2E8F0;padding-top:8px;font-weight:900"><span>সর্বমোট:</span><strong>৳' + finalTotal + '</strong></div>';
+      html += '<div class="chk-bd-row" style="border-top:1px solid #E2E8F0;padding-top:8px;font-weight:900"><span>সর্বমোট:</span><strong>৳' + window.__bkState.finalTotal + '</strong></div>';
       bd.innerHTML = html;
     }
     var pill = $('bk6PayableAmt');
-    if (pill) pill.textContent = '৳' + finalTotal;
+    if (pill) pill.textContent = '৳' + window.__bkState.finalTotal;
   }
   function summaryExtras7() {
     var left = document.querySelector('.chk-left');
@@ -4334,18 +4349,18 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
   }
   function setup7(item, qty) {
     if (!item || !(bk7.bnNum(item.price) > 0)) return false;
-    if (setupDone7 && chkMainItem && chkMainItem.price === item.price &&
-        chkMainItem.title === item.title) { renderBreakdown7(); return true; }
-    chkMainItem = item;
-    chkQty = Math.max(1, Math.min(99, parseInt(qty, 10) || 1));
-    if (!setupDone7) { selectedCrossSell = []; crossSellDiscount = 0; promoDiscount = 0; appliedPromo = ''; }
+    if (setupDone7 && window.__bkState.chkMainItem && window.__bkState.chkMainItem.price === item.price &&
+        window.__bkState.chkMainItem.title === item.title) { renderBreakdown7(); return true; }
+    window.__bkState.chkMainItem = item;
+    window.__bkState.chkQty = Math.max(1, Math.min(99, parseInt(qty, 10) || 1));
+    if (!setupDone7) { window.__bkState.selectedCrossSell = []; window.__bkState.crossSellDiscount = 0; window.__bkState.promoDiscount = 0; window.__bkState.appliedPromo = ''; }
     setupDone7 = true;
     var imgEl = $('chkMainImg'); if (imgEl) imgEl.src = item.img || PH7;
     var tEl = $('chkMainTitle'); if (tEl) tEl.innerText = item.title;
     var pEl = $('chkMainPrice');
     if (pEl) pEl.innerHTML = '৳' + item.price +
       (item.oldPrice > item.price ? ' <s style="color:#94A3B8;font-size:13px">৳' + item.oldPrice + '</s>' : '');
-    var qInp = $('chkQtyInput'); if (qInp) qInp.value = chkQty;
+    var qInp = $('chkQtyInput'); if (qInp) qInp.value = window.__bkState.chkQty;
     var left = document.querySelector('.chk-left');
     if (left) left.classList.remove('bk6-loading');
     ['bkCkSkel', 'bk6ItemError', 'bk7ItemError'].forEach(function (id) {
@@ -4364,13 +4379,13 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
     if (typeof window.populateAffiliateField === 'function') {
       try { window.populateAffiliateField(); } catch (e) {}
     }
-    updateCheckoutSummary();
+    window.__bkState.updateCheckoutSummary();
     renderBreakdown7();
     summaryExtras7();
     var nb = $('chkNextBtn');
     if (nb) { nb.disabled = false; nb.innerHTML = 'পরবর্তী ধাপ <i class="fas fa-arrow-right"></i>'; }
-    if (typeof advancedMetaTrack === 'function') {
-      try { advancedMetaTrack('InitiateCheckout', { content_name: item.title, value: finalTotal, currency: 'BDT' }); } catch (e) {}
+    if (typeof window.__bkState.advancedMetaTrack === 'function') {
+      try { window.__bkState.advancedMetaTrack('InitiateCheckout', { content_name: item.title, value: window.__bkState.finalTotal, currency: 'BDT' }); } catch (e) {}
     }
     return true;
   }
@@ -4391,7 +4406,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
       window.bkFetchFeed(null, 50).then(function (entries) {
         var list = bk7.crossSellFromEntries(entries, slug7);
         if (!list.length) return;
-        cachedCrossSellProducts = list;
+        window.__bkState.cachedCrossSellProducts = list;
         box.innerHTML = list.map(function (p) {
           return '<div class="cs-item" data-cs-id="' + esc7(p.id) + '" role="button" tabindex="0">' +
             '<img src="' + esc7(p.img || PH7) + '" alt="' + esc7(p.title) + '" loading="lazy" width="56" height="56"/>' +
@@ -4436,7 +4451,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
   function runEngine7() {
     if (isCart7 || !slug7 || slug7 === 'virtual') {
       setTimeout(function () {
-        if (chkMainItem && chkMainItem.price > 0) { setup7(chkMainItem, chkQty); }
+        if (window.__bkState.chkMainItem && window.__bkState.chkMainItem.price > 0) { setup7(window.__bkState.chkMainItem, window.__bkState.chkQty); }
         startCrossSell7();
       }, 300);
       return;
@@ -4492,7 +4507,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
     bk7.raceSources(sources, 8000).then(function (item) {
       setup7(item, qty7);
     }).catch(function () {
-      if (chkMainItem && chkMainItem.price > 0) { setup7(chkMainItem, chkQty); return; }
+      if (window.__bkState.chkMainItem && window.__bkState.chkMainItem.price > 0) { setup7(window.__bkState.chkMainItem, window.__bkState.chkQty); return; }
       var left = document.querySelector('.chk-left');
       if (left) {
         left.classList.remove('bk6-loading');
@@ -4515,7 +4530,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
   /* v6 init may already have setup; engine still verifies/fills gaps */
   setTimeout(runEngine7, 60);
   setTimeout(function () {
-    if (chkMainItem && chkMainItem.price > 0 && !setupDone7) setup7(chkMainItem, chkQty);
+    if (window.__bkState.chkMainItem && window.__bkState.chkMainItem.price > 0 && !setupDone7) setup7(window.__bkState.chkMainItem, window.__bkState.chkQty);
     if (setupDone7) renderBreakdown7();
   }, 2500);
 })();
