@@ -1,4 +1,4 @@
-/* Buykori v9 (2026-12-28) personalization + COD */
+/* Buykori v10 (2026-12-28) personalization, COD removed */
 /* Buykori v8 (2026-12-28) checkout state-scope bridge fix */
 /* BuyKori.com - all CSS + JavaScript in one file. v7 2026-12-28 (order page premium fix per V7-SPEC.md).
    Teplive theme updates ported (SEO/skeleton/404/schema/a11y/speed/
@@ -4810,42 +4810,6 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
   }
   /* quick view buttons on existing cards */
   setTimeout(function(){addQuickButtons(document,[]);},1500);
-  /* ---- COD ---- */
-  if(isCk9){
-    var methods=document.querySelector('.pay-methods');
-    var slugCk=bk9.slug9(params9.get('c')||location.pathname);
-    var digital=bk9.isDigitalItem(slugCk,pageLabels(),'');
-    if(methods&&!digital&&!methods.querySelector('[data-bk9-cod]')){
-      var row=document.createElement('label');row.className='pay-option';
-      row.setAttribute('data-bk9-cod','1');
-      row.setAttribute('onclick',"selectGateway('COD', this)");
-      row.innerHTML='<span style="font-size:26px">💵</span><span><b>ক্যাশ অন ডেলিভারি</b><br/>'+
-        '<small>পণ্য হাতে পেয়ে টাকা দিন</small></span>';
-      methods.appendChild(row);
-    }
-    var origGo3=window.goToStep3;
-    if(typeof origGo3==='function'&&!origGo3.bk9){
-      var wrappedGo3=function(){origGo3.apply(this,arguments);
-        var isCOD=window.__bkState&&window.__bkState.selectedPayMethod==='COD';
-        var trx=$('gwTrxId');
-        if(trx){var wrapEl=trx.closest('div');if(wrapEl)wrapEl.style.display=isCOD?'none':'';}
-        document.querySelectorAll('.gw-copy-box').forEach(function(b){b.style.display=isCOD?'none':'';});
-        document.querySelectorAll('.bk6-steps,.eco-timer-box,.gw-instruction,.eco-gw-steps').forEach(function(b){b.style.display=isCOD?'none':'';});
-        var btnText=$('btnText');if(btnText)btnText.textContent=isCOD?'Confirm Order':'Verify Payment';
-        var band=$('bk6BrandName');if(band&&isCOD)band.textContent='Cash on Delivery';
-        var summary=$('bk9CodSummary');
-        if(isCOD&&!summary){summary=document.createElement('div');summary.id='bk9CodSummary';
-          summary.style.cssText='background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:14px;margin:12px 0;font-weight:700';
-          var step3=$('chkStep3');if(step3)step3.querySelector('.bk6-panel-body,.eco-gateway-box,div').appendChild(summary);}
-        if(summary){summary.style.display=isCOD?'':'none';
-          if(isCOD){var nm=$('chkName'),ph=$('chkPhone');
-            summary.innerHTML='✅ অর্ডার কনফার্ম করুন — পণ্য হাতে পেয়ে <b>'+
-            esc9(($('gwAmountDisplay')||{}).textContent||'')+'</b> টাকা দিন।<br/>'+
-            esc9(nm?nm.value:'')+' · '+esc9(ph?ph.value:'');}}
-      };
-      wrappedGo3.bk9=true;window.goToStep3=wrappedGo3;
-    }
-  }
 })();
 
 }
