@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' expr:dir='data:blog.languageDirection' lang='bn' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='utf-8'/>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<b:include data='blog' name='all-head-content'/>
+<b:if cond='data:view.isHomepage'>
+  <title><data:blog.title/> | বাংলাদেশের স্মার্ট অনলাইন মার্কেটপ্লেস</title>
+<b:elseif cond='data:view.isSearch'/>
+  <title>খোঁজার ফলাফল | <data:blog.title/></title>
+<b:else/>
+  <title><data:view.title.escaped/> | <data:blog.title/></title>
+</b:if>
+<b:if cond='data:view.isSingleItem'>
+  <meta expr:content='data:view.description.escaped' name='description'/>
+<b:else/>
+  <meta expr:content='data:blog.metaDescription ? data:blog.metaDescription : &quot;BuyKori-তে physical product, digital product ও course কিনুন bKash, Nagad ও Binance Pay দিয়ে।&quot;' name='description'/>
+</b:if>
+<meta content='#087f5b' name='theme-color'/>
+<link expr:href='data:view.url.canonical' rel='canonical'/>
+<script type='application/ld+json'>
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;WebSite&quot;,
+  &quot;name&quot;: &quot;BuyKori&quot;,
+  &quot;url&quot;: &quot;<data:blog.homepageUrl/>&quot;,
+  &quot;potentialAction&quot;: {
+    &quot;@type&quot;: &quot;SearchAction&quot;,
+    &quot;target&quot;: &quot;<data:blog.homepageUrl/>search?q={search_term_string}&quot;,
+    &quot;query-input&quot;: &quot;required name=search_term_string&quot;
+  }
+}
+</script>
+<b:skin><![CDATA[
+:root{--green:#087f5b;--green2:#0ca678;--ink:#10231d;--muted:#64748b;--line:#e5eee9;--bg:#f6f8f7;--card:#fff;--orange:#f76707;--radius:18px;--shadow:0 12px 35px rgba(16,35,29,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,"Hind Siliguri","Noto Sans Bengali",Arial,sans-serif;background:var(--bg);color:var(--ink)}a{color:inherit;text-decoration:none}img{max-width:100%}button,input,select,textarea{font:inherit}
+.bk-topbar{background:#073b2d;color:#d3f9d8;text-align:center;padding:8px 14px;font-size:13px;font-weight:600}
+.bk-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);border-bottom:1px solid rgba(229,238,233,.9)}
+.bk-header-in{max-width:1280px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:16px}
+.bk-logo{font-size:28px;font-weight:900;letter-spacing:-1px;color:var(--green);white-space:nowrap}.bk-logo span{color:var(--orange)}
+.bk-search{flex:1;display:flex;background:#fff;border:2px solid var(--green);border-radius:999px;overflow:hidden;box-shadow:0 4px 18px rgba(8,127,91,.08)}
+.bk-search input{flex:1;border:0;outline:0;padding:12px 16px;min-width:0}.bk-search button{border:0;background:var(--green);color:#fff;padding:0 22px;font-weight:800;cursor:pointer}
+.bk-actions{display:flex;gap:8px}.bk-icon-btn{position:relative;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer}.bk-cart-count{position:absolute;top:-7px;right:-5px;background:var(--orange);color:#fff;border-radius:999px;min-width:21px;height:21px;display:grid;place-items:center;font-size:12px}
+.bk-nav{max-width:1280px;margin:auto;padding:0 16px 12px;display:flex;gap:8px;overflow:auto;scrollbar-width:none}.bk-nav a{white-space:nowrap;background:#eef7f2;border:1px solid #dcefe4;padding:8px 13px;border-radius:999px;font-size:14px;font-weight:700}.bk-nav a:hover{background:var(--green);color:#fff}
+.bk-wrap{max-width:1280px;margin:auto;padding:22px 16px 70px}
+.bk-hero{border-radius:28px;padding:38px;background:linear-gradient(135deg,#073b2d,#087f5b 55%,#20c997);color:#fff;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.bk-hero:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.13);right:-90px;top:-130px}
+.bk-hero h1{font-size:clamp(32px,5vw,58px);line-height:1.08;margin:0 0 12px;max-width:760px}.bk-hero p{font-size:18px;max-width:680px;color:#e6fcf5}.bk-hero-badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.bk-hero-badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:8px 12px;border-radius:999px;font-weight:700}
+.bk-section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:34px 0 16px}.bk-section-head h2{margin:0;font-size:28px}.bk-section-head p{margin:4px 0 0;color:var(--muted)}
+.bk-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.bk-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.22s;display:flex;flex-direction:column}.bk-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bfe8d4}
+.bk-card-img{aspect-ratio:1/1;background:linear-gradient(135deg,#e6fcf5,#fff4e6);display:block;overflow:hidden}.bk-card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.bk-card-body{padding:13px;display:flex;flex-direction:column;gap:7px;flex:1}.bk-type{align-self:flex-start;background:#e6fcf5;color:var(--green);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:900;text-transform:uppercase}.bk-card h3{font-size:15px;line-height:1.35;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}.bk-snippet{font-size:13px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bk-price-row{display:flex;align-items:baseline;gap:8px;margin-top:auto}.bk-card-price{font-size:20px;font-weight:900;color:var(--orange)}.bk-old-price{color:#94a3b8;text-decoration:line-through;font-size:13px}.bk-card-btn{border:0;border-radius:12px;background:var(--green);color:#fff;padding:10px;font-weight:900;cursor:pointer}.bk-card-btn:hover{background:#066649}
+.bk-empty{background:#fff;border:1px dashed #b7d8c8;border-radius:20px;padding:42px;text-align:center;color:var(--muted)}
+.bk-pagination{display:flex;justify-content:center;gap:10px;margin:28px}.bk-pagination a{background:#fff;border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-weight:800}
+.bk-product-shell{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 8px 30px rgba(16,35,29,.05)}
+.bk-product h1{font-size:clamp(28px,4vw,44px);line-height:1.18;margin:8px 0 12px}.bk-product .bk-price{font-size:34px;font-weight:950;color:var(--orange);margin:10px 0}.bk-product .bk-short-description{font-size:18px;line-height:1.7;color:#334155}.bk-product section{margin-top:30px}.bk-product h2{font-size:25px}.bk-product p,.bk-product li{line-height:1.75}.bk-product table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:14px}.bk-product th,.bk-product td{border:1px solid var(--line);padding:12px;text-align:left}.bk-product th{background:#eef7f2;width:34%}
+.bk-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0}.bk-gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+.bk-buybox{position:sticky;bottom:14px;z-index:20;margin-top:28px;background:rgba(255,255,255,.9);backdrop-filter:blur(18px);border:1px solid #cce9da;border-radius:22px;padding:14px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}.bk-buybox-price{font-size:26px;font-weight:950;color:var(--orange);margin-right:auto}.bk-btn{border:0;border-radius:14px;padding:13px 20px;font-weight:900;cursor:pointer}.bk-btn-primary{background:var(--orange);color:#fff}.bk-btn-green{background:var(--green);color:#fff}.bk-btn-light{background:#eef7f2;color:var(--green)}
+.bk-labels{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.bk-labels a{background:#eef7f2;padding:7px 11px;border-radius:999px;font-size:13px;font-weight:700}
+.bk-footer{background:#073b2d;color:#d3f9d8;margin-top:50px}.bk-footer-in{max-width:1280px;margin:auto;padding:38px 16px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}.bk-footer h3{color:#fff}.bk-footer a{display:block;margin:8px 0;color:#c3fae8}
+.bk-drawer{position:fixed;inset:0;z-index:100;display:none}.bk-drawer.open{display:block}.bk-backdrop{position:absolute;inset:0;background:rgba(2,20,14,.55);backdrop-filter:blur(4px)}.bk-panel{position:absolute;right:0;top:0;height:100%;width:min(440px,94vw);background:#fff;padding:22px;overflow:auto;box-shadow:-20px 0 50px rgba(0,0,0,.2)}.bk-panel-head{display:flex;justify-content:space-between;align-items:center}.bk-close{border:0;background:#eef7f2;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+.bk-cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.bk-cart-item img{width:64px;height:64px;object-fit:cover;border-radius:12px}.bk-qty{display:flex;gap:6px;align-items:center}.bk-qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer}
+.bk-form{display:grid;gap:12px;margin-top:18px}.bk-form label{font-weight:800;font-size:14px}.bk-form input,.bk-form select,.bk-form textarea{width:100%;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-top:6px;background:#fff}.bk-pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bk-pay{border:2px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-weight:900;cursor:pointer;background:#fff}.bk-pay.active{border-color:var(--green);background:#e6fcf5;color:var(--green)}
+.bk-summary{background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:15px}.bk-summary div{display:flex;justify-content:space-between;margin:8px 0}.bk-note{background:#fff8db;border:1px solid #ffe58a;border-radius:14px;padding:12px;line-height:1.6}
+.bk-mobile-nav{display:none}
+@media(max-width:1050px){.bk-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.bk-header-in{flex-wrap:wrap}.bk-search{order:3;flex-basis:100%}.bk-actions{margin-left:auto}.bk-grid{grid-template-columns:repeat(2,1fr);gap:10px}.bk-hero{padding:26px 20px;border-radius:22px}.bk-footer-in{grid-template-columns:1fr 1fr}.bk-product-shell{padding:18px}.bk-buybox{bottom:76px}.bk-buybox .bk-btn{padding:12px 13px}.bk-mobile-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:10px;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:22px;padding:8px;box-shadow:var(--shadow)}.bk-mobile-nav a,.bk-mobile-nav button{text-align:center;border:0;background:transparent;font-weight:800;padding:8px 2px;font-size:13px}}
+@media(max-width:420px){.bk-logo{font-size:24px}.bk-icon-btn{padding:9px 10px}.bk-card-body{padding:10px}.bk-card-price{font-size:18px}}
+.bk-service-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.bk-service{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center}.bk-service b{font-size:15px}.bk-service small{display:block;color:var(--muted);margin-top:3px}.bk-service-icon{width:44px;height:44px;border-radius:14px;background:#e6fcf5;display:grid;place-items:center;font-size:22px;flex:0 0 auto}
+.bk-cat-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}.bk-cat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 8px;text-align:center;font-weight:850;transition:.2s}.bk-cat:hover{transform:translateY(-3px);box-shadow:var(--shadow);color:var(--green)}.bk-cat span{display:block;font-size:30px;margin-bottom:8px}
+.bk-flash{margin-top:34px;background:linear-gradient(135deg,#fff4e6,#fff);border:1px solid #ffd8a8;border-radius:24px;padding:20px}.bk-flash-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.bk-flash-head h2{margin:0;color:#d9480f}.bk-countdown{display:flex;gap:6px}.bk-countdown span{background:#212529;color:#fff;border-radius:9px;padding:7px 9px;font-weight:900;min-width:42px;text-align:center}
+.bk-vouchers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.bk-voucher{border:2px dashed #96f2d7;background:#e6fcf5;border-radius:18px;padding:16px}.bk-voucher strong{color:var(--green);font-size:20px}
+.bk-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;margin:18px 0}.bk-toolbar select,.bk-toolbar input{border:1px solid #cbd5e1;border-radius:999px;padding:10px 13px;background:#fff}.bk-chip{border:1px solid var(--line);background:#eef7f2;border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer}.bk-chip.active{background:var(--green);color:#fff}
+.bk-card-tools{display:flex;gap:7px}.bk-mini-btn{flex:1;border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px;font-weight:800;cursor:pointer}.bk-mini-btn.active{background:#fff0f6;color:#c2255c;border-color:#fcc2d7}
+.bk-brand-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.bk-brand{background:linear-gradient(135deg,#073b2d,#087f5b);color:#fff;border-radius:20px;padding:22px;min-height:130px}.bk-brand h3{margin:0 0 8px}.bk-brand p{color:#d3f9d8}
+.bk-app-banner{margin-top:36px;border-radius:26px;padding:30px;background:#10231d;color:#fff;display:flex;justify-content:space-between;gap:20px;align-items:center}.bk-app-banner p{color:#c3fae8}
+@media(max-width:900px){.bk-cat-grid{grid-template-columns:repeat(4,1fr)}.bk-service-strip{grid-template-columns:repeat(2,1fr)}.bk-brand-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.bk-vouchers{grid-template-columns:1fr}.bk-cat-grid{grid-template-columns:repeat(4,1fr);gap:8px}.bk-cat{padding:13px 4px;font-size:12px}.bk-cat span{font-size:24px}.bk-service-strip{grid-template-columns:1fr 1fr}.bk-service{padding:12px}.bk-app-banner{display:block}}
+.bk-utility{background:#10231d;color:#d3f9d8;font-size:13px}.bk-utility-in{max-width:1280px;margin:auto;padding:7px 16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.bk-utility a{color:#d3f9d8;font-weight:700;margin-right:14px}
+.bk-hero-layout{display:grid;grid-template-columns:230px 1fr;gap:14px}.bk-side-cat{background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px}.bk-side-cat a{display:flex;gap:10px;align-items:center;padding:11px;border-radius:13px;font-weight:800}.bk-side-cat a:hover{background:#e6fcf5;color:var(--green)}
+.bk-marquee{margin:14px 0;background:#fff4e6;border:1px solid #ffd8a8;color:#a61e4d;border-radius:999px;padding:10px 16px;font-weight:850;text-align:center}
+.bk-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.bk-step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}.bk-step-num{width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:950}
+.bk-faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}.bk-faq summary{font-weight:900;cursor:pointer}.bk-faq p{color:var(--muted);line-height:1.7}
+.bk-cta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.bk-cta{border-radius:22px;padding:24px;color:#fff}.bk-cta p{color:rgba(255,255,255,.86)}
+.bk-protection{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}.bk-protection div{background:#eef7f2;border:1px solid #dcefe4;border-radius:16px;padding:14px;font-weight:800}
+.bk-seller-card{margin-top:18px;border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;justify-content:space-between;gap:14px;align-items:center;background:#fff}
+@media(max-width:850px){.bk-hero-layout{grid-template-columns:1fr}.bk-side-cat{display:flex;overflow:auto}.bk-side-cat a{white-space:nowrap}.bk-steps,.bk-cta-grid{grid-template-columns:1fr}.bk-protection{grid-template-columns:1fr 1fr}}
+]]></b:skin>
+</head>
+<body>
+<div class='bk-topbar'>bKash • Nagad • Binance Pay — COD নেই, TrxID যাচাই করে order confirm</div>
+<div class='bk-utility'><div class='bk-utility-in'><div><a href='#' onclick='bkOpenAccount();return false;'>Seller Centre — শীঘ্রই</a><a href='/p/contact.html'>Customer Care</a><a href='#' onclick='bkOpenAccount();return false;'>Order Tracking</a></div><div><a href='#' onclick='bkOpenAccount();return false;'>Affiliate Earning</a><span>🇧🇩 BN / EN</span></div></div></div>
+<header class='bk-header'>
+  <div class='bk-header-in'>
+    <a class='bk-logo' expr:href='data:blog.homepageUrl'>Buy<span>Kori</span></a>
+    <form action='/search' class='bk-search' method='get' role='search'>
+      <input aria-label='Product খুঁজুন' name='q' placeholder='Product, course বা digital item খুঁজুন…' type='search'/>
+      <button type='submit'>খুঁজুন</button>
+    </form>
+    <div class='bk-actions'>
+      <button class='bk-icon-btn' onclick='bkOpenAccount()' type='button'>Account</button>
+      <button class='bk-icon-btn' onclick='bkOpenCart()' type='button'>Cart <span class='bk-cart-count' id='bkCartCount'>0</span></button>
+    </div>
+  </div>
+  <nav aria-label='Categories' class='bk-nav'>
+    <a href='/'>সব Product</a>
+    <a href='/search/label/Physical'>Physical</a>
+    <a href='/search/label/Digital'>Digital</a>
+    <a href='/search/label/Course'>Course</a>
+    <a href='/search/label/Gadgets'>Gadgets</a>
+    <a href='/search/label/Beauty'>Beauty</a>
+    <a href='/search/label/Service'>Service</a>
+    <a href='/search/label/Subscription'>Subscription</a>
+  </nav>
+</header>
+
+<main class='bk-wrap'>
+  <b:if cond='data:view.isHomepage'>
+    <div class='bk-hero-layout'>
+      <aside class='bk-side-cat' aria-label='All categories'>
+        <a href='/'>🛍️ সব Product</a><a href='/search/label/Gadgets'>🎧 Gadgets &amp; Tech</a><a href='/search/label/Physical'>📦 Physical</a><a href='/search/label/Digital'>⬇️ Digital</a><a href='/search/label/Course'>🎓 Course</a><a href='/search/label/Subscription'>👑 Subscription</a><a href='/search/label/Template'>🎨 Template</a><a href='/search/label/Service'>🛠️ Service</a>
+      </aside>
+    <section class='bk-hero'>
+      <h1>সব ধরনের product, একটাই সহজ marketplace</h1>
+      <p>Physical product, digital download ও course—স্বচ্ছ দাম, manual payment verification এবং দ্রুত order support।</p>
+      <div class='bk-hero-badges'><span>✓ আসল দাম</span><span>✓ bKash / Nagad / Binance Pay</span><span>✓ TrxID verification</span><span>✓ COD নেই</span></div>
+    </section>
+    </div>
+    <div class='bk-marquee'>🎁 Welcome offer • Digital bundle • Course offer — আসল offer dashboard থেকে চালু করা যাবে</div>
+
+    <section class='bk-service-strip' aria-label='BuyKori services'>
+      <div class='bk-service'><span class='bk-service-icon'>🛡️</span><div><b>Verified Payment</b><small>TrxID যাচাই করে order confirm</small></div></div>
+      <div class='bk-service'><span class='bk-service-icon'>⚡</span><div><b>Digital Delivery</b><small>Verification-এর পর download access</small></div></div>
+      <div class='bk-service'><span class='bk-service-icon'>🎓</span><div><b>My Courses</b><small>Course progress এক account-এ</small></div></div>
+      <div class='bk-service'><span class='bk-service-icon'>💬</span><div><b>Order Support</b><small>Order status ও সহায়তা</small></div></div>
+    </section>
+
+    <div class='bk-section-head'><div><h2>Categories</h2><p>Physical, digital, course ও service—সব এক জায়গায়</p></div></div>
+    <section class='bk-cat-grid'>
+      <a class='bk-cat' href='/search/label/Physical'><span>📦</span>Physical</a>
+      <a class='bk-cat' href='/search/label/Digital'><span>⬇️</span>Digital</a>
+      <a class='bk-cat' href='/search/label/Course'><span>🎓</span>Course</a>
+      <a class='bk-cat' href='/search/label/Gadgets'><span>🎧</span>Gadgets</a>
+      <a class='bk-cat' href='/search/label/Beauty'><span>✨</span>Beauty</a>
+      <a class='bk-cat' href='/search/label/Service'><span>🛠️</span>Service</a>
+      <a class='bk-cat' href='/search/label/Subscription'><span>👑</span>Subscription</a>
+      <a class='bk-cat' href='/search/label/Template'><span>🎨</span>Template</a>
+    </section>
+
+    <section class='bk-flash'>
+      <div class='bk-flash-head'><h2>⚡ Flash Deals</h2><div class='bk-countdown' id='bkCountdown'><span>--</span><span>--</span><span>--</span></div><span>আসল offer থাকলেই deal দেখানো হবে</span></div>
+      <div class='bk-vouchers'>
+        <div class='bk-voucher'><strong>Welcome Offer</strong><p>নতুন buyer-এর জন্য coupon dashboard থেকে চালু করা যাবে।</p></div>
+        <div class='bk-voucher'><strong>Digital Bundle</strong><p>একসঙ্গে digital product কিনলে bundle offer।</p></div>
+        <div class='bk-voucher'><strong>Course Offer</strong><p>নির্বাচিত course-এ সীমিত সময়ের ছাড়।</p></div>
+      </div>
+    </section>
+  </b:if>
+
+  <b:section id='main-content' showaddelement='yes'>
+    <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+        <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+        <b:widget-setting name='showAuthor'>false</b:widget-setting>
+        <b:widget-setting name='showLabels'>true</b:widget-setting>
+        <b:widget-setting name='showTimestamp'>false</b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main' var='top'>
+        <b:if cond='data:view.isSingleItem'>
+          <b:loop values='data:posts' var='post'>
+            <article class='bk-product-shell'>
+              <data:post.body/>
+              <b:if cond='data:post.labels'>
+                <div class='bk-labels'>
+                  <b:loop values='data:post.labels' var='label'>
+                    <a expr:href='data:label.url'><data:label.name/></a>
+                  </b:loop>
+                </div>
+              </b:if>
+            </article>
+          </b:loop>
+        <b:else/>
+          <div class='bk-section-head'>
+            <div>
+              <h2><b:if cond='data:view.isHomepage'>জনপ্রিয় Product<b:else/>Product তালিকা</b:if></h2>
+              <p>দাম ও বিবরণ product page-এর আসল HTML থেকে নেওয়া হয়।</p>
+            </div>
+          </div>
+          <div class='bk-toolbar' aria-label='Product filters'>
+            <button class='bk-chip active' onclick='bkFilterType(this,&quot;all&quot;)' type='button'>সব</button>
+            <button class='bk-chip' onclick='bkFilterType(this,&quot;physical&quot;)' type='button'>Physical</button>
+            <button class='bk-chip' onclick='bkFilterType(this,&quot;digital&quot;)' type='button'>Digital</button>
+            <button class='bk-chip' onclick='bkFilterType(this,&quot;course&quot;)' type='button'>Course</button>
+            <select aria-label='Sort products' onchange='bkSortCards(this.value)'><option value='default'>Sort: Default</option><option value='low'>Price: কম থেকে বেশি</option><option value='high'>Price: বেশি থেকে কম</option><option value='title'>নাম অনুযায়ী</option></select>
+          </div>
+          <b:if cond='data:posts.notEmpty'>
+            <div class='bk-grid' id='bkProductGrid'>
+              <b:loop values='data:posts' var='post'>
+                <article class='bk-card' expr:data-post-id='data:post.id' expr:data-post-url='data:post.url'>
+                  <a class='bk-card-img' expr:href='data:post.url'>
+                    <b:if cond='data:post.featuredImage'>
+                      <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 600, &quot;1:1&quot;)' height='600' loading='lazy' width='600'/>
+                    <b:else/>
+                      <img alt='BuyKori product' height='600' loading='lazy' src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22600%22%3E%3Crect width=%22600%22 height=%22600%22 fill=%22%23e6fcf5%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 font-size=%2248%22 font-family=%22Arial%22 font-weight=%22700%22 fill=%22%23087f5b%22%3EBuyKori%3C/text%3E%3C/svg%3E' width='600'/>
+                    </b:if>
+                  </a>
+                  <div class='bk-card-body'>
+                    <span class='bk-type'>Product</span>
+                    <h3><a expr:href='data:post.url'><data:post.title/></a></h3>
+                    <div class='bk-snippet'><data:post.snippets.short/></div>
+                    <div class='bk-price-row'><span class='bk-card-price'>দাম দেখুন</span><span class='bk-old-price'></span></div>
+                    <div class='bk-card-tools'><button class='bk-mini-btn' onclick='bkWishlist(this)' type='button'>♡ Wishlist</button><button class='bk-mini-btn' expr:data-url='data:post.url' onclick='bkQuickView(this)' type='button'>Quick View</button></div>
+                    <button class='bk-card-btn' expr:data-url='data:post.url' onclick='bkCardAdd(this)' type='button'>Cart-এ যোগ করুন</button>
+                  </div>
+                </article>
+              </b:loop>
+            </div>
+          <b:else/>
+            <div class='bk-empty'>এখনো কোনো product যোগ করা হয়নি।</div>
+          </b:if>
+          <nav class='bk-pagination'>
+            <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>← আগের page</a></b:if>
+            <b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>পরের page →</a></b:if>
+          </nav>
+        </b:if>
+      </b:includable>
+      <b:includable id='post' var='post'/>
+      <b:includable id='nextprev'/>
+    </b:widget>
+  </b:section>
+  <b:if cond='data:view.isHomepage'>
+    <div class='bk-section-head'><div><h2>Official Stores</h2><p>Seller system তৈরি থাকবে, আপাতত inactive</p></div></div>
+    <section class='bk-brand-grid'>
+      <a class='bk-brand' href='/search/label/Gadgets'><h3>Gadget Store</h3><p>Earbuds, accessories ও electronics</p></a>
+      <a class='bk-brand' href='/search/label/Digital'><h3>Digital Store</h3><p>Template, bundle ও download product</p></a>
+      <a class='bk-brand' href='/search/label/Course'><h3>Course Store</h3><p>Online course ও learning access</p></a>
+      <a class='bk-brand' href='/search/label/Beauty'><h3>Beauty Store</h3><p>Daily care ও beauty product</p></a>
+    </section>
+    <section class='bk-app-banner'><div><h2>এক account-এ সব order</h2><p>Downloads, My Courses, wishlist ও order tracking dashboard-এ পাওয়া যাবে।</p></div><button class='bk-btn bk-btn-primary' onclick='bkOpenAccount()' type='button'>Account খুলুন</button></section>
+    <div class='bk-section-head'><div><h2>কীভাবে কিনবেন</h2><p>মাত্র ৩ ধাপে order</p></div></div>
+    <section class='bk-steps'>
+      <div class='bk-step'><span class='bk-step-num'>1</span><h3>Product বেছে নিন</h3><p>Physical, digital বা course cart-এ যোগ করুন অথবা Buy Now চাপুন।</p></div>
+      <div class='bk-step'><span class='bk-step-num'>2</span><h3>Payment করুন</h3><p>bKash, Nagad অথবা Binance Pay দিয়ে payment করে TrxID দিন। COD নেই।</p></div>
+      <div class='bk-step'><span class='bk-step-num'>3</span><h3>Delivery / Access পান</h3><p>TrxID যাচাইয়ের পর physical delivery, digital download বা course access চালু হবে।</p></div>
+    </section>
+    <div class='bk-section-head'><div><h2>সাধারণ প্রশ্ন</h2><p>Order ও payment সম্পর্কে</p></div></div>
+    <section class='bk-faq'>
+      <details><summary>Payment কীভাবে করব?</summary><p>bKash, Nagad অথবা Binance Pay দিয়ে payment করে sender number/account ও TrxID checkout-এ দিন।</p></details>
+      <details><summary>COD আছে কি?</summary><p>না। BuyKori-তে COD নেই।</p></details>
+      <details><summary>Digital product কীভাবে পাব?</summary><p>TrxID যাচাইয়ের পর buyer account-এ secure download access দেওয়া হবে।</p></details>
+      <details><summary>Course কোথায় পাব?</summary><p>Payment verification-এর পর My Courses অংশে course unlock হবে।</p></details>
+    </section>
+    <section class='bk-cta-grid'>
+      <div class='bk-cta' style='background:linear-gradient(135deg,#1971c2,#4dabf7)'><h3>Community</h3><p>Offer ও update পেতে যুক্ত থাকুন।</p></div>
+      <div class='bk-cta' style='background:linear-gradient(135deg,#7048e8,#9775fa)'><h3>Affiliate Partner</h3><p>Link share করে commission আয় করুন।</p></div>
+      <div class='bk-cta' style='background:linear-gradient(135deg,#087f5b,#20c997)'><h3>Seller Centre</h3><p>Seller system তৈরি থাকবে, পরে চালু হবে।</p></div>
+    </section>
+  </b:if>
+</main>
+
+<footer class='bk-footer'>
+  <div class='bk-footer-in'>
+    <div><h3>BuyKori</h3><p>Physical, digital ও course product-এর সহজ marketplace। Payment শুধু bKash, Nagad ও Binance Pay।</p></div>
+    <div><h3>কিনুন</h3><a href='/search/label/Physical'>Physical</a><a href='/search/label/Digital'>Digital</a><a href='/search/label/Course'>Course</a></div>
+    <div><h3>Account</h3><a href='#' onclick='bkOpenAccount();return false;'>Login / Register</a><a href='#' onclick='bkOpenCart();return false;'>Cart</a><a href='#'>Seller — শীঘ্রই</a></div>
+    <div><h3>Support</h3><a href='/p/contact.html'>Contact</a><a href='/p/privacy-policy.html'>Privacy Policy</a><a href='/p/terms.html'>Terms</a></div>
+  </div>
+</footer>
+
+<nav class='bk-mobile-nav'>
+  <a href='/'>Home</a><a href='/search/label/Digital'>Digital</a><a href='/search/label/Course'>Course</a><button onclick='bkOpenCart()' type='button'>Cart</button>
+</nav>
+
+<div aria-hidden='true' class='bk-drawer' id='bkDrawer'>
+  <div class='bk-backdrop' onclick='bkCloseDrawer()'></div>
+  <aside aria-label='Cart and checkout' class='bk-panel'>
+    <div class='bk-panel-head'><h2 id='bkPanelTitle'>আপনার Cart</h2><button class='bk-close' onclick='bkCloseDrawer()' type='button'>×</button></div>
+    <div id='bkPanelBody'></div>
+  </aside>
+</div>
+
+<script>
+//<![CDATA[
+var BK_KEY='buykori_cart_v1';
+var BK_PAY='bKash';
+function bkMoney(n){return '৳'+Number(n||0).toLocaleString('en-IN');}
+function bkCart(){try{return JSON.parse(localStorage.getItem(BK_KEY)||'[]');}catch(e){return[];}}
+function bkSaveCart(c){localStorage.setItem(BK_KEY,JSON.stringify(c));bkCount();}
+function bkCount(){var c=bkCart(),n=0;c.forEach(function(i){n+=i.qty;});var el=document.getElementById('bkCartCount');if(el)el.textContent=n;}
+function bkAdd(item){var c=bkCart(),f=c.find(function(i){return i.id===item.id;});if(f)f.qty+=item.qty||1;else{item.qty=item.qty||1;c.push(item);}bkSaveCart(c);bkOpenCart();}
+function bkProductFromPage(){var p=document.querySelector('.bk-product');if(!p)return null;var price=p.querySelector('.bk-price');var img=p.querySelector('.bk-gallery img,img');return{id:p.dataset.productId||location.pathname,title:(p.querySelector('h1')||{}).textContent||document.title,price:Number((price&&price.dataset.price)||0),type:p.dataset.productType||'physical',url:location.href,image:img?img.src:''};}
+function bkBuyNow(){var p=bkProductFromPage();if(!p||!p.price){alert('Product price পাওয়া যায়নি।');return;}bkAdd(p);}
+function bkAddCurrent(){bkBuyNow();}
+function bkCardAdd(btn){var card=btn.closest('.bk-card');var price=Number(card.dataset.price||0);if(!price){location.href=btn.dataset.url;return;}bkAdd({id:card.dataset.postId,title:card.querySelector('h3').textContent.trim(),price:price,type:card.dataset.type||'physical',url:btn.dataset.url,image:(card.querySelector('img')||{}).src||''});}
+function bkOpenDrawer(title,html){document.getElementById('bkPanelTitle').textContent=title;document.getElementById('bkPanelBody').innerHTML=html;var d=document.getElementById('bkDrawer');d.classList.add('open');d.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+function bkCloseDrawer(){var d=document.getElementById('bkDrawer');d.classList.remove('open');d.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function bkTotals(){var c=bkCart(),sub=0,delivery=0;c.forEach(function(i){sub+=i.price*i.qty;if(i.type==='physical')delivery=80;});return{sub:sub,delivery:delivery,total:sub+delivery};}
+function bkOpenCart(){var c=bkCart();if(!c.length){bkOpenDrawer('আপনার Cart','<div class="bk-empty">Cart খালি। Product যোগ করুন।</div>');return;}var h=c.map(function(i,idx){return '<div class="bk-cart-item">'+(i.image?'<img src="'+i.image+'" alt="">':'<div></div>')+'<div><strong>'+i.title+'</strong><div>'+bkMoney(i.price)+' × '+i.qty+'</div><div class="bk-qty"><button onclick="bkQty('+idx+',-1)">−</button><span>'+i.qty+'</span><button onclick="bkQty('+idx+',1)">+</button><button onclick="bkRemove('+idx+')" style="width:auto;border-radius:999px;padding:0 10px">Remove</button></div></div><strong>'+bkMoney(i.price*i.qty)+'</strong></div>';}).join('');var t=bkTotals();h+='<div class="bk-summary"><div><span>Subtotal</span><strong>'+bkMoney(t.sub)+'</strong></div><div><span>Delivery (physical)</span><strong>'+bkMoney(t.delivery)+'</strong></div><div><span>Total</span><strong>'+bkMoney(t.total)+'</strong></div></div><button class="bk-btn bk-btn-primary" style="width:100%;margin-top:14px" onclick="bkCheckout()">Checkout করুন</button>';bkOpenDrawer('আপনার Cart',h);}
+function bkQty(idx,d){var c=bkCart();c[idx].qty+=d;if(c[idx].qty<1)c.splice(idx,1);bkSaveCart(c);bkOpenCart();}
+function bkRemove(idx){var c=bkCart();c.splice(idx,1);bkSaveCart(c);bkOpenCart();}
+function bkPaySelect(el){BK_PAY=el.dataset.pay;document.querySelectorAll('.bk-pay').forEach(function(x){x.classList.toggle('active',x===el);});}
+function bkCheckout(){var t=bkTotals();var h='<div class="bk-note"><strong>COD নেই।</strong> Payment করে sender number/account ও TrxID দিন। Admin যাচাই করলে order confirm হবে।</div><form class="bk-form" onsubmit="return bkSubmitOrder(event)"><label>নাম<input required name="name" autocomplete="name"></label><label>Mobile / WhatsApp<input required name="phone" autocomplete="tel"></label><label>ঠিকানা<textarea name="address" rows="3" placeholder="Physical product হলে পূর্ণ ঠিকানা"></textarea></label><div><label>Payment method</label><div class="bk-pay-grid"><button type="button" class="bk-pay active" data-pay="bKash" onclick="bkPaySelect(this)">bKash</button><button type="button" class="bk-pay" data-pay="Nagad" onclick="bkPaySelect(this)">Nagad</button><button type="button" class="bk-pay" data-pay="Binance Pay" onclick="bkPaySelect(this)">Binance Pay</button></div></div><label>Sender number / account<input required name="sender"></label><label>TrxID<input required name="trxid" placeholder="Transaction ID"></label><div class="bk-summary"><div><span>Payable total</span><strong>'+bkMoney(t.total)+'</strong></div></div><button class="bk-btn bk-btn-green" type="submit">Order submit করুন</button></form>';bkOpenDrawer('Checkout',h);}
+function bkSubmitOrder(e){e.preventDefault();var f=new FormData(e.target);var order={id:'BK'+Date.now(),items:bkCart(),totals:bkTotals(),paymentMethod:BK_PAY,sender:f.get('sender'),trxId:f.get('trxid'),name:f.get('name'),phone:f.get('phone'),address:f.get('address'),status:'payment_pending',createdAt:new Date().toISOString()};localStorage.setItem('buykori_last_order_test',JSON.stringify(order));bkSaveCart([]);bkOpenDrawer('Order received','<div class="bk-note"><h3>ধন্যবাদ!</h3><p>Test order ID: <strong>'+order.id+'</strong></p><p>Status: <strong>Payment pending verification</strong></p><p>Backend চালু হলে এই order dashboard-এ যাবে এবং TrxID যাচাইয়ের পর confirm হবে।</p></div>');return false;}
+function bkOpenAccount(){bkOpenDrawer('Account','<div class="bk-note"><h3>Buyer account</h3><p>Login, orders, downloads ও My Courses backend চালু হলে এখানে আসবে।</p><p><strong>Seller system:</strong> তৈরি থাকবে, আপাতত inactive।</p></div>');}
+function bkEnhanceCards(){document.querySelectorAll('.bk-card').forEach(function(card){var url=card.dataset.postUrl;if(!url)return;fetch(url).then(function(r){return r.text();}).then(function(html){var doc=new DOMParser().parseFromString(html,'text/html');var p=doc.querySelector('.bk-product');if(!p)return;var price=p.querySelector('.bk-price');var old=p.querySelector('.bk-old-price');if(price&&price.dataset.price){card.dataset.price=price.dataset.price;card.dataset.type=p.dataset.productType||'physical';card.querySelector('.bk-card-price').textContent=bkMoney(price.dataset.price);card.querySelector('.bk-type').textContent=p.dataset.productType||'Product';if(old)card.querySelector('.bk-old-price').textContent=old.textContent;}}).catch(function(){});});}
+function bkEnhanceProduct(){var p=bkProductFromPage();if(!p)return;var box=document.createElement('div');box.className='bk-buybox';box.innerHTML='<div class="bk-buybox-price">'+bkMoney(p.price)+'</div><button class="bk-btn bk-btn-light" onclick="bkAddCurrent()">Cart-এ যোগ</button><button class="bk-btn bk-btn-primary" onclick="bkBuyNow()">এখনই কিনুন</button>';var trust=document.createElement('div');trust.innerHTML='<div class="bk-protection"><div>🛡️ Buyer Protection</div><div>✓ Verified Payment</div><div>⚡ Fast Access / Delivery</div><div>💬 Order Support</div><div>↩️ Clear Return Policy</div><div>🔒 Secure Account</div></div><div class="bk-seller-card"><div><strong>BuyKori Official Store</strong><div>Verified store • Seller system পরে চালু হবে</div></div><button class="bk-btn bk-btn-light" onclick="bkOpenAccount()">Store দেখুন</button></div>';document.querySelector('.bk-product-shell').appendChild(trust);document.querySelector('.bk-product-shell').appendChild(box);}
+function bkFilterType(btn,type){document.querySelectorAll('.bk-chip').forEach(function(x){x.classList.toggle('active',x===btn);});document.querySelectorAll('.bk-card').forEach(function(card){card.style.display=(type==='all'||card.dataset.type===type)?'':'none';});}
+function bkSortCards(mode){var grid=document.getElementById('bkProductGrid');if(!grid)return;var cards=Array.from(grid.children);cards.sort(function(a,b){if(mode==='low')return Number(a.dataset.price||0)-Number(b.dataset.price||0);if(mode==='high')return Number(b.dataset.price||0)-Number(a.dataset.price||0);if(mode==='title')return a.textContent.localeCompare(b.textContent);return 0;});cards.forEach(function(c){grid.appendChild(c);});}
+function bkWishlist(btn){var card=btn.closest('.bk-card');var key='buykori_wishlist_v1';var list=[];try{list=JSON.parse(localStorage.getItem(key)||'[]');}catch(e){}var id=card.dataset.postId;var i=list.indexOf(id);if(i>=0){list.splice(i,1);btn.classList.remove('active');btn.textContent='♡ Wishlist';}else{list.push(id);btn.classList.add('active');btn.textContent='♥ Saved';}localStorage.setItem(key,JSON.stringify(list));}
+function bkQuickView(btn){var card=btn.closest('.bk-card');var title=card.querySelector('h3').textContent.trim();var price=card.querySelector('.bk-card-price').textContent;var img=(card.querySelector('img')||{}).src||'';bkOpenDrawer('Quick View','<img src="'+img+'" alt="" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px"><h3>'+title+'</h3><div class="bk-card-price">'+price+'</div><p>পূর্ণ বিবরণ, specifications ও FAQ product page-এ দেখুন।</p><a class="bk-btn bk-btn-green" style="display:block;text-align:center" href="'+btn.dataset.url+'">Product page খুলুন</a>');}
+function bkCountdown(){var el=document.getElementById('bkCountdown');if(!el)return;var end=new Date();end.setHours(23,59,59,999);function tick(){var d=Math.max(0,end-new Date());var h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);el.innerHTML='<span>'+String(h).padStart(2,'0')+'</span><span>'+String(m).padStart(2,'0')+'</span><span>'+String(s).padStart(2,'0')+'</span>';}tick();setInterval(tick,1000);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')bkCloseDrawer();});
+bkCount();bkEnhanceCards();bkEnhanceProduct();bkCountdown();
+//]]>
+</script>
+</body>
+</html>
