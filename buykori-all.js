@@ -4067,3 +4067,195 @@ window.__bk144={ready:ready};
   st.id = 'bk145Css'; st.textContent = CSS;
   (document.head || document.documentElement).appendChild(st);
 })();
+
+/* ===== v14.6: hero ONLY slideshow inside section container + shimmer everywhere =====
+   Owner screenshot (red lines): hero must stay within the same edges as
+   category / জনপ্রিয় প্রোডাক্ট sections, right 2 product offer boxes REMOVED,
+   only the image slideshow, full container width.
+   Root cause of overflow: hero mounts as direct child of #home-view, OUTSIDE
+   .container.max-w-1440 that holds category+popular sections. Fix by moving
+   the hero INSIDE that container as its first child -> edges match exactly
+   at every viewport, whatever the container max-width/padding is.
+   Plus: every async layout keeps same-shape skeleton shimmer, and busy
+   buttons show shimmer while loading (disabled, no layout shift). */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  if (window.__bk146Init) return; window.__bk146Init = 1;
+
+  function isHome() {
+    return (location.pathname === '/' || location.pathname === '/index.html') &&
+      !/[?&]page=/.test(location.search || '');
+  }
+
+  var CSS = [
+    '@keyframes bk146sh{0%{background-position:200% 0}100%{background-position:-200% 0}}',
+    '.bk146-sh{background:linear-gradient(90deg,#eef2f7 25%,#f8fafc 50%,#eef2f7 75%);' +
+      'background-size:200% 100%;animation:bk146sh 1.4s ease-in-out infinite}',
+
+    /* --- hero: only slideshow, full container width, no offer boxes --- */
+    '.bk143-side,.bk143-offer{display:none!important}',
+    '.bk143-wrap{display:block!important;width:100%!important;max-width:100%!important;' +
+      'margin:0!important;padding:0!important}',
+    '#bk14Hero{position:relative;width:100%!important;max-width:100%!important;' +
+      'box-sizing:border-box;margin:10px 0 16px!important;aspect-ratio:16/9;' +
+      'max-height:440px;border-radius:14px;overflow:hidden;' +
+      'background:linear-gradient(90deg,#eef2f7 25%,#f8fafc 50%,#eef2f7 75%);' +
+      'background-size:200% 100%;animation:bk146sh 1.4s ease-in-out infinite}',
+    '#bk14Hero .bk14-slide img{width:100%;height:100%;object-fit:cover;display:block}',
+    '@media(max-width:900px){#bk14Hero{aspect-ratio:16/9;max-height:320px;' +
+      'margin:8px 0 14px!important;border-radius:12px}}',
+
+    /* --- skeleton shimmer: every async layout, same shape reserved --- */
+    /* category tiles */
+    '.bk-cat-box .bk-cat-ico{background:linear-gradient(90deg,#eef2f7 25%,#f8fafc 50%,#eef2f7 75%);' +
+      'background-size:200% 100%;animation:bk146sh 1.4s ease-in-out infinite}',
+    '.bk-cat-matrix{min-height:96px}',
+    '@media(max-width:900px){.bk-cat-matrix{min-height:180px}}',
+    /* grid cards (image shimmer in bk144; keep card shape + price/title reserve) */
+    '.eco-grid-layout .eco-product-card{min-height:320px}',
+    '@media(max-width:900px){.eco-grid-layout .eco-product-card{min-height:280px}}',
+    '.eco-product-card .eco-title{min-height:44px}',
+    '.eco-product-card .eco-pricing-row{min-height:24px}',
+    '.eco-product-card .eco-rating-row{min-height:20px}',
+    /* related: reserve + shimmer until cards arrive (class toggled by JS) */
+    '#relatedProducts,.related-products-wrap,.bk-related-wrap,#advanced-related-posts{min-height:560px}',
+    '@media(max-width:900px){#relatedProducts,.related-products-wrap,.bk-related-wrap,' +
+      '#advanced-related-posts{min-height:640px}}',
+    '.bk146-rel-loading{border-radius:14px;background:linear-gradient(90deg,#eef2f7 25%,#f8fafc 50%,#eef2f7 75%);' +
+      'background-size:200% 100%;animation:bk146sh 1.4s ease-in-out infinite}',
+    /* discount box reserve kept from bk144; ensure shimmer shape */
+    '#fomoOfferBox{min-height:106px}',
+    '@media(max-width:900px){#fomoOfferBox{min-height:128px}}',
+    /* track page shell + result skeleton */
+    '.bk13-shell{min-height:560px}',
+    '.bk13-skel{background:linear-gradient(90deg,#eef2f7 25%,#f8fafc 50%,#eef2f7 75%)!important;' +
+      'background-size:200% 100%!important;animation:bk146sh 1.4s ease-in-out infinite!important}',
+    /* generic image wraps shimmer until loaded (bk144 fade-in kept) */
+    '.eco-img-wrap{background:linear-gradient(90deg,#eef2f7 25%,#f8fafc 50%,#eef2f7 75%);' +
+      'background-size:200% 100%;animation:bk146sh 1.4s ease-in-out infinite}',
+
+    /* --- button shimmer while busy: sweep overlay, size unchanged --- */
+    '.bk146-busy{position:relative!important;overflow:hidden!important;' +
+      'pointer-events:none!important;opacity:.85!important}',
+    '.bk146-busy::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;' +
+      'background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.55) 50%,transparent 80%);' +
+      'background-size:200% 100%;animation:bk146sh 1.1s ease-in-out infinite}',
+    /* known busy states get shimmer automatically */
+    '.bk142-older-off,.bk13-btn:disabled,.chk-btn:disabled,button:disabled.bk146-busy' +
+      '{position:relative;overflow:hidden}',
+    '.bk142-older-off::after,.bk13-btn:disabled::after,.chk-btn:disabled::after' +
+      '{content:"";position:absolute;inset:0;pointer-events:none;' +
+      'background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.55) 50%,transparent 80%);' +
+      'background-size:200% 100%;animation:bk146sh 1.1s ease-in-out infinite}',
+
+    '@media(prefers-reduced-motion:reduce){.bk146-sh,#bk14Hero,.bk-cat-box .bk-cat-ico,' +
+      '.bk146-rel-loading,.bk13-skel,.eco-img-wrap,.bk146-busy::after,' +
+      '.bk142-older-off::after,.bk13-btn:disabled::after,.chk-btn:disabled::after' +
+      '{animation:none!important}}'
+  ].join('');
+  var st = document.createElement('style');
+  st.id = 'bk146Css'; st.textContent = CSS;
+  (document.head || document.documentElement).appendChild(st);
+
+  /* --- hero placement: unwrap offer layout, move inside section container --- */
+  function sectionContainer() {
+    var cat = document.getElementById('category-section');
+    if (cat && cat.parentNode) return cat.parentNode;
+    var grid = document.querySelector('#home-view .eco-grid-layout');
+    if (grid) {
+      var c = grid.closest ? grid.closest('.container') : null;
+      if (c) return c;
+    }
+    return document.querySelector('#home-view .container.max-w-1440') ||
+           document.querySelector('#home-view .container');
+  }
+  function placeHero() {
+    if (!isHome()) return false;
+    var hero = document.getElementById('bk14Hero');
+    if (!hero) return false;
+    /* remove right offer boxes + unwrap bk143 grid */
+    var side = document.querySelector('.bk143-side');
+    if (side) side.remove();
+    var wrap = hero.parentNode;
+    if (wrap && wrap.classList && wrap.classList.contains('bk143-wrap')) {
+      wrap.parentNode.insertBefore(hero, wrap);
+      wrap.remove();
+    }
+    var box = sectionContainer();
+    if (box && hero.parentNode !== box) {
+      box.insertBefore(hero, box.firstChild);
+    }
+    return !!(box && hero.parentNode === box &&
+              !document.querySelector('.bk143-side'));
+  }
+  /* bk14 mount + bk143 restructure are async; keep checking until settled,
+     then a few extra passes in case of late re-wrap. */
+  var settled = 0, mo = null;
+  var iv = setInterval(function () {
+    if (placeHero()) {
+      settled++;
+      if (settled >= 6) { clearInterval(iv); if (mo) mo.disconnect(); }
+    }
+  }, 400);
+  setTimeout(function () { clearInterval(iv); if (mo) mo.disconnect(); }, 30000);
+  try {
+    mo = new MutationObserver(function () { placeHero(); });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+  placeHero();
+
+  /* --- related shimmer until cards exist --- */
+  function relatedShimmer() {
+    var rels = document.querySelectorAll(
+      '#relatedProducts,.related-products-wrap,.bk-related-wrap,#advanced-related-posts');
+    rels.forEach(function (rel) {
+      var has = !!rel.querySelector('.eco-product-card');
+      rel.classList.toggle('bk146-rel-loading', !has);
+      if (has) rel.style.minHeight = '0';
+    });
+  }
+  var rt = 0;
+  var riv = setInterval(function () {
+    relatedShimmer(); rt++; if (rt > 60) clearInterval(riv);
+  }, 500);
+  relatedShimmer();
+
+  /* --- button busy shimmer --- */
+  var BUSY_SEL = [
+    '[data-bk142-older="1"]',           /* Older Posts */
+    '.bk13-btn',                        /* Track খুঁজুন */
+    '.chk-btn', '.chk-btn-sec',         /* checkout Next / Proceed */
+    '.search-btn', '.mobile-search-btn', '.bk-mob-search-btn',
+    '.bk-btn-brand', '.action-btn',     /* buy / add style buttons */
+    'button[type="submit"]'
+  ].join(',');
+  function markBusy(el, ms) {
+    if (!el || el.classList.contains('bk146-busy')) return;
+    el.classList.add('bk146-busy');
+    el.setAttribute('aria-busy', 'true');
+    setTimeout(function () {
+      el.classList.remove('bk146-busy');
+      el.removeAttribute('aria-busy');
+    }, ms || 2500);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var btn = t && t.closest ? t.closest(BUSY_SEL) : null;
+    if (!btn) return;
+    /* checkout/track manage their own disabled state; shimmer only, and
+       pointer-events none via class would block the very click handler
+       chain if added in capture — we are in bubble phase, handlers on the
+       button itself already ran. Keep duration short for nav buttons. */
+    markBusy(btn, btn.classList.contains('bk13-btn') ? 4000 : 1600);
+  }, false);
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || !f.querySelector) return;
+    var btn = f.querySelector('button[type="submit"],.search-btn,input[type="submit"]');
+    if (btn) markBusy(btn, 2500);
+  }, false);
+
+  window.__bk146 = { isHome: isHome, placeHero: placeHero,
+    relatedShimmer: relatedShimmer, markBusy: markBusy, BUSY_SEL: BUSY_SEL };
+})();
