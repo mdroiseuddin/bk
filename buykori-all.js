@@ -3812,3 +3812,176 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     }
   }, 400);
 })();
+
+/* ===== v14.3: hero redesign — left 16:9 slider + right 2 offer boxes ===== */
+(function () {
+  'use strict';
+  function isHome(p, q) {
+    if (p !== '/' && p !== '/index.html') return false;
+    return !/[?&]page=/.test(q || '');
+  }
+  function discountPct(price, old) {
+    price = +price || 0; old = +old || 0;
+    if (!(price > 0) || !(old > price)) return 0;
+    return Math.round((old - price) / old * 100);
+  }
+  function pickOffers(list, n) {
+    var seen = {}, out = [];
+    (list || []).filter(function (p) {
+      return p && p.url && p.price > 0 && p.img;
+    }).sort(function (a, b) {
+      var d = discountPct(b.price, b.old) - discountPct(a.price, a.old);
+      if (d) return d;
+      d = ((b.old || 0) - b.price) - ((a.old || 0) - a.price);
+      return d || (b.price - a.price);
+    }).forEach(function (p) {
+      if (seen[p.url] || out.length >= (n || 2)) return;
+      seen[p.url] = 1; out.push(p);
+    });
+    return out;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function bnNum(n) {
+    var en = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬',
+              '7':'৭','8':'৮','9':'৯'};
+    return String(n).split('').map(function (c) { return en[c] || c; }).join('');
+  }
+  function parseEntry(entry) {
+    var title = entry.title && entry.title.$t, url = '';
+    (entry.link || []).forEach(function (l) {
+      if (l.rel === 'alternate') url = l.href; });
+    if (!title || !url) return null;
+    var content = entry.content ? entry.content.$t
+      : (entry.summary ? entry.summary.$t : '');
+    function grab(cls) {
+      var m = content.match(new RegExp(
+        'class=["\'][^"\']*' + cls + '[^"\']*["\'][^>]*>([^<]+)', 'i'));
+      return m ? (parseInt(m[1].replace(/[^0-9]/g, ''), 10) || 0) : 0;
+    }
+    var price = grab('p-price'), old = grab('p-old-price');
+    if (!(price > 0)) return null;
+    var img = '';
+    if (entry.media$thumbnail && entry.media$thumbnail.url)
+      img = entry.media$thumbnail.url
+        .replace(/\/(s|w|h)[0-9]+[^\//]*\//g, '/w400-h300-c/')
+        .replace(/=(s|w|h)[0-9]+.*$/g, '=w400-h300-c');
+    if (!img && content) {
+      var m = content.match(/<img[^>]+src=["']([^"']+)["']/i);
+      if (m) img = m[1];
+    }
+    return { title: title, url: url, price: price, old: old, img: img };
+  }
+  var FALLBACK = [
+    { img: 'https://images.pexels.com/photos/5650026/pexels-photo-5650026.jpeg?auto=compress&cs=tinysrgb&w=800' },
+    { img: 'https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg?auto=compress&cs=tinysrgb&w=800' }
+  ];
+  if (typeof window !== 'undefined')
+    window.__bk143 = { isHome: isHome, discountPct: discountPct,
+      pickOffers: pickOffers, parseEntry: parseEntry, FALLBACK: FALLBACK };
+  if (typeof document === 'undefined') return;
+  if (!isHome(location.pathname, location.search)) return;
+  if (window.__bk143Init) return; window.__bk143Init = 1;
+
+  var CSS = [
+    /* container = other sections width, NOT edge-to-edge / full-screen */
+    '.bk143-wrap{display:grid;grid-template-columns:minmax(0,69%) minmax(0,1fr);',
+    'gap:14px;width:100%;max-width:100%;box-sizing:border-box;',
+    'margin:10px 0 16px;align-items:stretch}',
+    '.bk143-wrap .bk14-hero{width:100%;max-width:100%;margin:0;',
+    'aspect-ratio:16/9;max-height:420px;height:100%;min-height:0}',
+    '.bk143-side{display:grid;grid-template-rows:1fr 1fr;gap:14px;min-width:0}',
+    '.bk143-offer{display:flex;gap:12px;align-items:center;min-width:0;',
+    'background:#fff;border:1px solid #e5e7eb;border-radius:14px;',
+    'box-shadow:0 2px 10px rgba(15,23,42,.05);padding:12px;',
+    'text-decoration:none;color:#0f172a;overflow:hidden;',
+    'font-family:SolaimanLipi,Kalpurush,sans-serif;transition:box-shadow .25s}',
+    '.bk143-offer:hover{box-shadow:0 6px 18px rgba(15,23,42,.10)}',
+    '.bk143-offer img{width:38%;max-width:150px;height:100%;max-height:150px;',
+    'object-fit:cover;border-radius:10px;flex:0 0 auto;background:#eef2f7}',
+    '.bk143-offer .bk143-info{min-width:0}',
+    '.bk143-badge{display:inline-block;background:#e2136e;color:#fff;',
+    'font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;',
+    'margin-bottom:6px}',
+    '.bk143-title{font-size:15px;font-weight:600;line-height:1.35;margin:0 0 6px;',
+    'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;',
+    'overflow:hidden}',
+    '.bk143-price{font-size:17px;font-weight:700;color:#0d6e4c}',
+    '.bk143-old{font-size:13px;color:#94a3b8;text-decoration:line-through;',
+    'margin-left:6px}',
+    '.bk143-skel{border-radius:14px;border:1px solid #e5e7eb;min-height:90px;',
+    'background:linear-gradient(100deg,#eef2f0 40%,#f7faf8 50%,#eef2f0 60%);',
+    'background-size:200% 100%;animation:bk143shim 1.3s ease-in-out infinite}',
+    '@keyframes bk143shim{to{background-position:-200% 0}}',
+    '.bk143-fallback{padding:0}.bk143-fallback img{width:100%;max-width:none;',
+    'height:100%;max-height:none;border-radius:14px}',
+    '@media(max-width:900px){.bk143-wrap{grid-template-columns:minmax(0,1fr);',
+    'gap:10px;margin:8px 0 14px}',
+    '.bk143-wrap .bk14-hero{aspect-ratio:16/9;max-height:320px;height:auto}',
+    '.bk143-side{grid-template-rows:none;grid-template-columns:1fr 1fr;gap:10px}',
+    '.bk143-offer{flex-direction:column;align-items:stretch;gap:8px;padding:10px}',
+    '.bk143-offer img{width:100%;max-width:none;height:84px;max-height:84px}',
+    '.bk143-title{font-size:13px}.bk143-price{font-size:15px}}',
+    '@media(prefers-reduced-motion:reduce){.bk143-skel{animation:none}}'
+  ].join('');
+
+  function offerHtml(p) {
+    var pct = discountPct(p.price, p.old);
+    return '<a class="bk143-offer" href="' + esc(p.url) + '">' +
+      '<img src="' + esc(p.img) + '" alt="' + esc(p.title) +
+      '" loading="lazy" decoding="async" ' +
+      'onerror="this.onerror=null;this.style.display=\'none\'">' +
+      '<span class="bk143-info">' +
+      (pct ? '<span class="bk143-badge">' + bnNum(pct) + '% ছাড়</span>' : '') +
+      '<span class="bk143-title">' + esc(p.title) + '</span>' +
+      '<span class="bk143-price">৳' + bnNum(p.price) + '</span>' +
+      (p.old > p.price
+        ? '<span class="bk143-old">৳' + bnNum(p.old) + '</span>' : '') +
+      '</span></a>';
+  }
+  function fallbackHtml() {
+    return FALLBACK.map(function (f) {
+      return '<div class="bk143-offer bk143-fallback">' +
+        '<img src="' + esc(f.img) + '" alt="" loading="lazy" ' +
+        'decoding="async" onerror="this.onerror=null;' +
+        'this.parentNode.style.display=\'none\'"></div>';
+    }).join('');
+  }
+
+  function restructure(hero) {
+    if (!hero || hero.parentNode.classList.contains('bk143-wrap')) return;
+    if (!document.getElementById('bk143Css')) {
+      var st = document.createElement('style');
+      st.id = 'bk143Css'; st.textContent = CSS;
+      (document.head || document.documentElement).appendChild(st);
+    }
+    var wrap = document.createElement('div');
+    wrap.className = 'bk143-wrap'; wrap.id = 'bk143Wrap';
+    hero.parentNode.insertBefore(wrap, hero);
+    wrap.appendChild(hero);
+    var side = document.createElement('div');
+    side.className = 'bk143-side';
+    side.innerHTML = '<div class="bk143-skel"></div>' +
+      '<div class="bk143-skel"></div>';
+    wrap.appendChild(side);
+    fetch('/feeds/posts/default?alt=json&max-results=50')
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (data) {
+        var entries = (data.feed && data.feed.entry) || [];
+        var offers = pickOffers(entries.map(parseEntry).filter(Boolean), 2);
+        side.innerHTML = offers.length === 2
+          ? offers.map(offerHtml).join('') : fallbackHtml();
+      })
+      .catch(function () { side.innerHTML = fallbackHtml(); });
+  }
+  var hero = document.getElementById('bk14Hero');
+  if (hero) { restructure(hero); return; }
+  var mo = new MutationObserver(function () {
+    var h = document.getElementById('bk14Hero');
+    if (h) { mo.disconnect(); restructure(h); }
+  });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(function () { mo.disconnect(); }, 15000);
+})();
