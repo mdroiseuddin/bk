@@ -2962,12 +2962,33 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     ctx.closePath();
   }
   function drawReceipt(o) {
-    var W = 1080, H = 1350;
+    var W = 1080;
     var canvas = document.createElement('canvas');
-    canvas.width = W; canvas.height = H;
+    canvas.width = W; canvas.height = 1;
     var ctx = canvas.getContext('2d');
     var st = mapStatus(o.status);
     var FONT = "'SolaimanLipi','Kalpurush',sans-serif";
+    /* v13.3.1: measure first, size canvas to content so the
+       footer can never overlap the last field. */
+    var rows = [
+      ['গ্রাহকের নাম', o.name || '—'],
+      ['প্রোডাক্ট', o.product || '—'],
+      ['স্ট্যাটাস', st.label || st.bn],
+      ['অর্ডারের সময়', formatTimeBn(o.orderTime) || '—'],
+      ['ডেলিভারির সময়', deliveryText(o, st)]
+    ];
+    ctx.font = '700 40px ' + FONT;
+    var rowLines = rows.map(function (row) {
+      return wrapLines(ctx, row[1], W - 180).slice(0, 3);
+    });
+    var contentEnd = st.step >= 0 ? 620 : 470;
+    rowLines.forEach(function (lines) {
+      contentEnd += 52 + lines.length * 50 + 34;
+    });
+    /* footer block: 68 gap to first baseline, 48 to second,
+       44 bottom pad -> H-92 / H-44 anchors stay clear. */
+    var H = Math.max(1350, contentEnd + 160);
+    canvas.height = H;
     ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
     /* header band */
     ctx.fillStyle = '#0D6E4C'; ctx.fillRect(0, 0, W, 240);
@@ -3015,21 +3036,14 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
         ctx.fillText(lb, x, ty + 66);
       });
     }
-    /* info rows */
-    var rows = [
-      ['গ্রাহকের নাম', o.name || '—'],
-      ['প্রোডাক্ট', o.product || '—'],
-      ['স্ট্যাটাস', st.label || st.bn],
-      ['অর্ডারের সময়', formatTimeBn(o.orderTime) || '—'],
-      ['ডেলিভারির সময়', deliveryText(o, st)]
-    ];
+    /* info rows (rows/rowLines measured above) */
     var y = st.step >= 0 ? 620 : 470;
     ctx.textAlign = 'left';
-    rows.forEach(function (row) {
+    rows.forEach(function (row, ri) {
       ctx.font = '700 30px ' + FONT; ctx.fillStyle = '#94A3B8';
       ctx.fillText(row[0], 90, y);
       ctx.font = '700 40px ' + FONT; ctx.fillStyle = '#0f172a';
-      var lines = wrapLines(ctx, row[1], W - 180).slice(0, 3);
+      var lines = rowLines[ri];
       lines.forEach(function (ln, i) { ctx.fillText(ln, 90, y + 52 + i * 50); });
       y += 52 + lines.length * 50 + 34;
       ctx.strokeStyle = '#EEF2F7'; ctx.lineWidth = 2;
