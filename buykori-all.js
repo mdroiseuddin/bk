@@ -1,13 +1,4 @@
-/* BuyKori.com - all CSS + JavaScript in one file.
-   Generated 2026-12-24 by verbatim extraction from the Blogger theme
-   (186,348-byte backup) plus pinned buykori.css@b8f1db5 and
-   buykori.js@6ecb889 from github.com/mdroiseuddin/bk.
-   Nothing shortened. CSS order and JS execution order preserved.
-   JSON-LD schema and Blogger comment scripts stay in Blogger. */
-/* Buykori v13.1 early track-route guard: runs first in the bundle,
-   before the main CSS/JS, so ?page=track never flashes the homepage.
-   The bundle is loaded synchronously in <head>; this injects critical
-   CSS before <body> is parsed/painted as far as Blogger allows. */
+/* BuyKori.com */
 (function () {
   try {
     if (!/[?&]page=track(&|$)/.test(location.search)) return;
@@ -4770,4 +4761,205 @@ window.__bk144={ready:ready};
 
   window.__bk152 = { repairCards: repairCards, fillPrices: fillPrices,
                      parseNum: parseNum, setPrice: setPrice };
+})();
+
+
+/* ===== Buykori v8: recreated receipt page + RoyalShop-style validation process =====
+   Receipt buttons never merge: 2x2 responsive grid + full-width WhatsApp/Home.
+   Receipt image is drawn on canvas (no html2canvas/CORS failure) and downloaded
+   via Blob; PDF via jsPDF when present; print prints receipt only. */
+(function(){
+function val(id){var e=document.getElementById(id);return e?(e.value||e.textContent||'').trim():'';}
+function rebuildReceipt(){
+  var step=document.getElementById('chkStep4');
+  if(!step||step.__bk8)return;
+  step.__bk8=true;
+  var old={
+    name:val('rcptName'),date:val('rcptDate'),oid:val('rcptOrderId'),
+    prod:val('rcptProducts'),total:val('rcptTotal')
+  };
+  step.innerHTML=
+    '<div class="bk8-success"><div class="bk8-success-icon"><i class="fas fa-check"></i></div>'
+    +'<h2>অর্ডার সম্পন্ন হয়েছে!</h2>'
+    +'<p>আপনার অর্ডারটি কনফার্ম হয়েছে। নিচের বাটনে ক্লিক করে আমাদের WhatsApp-এ অর্ডার আইডিটি পাঠান।</p></div>'
+    +'<div class="eco-receipt" id="receiptCard">'
+    +'<div class="eco-receipt-watermark">BUYKORI</div>'
+    +'<div class="eco-receipt-header"><h2>BUYKORI<span>.COM</span></h2><p>Smart Digital Marketplace</p></div>'
+    +'<div class="eco-receipt-row"><span class="lbl">Customer:</span><span class="val" id="rcptName"></span></div>'
+    +'<div class="eco-receipt-row"><span class="lbl">Date &amp; Time:</span><span class="val" id="rcptDate"></span></div>'
+    +'<div class="eco-receipt-row"><span class="lbl">Order ID:</span><span class="val" id="rcptOrderId"></span></div>'
+    +'<div class="eco-receipt-item"><div class="eco-receipt-item-title" id="rcptProducts"></div>'
+    +'<div class="eco-receipt-item-total"><span class="lbl">Total Paid</span><span id="rcptTotal"></span></div></div>'
+    +'<div class="bk8-qr-row"><div id="bkReceiptQr"></div>'
+    +'<div class="bk8-qr-text"><strong>QR স্ক্যান করে অর্ডার ট্র্যাক করুন</strong>ইনভয়েসটি সেভ করে রাখুন। যেকোনো প্রয়োজনে Order ID দিয়ে Track Order পেজে অর্ডারের অবস্থা দেখতে পারবেন।</div></div>'
+    +'</div>'
+    +'<div class="bk8-actions">'
+    +'<button type="button" onclick="downloadReceipt()"><i class="fas fa-file-download"></i> Download Image</button>'
+    +'<button type="button" onclick="downloadReceiptPdf()"><i class="fas fa-file-pdf"></i> Download PDF</button>'
+    +'<button type="button" onclick="printReceipt()"><i class="fas fa-print"></i> Print Receipt</button>'
+    +'<button type="button" onclick="trackThisOrder()"><i class="fas fa-truck-fast"></i> Track Order</button>'
+    +'</div>'
+    +'<button type="button" class="bk8-wa" onclick="contactAdminWA()"><i class="fab fa-whatsapp"></i> অ্যাক্সেস নিন (WhatsApp)</button>'
+    +'<button type="button" class="bk8-home" onclick="closeCheckout()">হোমে ফিরে যান</button>';
+  function set(id,v){var e=document.getElementById(id);if(e&&v)e.textContent=v;}
+  set('rcptName',old.name);set('rcptDate',old.date);set('rcptOrderId',old.oid);
+  set('rcptProducts',old.prod);set('rcptTotal',old.total);
+  renderQr();
+}
+function renderQr(){
+  var box=document.getElementById('bkReceiptQr');
+  if(!box)return;
+  var oid=val('rcptOrderId');
+  var url='https://www.buykori.com/?page=track'+(oid?('&order='+encodeURIComponent(oid)):'');
+  box.innerHTML='';
+  if(window.QRCode){
+    try{new window.QRCode(box,{text:url,width:72,height:72});return;}catch(e){}
+  }
+  var img=document.createElement('img');
+  img.alt='Track QR';
+  img.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(url);
+  box.appendChild(img);
+}
+function buildCanvas(done){
+  var name=val('rcptName'),date=val('rcptDate'),oid=val('rcptOrderId'),
+      prod=val('rcptProducts'),total=val('rcptTotal');
+  var W=720,H=980,c=document.createElement('canvas');
+  c.width=W;c.height=H;
+  var x=c.getContext('2d');
+  x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(20,83,45,0.07)';x.font='900 92px Arial';x.textAlign='center';
+  x.save();x.translate(W/2,H/2);x.rotate(-0.5);x.fillText('BUYKORI',0,0);x.restore();
+  x.fillStyle='#14532d';x.font='900 54px Arial';x.fillText('BUYKORI.COM',W/2,110);
+  x.fillStyle='#64748b';x.font='700 20px Arial';x.fillText('SMART DIGITAL MARKETPLACE',W/2,148);
+  x.strokeStyle='#bbf7d0';x.lineWidth=3;x.beginPath();x.moveTo(60,180);x.lineTo(W-60,180);x.stroke();
+  x.textAlign='left';var y=250;
+  [['Customer:',name],['Date and Time:',date],['Order ID:',oid]].forEach(function(r){
+    x.fillStyle='#64748b';x.font='400 26px Arial';x.fillText(r[0],70,y);
+    x.fillStyle='#0f172a';x.font='700 26px Arial';x.fillText(r[1]||'-',300,y);
+    y+=58;
+  });
+  y+=20;
+  x.fillStyle='#f0fdf4';x.fillRect(60,y-40,W-120,190);
+  x.strokeStyle='#dcfce7';x.lineWidth=2;x.strokeRect(60,y-40,W-120,190);
+  x.fillStyle='#0f172a';x.font='700 27px Arial';
+  var words=(prod||'').split(/\s+/),line='',ly=y+12,lines=0;
+  words.forEach(function(w){
+    if(x.measureText(line+w).width>W-190&&lines<3){x.fillText(line,85,ly);ly+=36;line='';lines++;}
+    line+=w+' ';
+  });
+  x.fillText(line.trim(),85,ly);
+  x.fillStyle='#64748b';x.font='700 20px Arial';x.fillText('TOTAL PAID',85,y+122);
+  x.fillStyle='#16a34a';x.font='900 42px Arial';x.textAlign='right';
+  x.fillText(total||'',W-85,y+125);x.textAlign='left';
+  function finish(){
+    x.fillStyle='#475569';x.font='400 21px Arial';x.textAlign='center';
+    x.fillText('Scan QR to track your order',W/2,H-70);
+    x.fillText('www.buykori.com',W/2,H-38);
+    done(c,oid);
+  }
+  var img=new Image();
+  img.crossOrigin='anonymous';
+  img.onload=function(){try{x.drawImage(img,W/2-80,H-310,160,160);}catch(e){}finish();};
+  img.onerror=function(){finish();};
+  img.src='https://api.qrserver.com/v1/create-qr-code/?size=320x320&data='+
+    encodeURIComponent('https://www.buykori.com/?page=track&order='+encodeURIComponent(oid));
+}
+function saveCanvas(c,filename){
+  function fallback(){
+    try{
+      var a=document.createElement('a');
+      a.href=c.toDataURL('image/png');a.download=filename;
+      document.body.appendChild(a);a.click();a.remove();
+    }catch(e){window.print();}
+  }
+  if(c.toBlob){
+    c.toBlob(function(blob){
+      if(!blob){fallback();return;}
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');
+      a.href=url;a.download=filename;
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},5000);
+    },'image/png');
+  }else fallback();
+}
+window.downloadReceipt=function(){
+  buildCanvas(function(c,oid){saveCanvas(c,'Buykori-Receipt'+(oid?'-'+oid:'')+'.png');});
+};
+window.downloadReceiptPdf=function(){
+  buildCanvas(function(c,oid){
+    if(window.jspdf&&window.jspdf.jsPDF){
+      var pdf=new window.jspdf.jsPDF({unit:'px',format:[720,980]});
+      pdf.addImage(c.toDataURL('image/png'),'PNG',0,0,720,980);
+      pdf.save('Buykori-Receipt'+(oid?'-'+oid:'')+'.pdf');
+    }else{
+      saveCanvas(c,'Buykori-Receipt'+(oid?'-'+oid:'')+'.png');
+    }
+  });
+};
+window.printReceipt=function(){
+  buildCanvas(function(c){
+    var iframe=document.createElement('iframe');
+    iframe.style.position='fixed';iframe.style.right='0';iframe.style.bottom='0';
+    iframe.style.width='0';iframe.style.height='0';iframe.style.border='0';
+    document.body.appendChild(iframe);
+    var doc=iframe.contentWindow.document;
+    doc.open();
+    doc.write('<html><head><title>Buykori Receipt</title></head><body style="margin:0;text-align:center"><img src="'+c.toDataURL('image/png')+'" style="max-width:100%"/></body></html>');
+    doc.close();
+    setTimeout(function(){
+      try{iframe.contentWindow.focus();iframe.contentWindow.print();}catch(e){window.print();}
+      setTimeout(function(){iframe.remove();},1500);
+    },400);
+  });
+};
+window.trackThisOrder=function(){
+  var oid=val('rcptOrderId'),phone=val('chkPhone');
+  location.href='/?page=track'+(oid?('&order='+encodeURIComponent(oid)):'')+(phone?('&phone='+encodeURIComponent(phone)):'');
+};
+/* RoyalShop-style strict validation (UI unchanged) */
+function warn(title,msg){
+  if(window.Swal&&Swal.fire)Swal.fire({icon:'error',title:title,text:msg,confirmButtonText:'ঠিক আছে'});
+  else if(window.showErrorAlert)window.showErrorAlert(msg);
+  else alert(msg);
+}
+function initValidation(){
+  var form1=document.getElementById('ecoCheckoutForm');
+  if(form1&&!form1.__bk8){
+    form1.__bk8=true;
+    form1.addEventListener('submit',function(e){
+      var phone=val('chkPhone').replace(/[\s-]/g,'');
+      var email=val('chkEmail');
+      var msg='';
+      if(!/^01[3-9]\d{8}$/.test(phone.replace(/^\+?880/,'0')))msg='ফোন নাম্বার অবশ্যই সঠিক হতে হবে।';
+      else if(!/(@gmail\.com|@yahoo\.com)$/i.test(email))msg='জিমেইল এড্রেস অবশ্যই সঠিক হতে হবে।';
+      if(msg){
+        e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+        warn('ভুল তথ্য!',msg);
+        return false;
+      }
+    },true);
+  }
+  var consent=document.getElementById('bk5Consent');
+  if(consent&&consent.parentNode&&!consent.parentNode.__bk8){
+    consent.parentNode.__bk8=true;
+    var span=consent.parentNode.querySelector('span');
+    if(span&&span.textContent.indexOf('Refund')===-1){
+      span.textContent+=' আমি জানি যে ডিজিটাল প্রোডাক্ট হওয়ার কারণে অর্ডার Cancel/Refund করা যাবে না।';
+    }
+  }
+}
+function init(){
+  rebuildReceipt();
+  initValidation();
+  renderQr();
+}
+init();
+document.addEventListener('DOMContentLoaded',init);
+window.addEventListener('load',init);
+var n=0,t=setInterval(function(){init();if(++n>20)clearInterval(t);},600);
+new MutationObserver(function(){
+  var step=document.getElementById('chkStep4');
+  if(step&&step.classList.contains('active'))renderQr();
+}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']});
 })();
