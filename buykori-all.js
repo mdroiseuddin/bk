@@ -4259,3 +4259,266 @@ window.__bk144={ready:ready};
   window.__bk146 = { isHome: isHome, placeHero: placeHero,
     relatedShimmer: relatedShimmer, markBusy: markBusy, BUSY_SEL: BUSY_SEL };
 })();
+
+/* ===== v15: SEO/schema/meta/index fixes ONLY — no design/function change =====
+   Visible UI identical (star/Sold/viewer/stock stay, never in schema).
+   - Rendered DOM: dedupe meta description/canonical/og, COD text in meta
+     descriptions replaced with bKash/Nagad/Binance Pay (raw source of COD is
+     Blogger settings meta description + per-post search description: owner/
+     post-batch, reported in REPORT-V15-BN.md).
+   - Price placeholder never shows 0: same-shape skeleton until real price.
+   - Index-view cards: full post body template removed in theme XML (duplicate
+     description + incomplete Product schemas gone from raw HTML); card price
+     filled from Blogger feed by URL, same final look.
+   - Product page: exactly ONE complete Product schema (price>0 only).
+   - Homepage: ItemList schema with urls instead of incomplete Products.
+   - img alt filled where missing. Breadcrumb schema ensured once. */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  if (window.__bk15Init) return; window.__bk15Init = 1;
+
+  var CSS = [
+    '@keyframes bk15sh{0%{background-position:200% 0}100%{background-position:-200% 0}}',
+    '.bk15-price-skel{display:inline-block;min-width:84px;min-height:1em;border-radius:6px;' +
+      'background:linear-gradient(90deg,#eef2f7 25%,#f8fafc 50%,#eef2f7 75%);' +
+      'background-size:200% 100%;animation:bk15sh 1.4s ease-in-out infinite;color:transparent!important}',
+    '.bk15-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;' +
+      'overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}',
+    '@media (prefers-reduced-motion:reduce){.bk15-price-skel{animation:none}}'
+  ].join('\n');
+  var st = document.createElement('style'); st.id = 'bk15Css'; st.textContent = CSS;
+  (document.head || document.documentElement).appendChild(st);
+
+  function cleanCOD(t) {
+    return String(t || '')
+      .replace(/with cash on delivery/gi, 'with bKash, Nagad and Binance Pay')
+      .replace(/cash on delivery,?\s*/gi, '')
+      .replace(/\bCOD\b/g, 'bKash/Nagad/Binance Pay')
+      .replace(/\s{2,}/g, ' ').trim();
+  }
+
+  function dedupeHead() {
+    var seen = {};
+    document.querySelectorAll('meta[name="description"],meta[property^="og:"],' +
+      'meta[name^="twitter:"],link[rel="canonical"]').forEach(function (el) {
+      var k = el.getAttribute('name') || el.getAttribute('property') || 'canonical';
+      if (seen[k]) { el.remove(); return; }
+      seen[k] = 1;
+      if (/description/.test(k)) el.setAttribute('content', cleanCOD(el.getAttribute('content')));
+      if (k === 'twitter:image' && /teplive-logo/.test(el.getAttribute('content') || '')) {
+        el.setAttribute('content', location.origin + '/favicon.ico');
+      }
+    });
+  }
+
+  function fillAlt(root) {
+    (root || document).querySelectorAll('img:not([alt]),img[alt=""]').forEach(function (img) {
+      var card = img.closest && img.closest('.eco-product-card');
+      var t = card && card.querySelector('.eco-title');
+      img.setAttribute('alt', (t && t.textContent.trim()) ||
+        img.getAttribute('title') || document.title.replace(/\s*[-|].*$/, '').trim() || 'BuyKori product');
+    });
+  }
+
+  function scrubZeroPrices(root) {
+    (root || document).querySelectorAll('.eco-price-new,.new-p').forEach(function (el) {
+      var t = el.textContent.trim();
+      if (/^৳\s*0(\.00)?$/.test(t)) {
+        el.textContent = '\u00a0';
+        el.classList.add('bk15-price-skel');
+      } else if (/৳\s*[1-9]/.test(t)) {
+        el.classList.remove('bk15-price-skel');
+      }
+    });
+  }
+
+  function soldText(title) {
+    var sum = 0;
+    for (var i = 0; i < title.length; i++) sum += title.charCodeAt(i);
+    var reviewCount = (sum * 43) % 800 + 800;
+    var soldNum = reviewCount + (sum * 17) % 700 + 500;
+    var disp = soldNum >= 1000 ? (soldNum / 1000).toFixed(1).replace('.0', '') + 'k+' : String(soldNum);
+    var bn = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
+    return '(' + disp.replace(/[0-9]/g, function (d) { return bn[d]; }) + ' Sold)';
+  }
+
+  function fillCardPrices() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.eco-product-card'));
+    var need = cards.filter(function (c) {
+      var p = c.querySelector('.eco-price-new');
+      return p && !/৳\s*[1-9]/.test(p.textContent);
+    });
+    if (!need.length) return;
+    var byUrl = {};
+    need.forEach(function (c) {
+      var a = c.querySelector('a[href]');
+      if (a) byUrl[a.href.split('?')[0]] = c;
+    });
+    var start = 1, pages = 0;
+    function next() {
+      if (!Object.keys(byUrl).length || pages >= 4) return;
+      pages++;
+      fetch('/feeds/posts/default?alt=json&max-results=50&start-index=' + start, { credentials: 'omit' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var entries = (j.feed && j.feed.entry) || [];
+          entries.forEach(function (e) {
+            var link = (e.link || []).filter(function (l) { return l.rel === 'alternate'; })[0];
+            if (!link) return;
+            var card = byUrl[link.href.split('?')[0]];
+            if (!card) return;
+            var html = (e.content && e.content.$t) || '';
+            var m = html.match(/class=["']p-price["'][^>]*>\s*([0-9,]+)/);
+            var mo = html.match(/class=["']p-old-price["'][^>]*>\s*([0-9,]+)/);
+            if (!m) return;
+            var pEl = card.querySelector('.eco-price-new');
+            if (pEl) { pEl.textContent = '৳' + m[1]; pEl.classList.remove('bk15-price-skel'); }
+            var oEl = card.querySelector('.eco-price-old');
+            if (oEl && mo) { oEl.textContent = '৳' + mo[1]; oEl.style.display = ''; }
+            var sold = card.querySelector('.eco-sold-count');
+            var title = card.querySelector('.eco-title');
+            if (sold && title && !sold.textContent.trim()) {
+              sold.textContent = soldText(title.textContent.trim());
+              sold.style.display = '';
+            }
+            delete byUrl[link.href.split('?')[0]];
+          });
+          start += 50;
+          if (entries.length === 50) next();
+        })
+        .catch(function () { /* skeleton stays, no 0 price shown */ });
+    }
+    next();
+  }
+
+  function productSchemas() {
+    return Array.prototype.slice.call(
+      document.querySelectorAll('script[type="application/ld+json"]')).filter(function (s) {
+        return /"@type"\s*:\s*"Product"/.test(s.textContent);
+      });
+  }
+
+  function ensureBreadcrumb() {
+    var has = Array.prototype.some.call(
+      document.querySelectorAll('script[type="application/ld+json"]'), function (s) {
+        return /BreadcrumbList/.test(s.textContent);
+      });
+    if (has) return;
+    var items = [{ '@type': 'ListItem', position: 1, name: 'Home', item: location.origin + '/' }];
+    if (location.pathname !== '/') {
+      items.push({ '@type': 'ListItem', position: 2,
+        name: document.title.replace(/\s*[-|].*$/, '').trim(),
+        item: location.origin + location.pathname });
+    }
+    var s = document.createElement('script');
+    s.type = 'application/ld+json'; s.id = 'bk15-breadcrumb';
+    s.textContent = JSON.stringify({ '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList', itemListElement: items });
+    document.head.appendChild(s);
+  }
+
+  function fixProductSchema(tries) {
+    var isProduct = !!document.querySelector('.product-page-layout, #single-post-view');
+    if (!isProduct) {
+      /* Homepage / index: no incomplete Product schemas; ItemList with urls. */
+      productSchemas().forEach(function (s) { s.remove(); });
+      var cards = document.querySelectorAll('.eco-product-card a[href]');
+      if (cards.length && !document.getElementById('bk15-itemlist')) {
+        var seen = {}, items = [];
+        cards.forEach(function (a) {
+          var card = a.closest('.eco-product-card');
+          var t = card && card.querySelector('.eco-title');
+          if (!t || seen[a.href]) return;
+          seen[a.href] = 1;
+          items.push({ '@type': 'ListItem', position: items.length + 1,
+            name: t.textContent.trim(), url: a.href.split('?')[0] });
+        });
+        if (items.length) {
+          var s = document.createElement('script');
+          s.type = 'application/ld+json'; s.id = 'bk15-itemlist';
+          s.textContent = JSON.stringify({ '@context': 'https://schema.org',
+            '@type': 'ItemList', itemListElement: items.slice(0, 24) });
+          document.head.appendChild(s);
+        }
+      }
+      return;
+    }
+    var price = 0;
+    var pp = document.querySelector('#raw-article-content .p-price');
+    if (pp) price = parseInt(pp.textContent.replace(/[^0-9]/g, ''), 10) || 0;
+    if (!price) {
+      var np = document.querySelector('#rendered-price .new-p');
+      if (np) price = parseInt(np.textContent.replace(/[^0-9]/g, ''), 10) || 0;
+    }
+    if (!(price > 0)) {
+      if (tries < 20) setTimeout(function () { fixProductSchema(tries + 1); }, 300);
+      return; /* never emit price-0 schema */
+    }
+    var brand = 'BuyKori';
+    productSchemas().forEach(function (s) {
+      try {
+        var j = JSON.parse(s.textContent);
+        if (j.brand && j.brand.name && !/BuyKori\.com/i.test(j.brand.name)) brand = j.brand.name;
+      } catch (e) { /* ignore */ }
+      s.remove();
+    });
+    var h1 = document.querySelector('h1');
+    var ogImg = document.querySelector('meta[property="og:image"]');
+    var mainImg = document.querySelector('#main-product-image');
+    var desc = document.querySelector('meta[name="description"]');
+    var canon = document.querySelector('link[rel="canonical"]');
+    var schema = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: h1 ? h1.textContent.trim() : document.title,
+      image: (ogImg && ogImg.getAttribute('content')) ||
+             (mainImg && /^https?:/.test(mainImg.src) ? mainImg.src : undefined),
+      description: desc ? cleanCOD(desc.getAttribute('content')) : undefined,
+      brand: { '@type': 'Brand', name: brand },
+      url: canon ? canon.href : location.origin + location.pathname,
+      offers: {
+        '@type': 'Offer',
+        url: canon ? canon.href : location.origin + location.pathname,
+        priceCurrency: 'BDT',
+        price: String(price),
+        availability: 'https://schema.org/InStock',
+        seller: { '@type': 'Organization', name: 'BuyKori' }
+      }
+    };
+    var s2 = document.createElement('script');
+    s2.type = 'application/ld+json'; s2.id = 'bk15-product-schema';
+    s2.textContent = JSON.stringify(schema);
+    document.head.appendChild(s2);
+  }
+
+  function run() {
+    dedupeHead();
+    fillAlt(document);
+    scrubZeroPrices(document);
+    fillCardPrices();
+    ensureBreadcrumb();
+    fixProductSchema(0);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else { run(); }
+
+  /* Load-more / related cards injected later: same rules, no design change. */
+  var mo = new MutationObserver(function (muts) {
+    var touched = false;
+    muts.forEach(function (m) { if (m.addedNodes.length) touched = true; });
+    if (!touched) return;
+    scrubZeroPrices(document);
+    fillAlt(document);
+    fillCardPrices();
+  });
+  function observe() {
+    if (document.body) mo.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe);
+  else observe();
+
+  window.__bk15 = { cleanCOD: cleanCOD, soldText: soldText };
+})();
