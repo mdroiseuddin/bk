@@ -1,4 +1,4 @@
-/* BuyKori.com */
+/* BuyKori.com -  */
 (function () {
   try {
     if (!/[?&]page=track(&|$)/.test(location.search)) return;
@@ -4810,6 +4810,8 @@ function renderQr(){
   var box=document.getElementById('bkReceiptQr');
   if(!box)return;
   var oid=val('rcptOrderId');
+  if(box.__bkQrOid===oid&&box.innerHTML)return;
+  box.__bkQrOid=oid;
   var url='https://www.buykori.com/?page=track'+(oid?('&order='+encodeURIComponent(oid)):'');
   box.innerHTML='';
   if(window.QRCode){
@@ -4958,8 +4960,6 @@ init();
 document.addEventListener('DOMContentLoaded',init);
 window.addEventListener('load',init);
 var n=0,t=setInterval(function(){init();if(++n>20)clearInterval(t);},600);
-new MutationObserver(function(){
-  var step=document.getElementById('chkStep4');
-  if(step&&step.classList.contains('active'))renderQr();
-}).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class']});
+/* v9: MutationObserver removed - it looped with QR rendering and froze the page */
 })();
+
