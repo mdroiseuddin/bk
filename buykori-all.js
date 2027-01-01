@@ -4569,3 +4569,205 @@ window.__bk144={ready:ready};
 
   window.__bk15 = { cleanCOD: cleanCOD, soldText: soldText };
 })();
+
+/* ===== v15.2: design restore — price back in original place, equal-height
+   cards, price+rating bottom-pinned. SEO fixes of v15 kept (no 0 price in
+   raw HTML, single Product schema). No other design/function change. ===== */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  if (window.__bk152Init) return; window.__bk152Init = 1;
+
+  var CSS = [
+    /* equal-height rows, content bottom-pinned (homepage + related) */
+    '.eco-product-card{display:flex!important;flex-direction:column!important;height:100%!important}',
+    '.eco-product-card>.eco-img-wrap{order:1!important;flex:0 0 auto!important}',
+    '.eco-product-card>.eco-info{order:2!important;display:flex!important;' +
+      'flex-direction:column!important;flex:1 1 auto!important}',
+    '.eco-product-card .eco-title{min-height:44px!important;display:-webkit-box!important;' +
+      '-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important}',
+    /* price row: original place below title, pinned to card bottom */
+    '.eco-product-card .eco-info>.eco-pricing-row{margin-top:auto!important;' +
+      'position:static!important;order:initial!important}',
+    '.eco-product-card .eco-info>.eco-rating-row{position:static!important}',
+    '.eco-product-card .eco-price-new,.eco-product-card .eco-price-old{' +
+      'position:static!important;float:none!important;transform:none!important;' +
+      'top:auto!important;left:auto!important}',
+    /* filled price: never skeleton pill, original green sale price */
+    '.eco-product-card .eco-price-new:not(.bk15-price-skel){background:none!important;' +
+      'animation:none!important;min-width:0!important;color:#0d6e4c!important}',
+    '.eco-product-card .eco-price-old{text-decoration:line-through!important}'
+  ].join('\n');
+  var st = document.createElement('style'); st.id = 'bk152Css'; st.textContent = CSS;
+  (document.head || document.documentElement).appendChild(st);
+
+  var BN = { '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4',
+             '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9' };
+  function parseNum(t) {
+    var s = String(t || '').replace(/[০-৯]/g, function (d) { return BN[d]; })
+      .replace(/[^0-9.]/g, '');
+    var n = parseFloat(s);
+    return isNaN(n) ? 0 : n;
+  }
+  function soldText(title) {
+    var sum = 0;
+    for (var i = 0; i < title.length; i++) sum += title.charCodeAt(i);
+    var reviewCount = (sum * 43) % 800 + 800;
+    var soldNum = reviewCount + (sum * 17) % 700 + 500;
+    var disp = soldNum >= 1000
+      ? (soldNum / 1000).toFixed(1).replace('.0', '') + 'k+' : String(soldNum);
+    var en = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪',
+               '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
+    return '(' + disp.replace(/[0-9]/g, function (d) { return en[d]; }) + ' Sold)';
+  }
+
+  function setPrice(card, sale, old) {
+    var pEl = card.querySelector('.eco-price-new');
+    if (pEl && sale > 0) {
+      if (pEl.textContent !== '৳' + sale) pEl.textContent = '৳' + sale;
+      pEl.classList.remove('bk15-price-skel');
+      pEl.removeAttribute('aria-hidden');
+    }
+    var oEl = card.querySelector('.eco-price-old');
+    if (oEl) {
+      if (old > 0 && old > sale) {
+        if (oEl.textContent !== '৳' + old) oEl.textContent = '৳' + old;
+        oEl.style.display = '';
+      } else {
+        if (oEl.textContent) oEl.textContent = '';
+        oEl.style.display = 'none';
+      }
+    }
+    var sold = card.querySelector('.eco-sold-count');
+    var title = card.querySelector('.eco-title');
+    if (sold && title && !sold.textContent.trim()) {
+      sold.textContent = soldText(title.textContent.trim());
+      sold.style.display = '';
+    }
+  }
+
+  /* Move any stray price element (outside the pricing row, e.g. above the
+     image) back into the pricing row below the title; drop duplicates;
+     hide 0 old-price; unstick skeleton when a real price is present. */
+  function repairCards(root) {
+    (root || document).querySelectorAll('.eco-product-card').forEach(function (card) {
+      var info = card.querySelector('.eco-info');
+      if (!info) return;
+      var row = info.querySelector('.eco-pricing-row');
+      if (!row) {
+        row = document.createElement('div');
+        row.className = 'eco-pricing-row';
+        var rating = info.querySelector('.eco-rating-row');
+        if (rating) info.insertBefore(row, rating); else info.appendChild(row);
+      }
+      var sale = 0, old = 0;
+      card.querySelectorAll('.eco-price-new').forEach(function (el) {
+        var n = parseNum(el.textContent);
+        if (n > 0 && !sale) sale = n;
+        if (el.parentNode !== row) el.remove();
+      });
+      card.querySelectorAll('.eco-price-old').forEach(function (el) {
+        var n = parseNum(el.textContent);
+        if (n > 0 && !old) old = n;
+        if (el.parentNode !== row) el.remove();
+      });
+      var news = row.querySelectorAll('.eco-price-new');
+      for (var i = 1; i < news.length; i++) news[i].remove();
+      var olds = row.querySelectorAll('.eco-price-old');
+      for (var j = 1; j < olds.length; j++) olds[j].remove();
+      if (!row.querySelector('.eco-price-new')) {
+        var s = document.createElement('span');
+        s.className = 'eco-price-new bk15-price-skel';
+        s.textContent = ' ';
+        row.insertBefore(s, row.firstChild);
+      }
+      if (sale > 0) setPrice(card, sale, old);
+      else {
+        var oEl = row.querySelector('.eco-price-old');
+        if (oEl && !(parseNum(oEl.textContent) > 0)) {
+          if (oEl.textContent) oEl.textContent = ''; oEl.style.display = 'none';
+        }
+      }
+    });
+    /* product page price: unstick skeleton once real */
+    (root || document).querySelectorAll('.new-p').forEach(function (el) {
+      if (parseNum(el.textContent) > 0) {
+        el.classList.remove('bk15-price-skel');
+        el.removeAttribute('aria-hidden');
+      }
+    });
+  }
+
+  var filling = false, fillTries = 0;
+  function fillPrices() {
+    if (filling || typeof fetch === 'undefined') return;
+    var byUrl = {}, need = 0;
+    document.querySelectorAll('.eco-product-card').forEach(function (card) {
+      var p = card.querySelector('.eco-price-new');
+      if (p && parseNum(p.textContent) > 0) return;
+      var a = card.querySelector('a[href]');
+      if (!a || !a.href) return;
+      var key = a.href.split('?')[0].split('#')[0];
+      (byUrl[key] = byUrl[key] || []).push(card); /* ALL duplicate-URL cards */
+      need++;
+    });
+    if (!need) return;
+    filling = true; fillTries++;
+    var start = 1, pages = 0;
+    function done() {
+      filling = false;
+      repairCards(document);
+      var still = 0;
+      document.querySelectorAll('.eco-product-card .eco-price-new').forEach(function (p) {
+        if (!(parseNum(p.textContent) > 0)) still++;
+      });
+      if (still && fillTries < 4) setTimeout(fillPrices, 1500 * fillTries);
+    }
+    function next() {
+      if (!Object.keys(byUrl).length || pages >= 4) { done(); return; }
+      pages++;
+      fetch('/feeds/posts/default?alt=json&max-results=50&start-index=' + start,
+            { credentials: 'omit' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var entries = (j.feed && j.feed.entry) || [];
+          entries.forEach(function (e) {
+            var link = (e.link || []).filter(function (l) {
+              return l.rel === 'alternate'; })[0];
+            if (!link) return;
+            var cards = byUrl[link.href.split('?')[0].split('#')[0]];
+            if (!cards) return;
+            var html = (e.content && e.content.$t) || '';
+            var m = html.match(/p-price["'][^>]*>\s*৳?\s*([0-9,০-৯]+)/);
+            var mo = html.match(/p-old-price["'][^>]*>\s*৳?\s*([0-9,০-৯]+)/);
+            var sale = m ? parseNum(m[1]) : 0;
+            var old = mo ? parseNum(mo[1]) : 0;
+            if (sale > 0) cards.forEach(function (c) { setPrice(c, sale, old); });
+            delete byUrl[link.href.split('?')[0].split('#')[0]];
+          });
+          start += 50;
+          if (entries.length === 50) next(); else done();
+        })
+        .catch(function () { done(); });
+    }
+    next();
+  }
+
+  function run() { repairCards(document); fillPrices(); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else { run(); }
+  /* late personalization / related injection: repair again, debounced */
+  setTimeout(run, 1000);
+  setTimeout(run, 3000);
+  var deb = null;
+  if (typeof MutationObserver !== 'undefined' && document.body) {
+    new MutationObserver(function () {
+      clearTimeout(deb);
+      deb = setTimeout(run, 300);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  window.__bk152 = { repairCards: repairCards, fillPrices: fillPrices,
+                     parseNum: parseNum, setPrice: setPrice };
+})();
