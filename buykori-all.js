@@ -3626,6 +3626,10 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
           po = d.querySelector('.p-old-price');
       if (pp) price = parseInt(pp.textContent.replace(/[^0-9]/g, ''), 10) || 0;
       if (po) old = parseInt(po.textContent.replace(/[^0-9]/g, ''), 10) || 0;
+      if (!(price > 0)) {
+        var mp = content.match(/class=["']p-price["'][^>]*>\s*([0-9,]+)/);
+        if (mp) price = parseInt(mp[1].replace(/[^0-9]/g, ''), 10) || 0;
+      }
     }
     if (!(price > 0)) return null;
     var img = '';
@@ -3667,6 +3671,10 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     return cards().filter(function (c) {
       return c.classList.contains('bk142-hidden'); });
   }
+  function visibleCount() {
+    return cards().filter(function (c) {
+      return !c.classList.contains('bk142-hidden'); }).length;
+  }
   function refreshSeen() {
     cards().forEach(function (c) {
       var a = c.querySelector('a[href]');
@@ -3703,9 +3711,19 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     while (tmp.firstChild) grid.appendChild(tmp.firstChild);
     if (window.updateWishlistCount) window.updateWishlistCount();
   }
-  function fetchMore(need) {
+  function fetchMore(need, attempt, target) {
     need = need || PAGE;
-    if (loading || exhausted) return;
+    attempt = attempt || 0;
+    if (loading) return;
+    if (typeof target !== 'number') target = visibleCount() + need;
+    if (exhausted) {
+      /* short grid but feed marked exhausted: seen/startIndex may be
+         polluted by a failed initial pass - reset once and retry */
+      if (visibleCount() < target && cards().length < target && attempt < 3) {
+        exhausted = false; startIndex = 1; seen = {}; refreshSeen();
+      } else { return; }
+    }
+    refreshSeen();
     loading = true; setBtn('loading');
     var skels = [];
     for (var i = 0; i < 4; i++) {
@@ -3741,19 +3759,38 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
         cards().slice(-extra.length).forEach(function (c) {
           c.classList.add('bk142-hidden'); });
       }
+      if (visibleCount() < target && attempt < 3 &&
+          (!exhausted || cards().length < target)) {
+        setTimeout(function () {
+          fetchMore(target - visibleCount(), attempt + 1, target);
+        }, 600);
+        return;
+      }
       if (!show.length && exhausted) setBtn('end');
       else if (exhausted && !hiddenCards().length) setBtn('end');
       else setBtn('more');
     }).catch(function () {
-      cleanup(); loading = false; setBtn('error');
+      cleanup(); loading = false;
+      if (attempt < 3) {
+        setBtn('loading');
+        setTimeout(function () {
+          fetchMore(Math.max(1, target - visibleCount()),
+            attempt + 1, target);
+        }, 800 * (attempt + 1));
+      } else setBtn('error');
     });
   }
   function onClick() {
     if (loading) return;
     var hidden = hiddenCards();
     if (hidden.length) {
-      hidden.slice(0, revealCount(0, hidden.length))
+      var reveal = revealCount(0, hidden.length);
+      hidden.slice(0, reveal)
         .forEach(function (c) { c.classList.remove('bk142-hidden'); });
+      if (reveal < PAGE && !exhausted) {
+        fetchMore(PAGE - reveal, 0, visibleCount() + (PAGE - reveal));
+        return;
+      }
       if (!hiddenCards().length && exhausted) setBtn('end');
       else setBtn('more');
       return;
@@ -3788,7 +3825,17 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     note.setAttribute('aria-live', 'polite');
     btn.parentNode.insertBefore(note, btn.nextSibling);
     /* Blogger may render only 10 initially: fill to exactly 12 from feed */
-    if (list.length < PAGE) fetchMore(PAGE - list.length);
+    if (visibleCount() < PAGE) fetchMore(PAGE - visibleCount(), 0, PAGE);
+    /* watchdog: if initial fill failed/was undone by late re-render,
+       refill to 12 (bounded; stops once Older takes grid past 12) */
+    var wd = 0, wdFetch = 0;
+    var wdIv = setInterval(function () {
+      wd++;
+      if (wd > 20) { clearInterval(wdIv); return; }
+      if (visibleCount() >= PAGE || loading || wdFetch >= 3) return;
+      wdFetch++;
+      fetchMore(PAGE - visibleCount(), 0, PAGE);
+    }, 1000);
     return true;
   }
   /* hijack existing Older Posts: load next 12 in place, no navigation */
