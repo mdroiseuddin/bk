@@ -3290,7 +3290,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
   if (document.getElementById('bk14Hero')) return;
 
   var CSS = [
-    '.bk14-hero{position:relative;width:min(100%,1100px);margin:10px auto 18px;',
+    '.bk14-hero{position:relative;width:100%;max-width:100%;box-sizing:border-box;margin:10px 0 18px;',
     'border-radius:14px;overflow:hidden;background:#eef2f0;aspect-ratio:16/9;',
     'isolation:isolate;touch-action:pan-y}',
     '.bk14-hero:focus-visible{outline:2px solid #0d6e4c;outline-offset:2px}',
@@ -3320,8 +3320,8 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     '.bk14-dot.active{width:22px;background:#fff}',
     '.bk14-hero.bk14-single .bk14-arrow,.bk14-hero.bk14-single .bk14-dots{display:none}',
     '@media(max-width:900px){.bk14-hero{aspect-ratio:16/9}}',
-    '@media(max-width:560px){.bk14-hero{width:calc(100% - 16px);',
-    'aspect-ratio:16/9;margin:8px auto 14px;border-radius:12px}',
+    '@media(max-width:560px){.bk14-hero{width:100%;',
+    'aspect-ratio:16/9;margin:8px 0 14px;border-radius:12px}',
     '.bk14-arrow{width:28px;height:28px;font-size:16px}',
     '.bk14-prev{left:8px}.bk14-next{right:8px}.bk14-dots{bottom:9px}}',
     '@media(prefers-reduced-motion:reduce){.bk14-slide{transition:none}',
@@ -3512,7 +3512,8 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
   });
 })();
 
-/* ===== v14.1: homepage load-more 12 + 12 (আরো দেখুন) ===== */
+
+/* ===== v14.2: homepage 12+12 via existing Older Posts button ===== */
 (function () {
   'use strict';
   var PAGE = 12;
@@ -3542,36 +3543,28 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     if (hidden > 0) return 'more';
     return exhausted ? 'end' : 'fetch';
   }
-  window.__bk141 = { PAGE: PAGE, isHome: isHome, normUrl: normUrl,
-    revealCount: revealCount, dedupeNew: dedupeNew, endState: endState };
+  window.__bk142 = { PAGE: PAGE, isHome: isHome, normUrl: normUrl,
+    revealCount: revealCount, dedupeNew: dedupeNew, endState: endState,
+    OLDER_SEL: '[id$="_blog-pager-older-link"]' };
   if (!isHome(location.pathname, location.search)) return;
-  if (document.getElementById('bk141More')) return;
+  if (window.__bk142Init) return; window.__bk142Init=1;
 
   var CSS = [
-    '.bk141-hidden{display:none!important}',
-    '.bk141-wrap{display:flex;flex-direction:column;align-items:center;',
-    'gap:8px;margin:20px auto 26px;width:100%}',
-    '.bk141-btn{font-family:SolaimanLipi,Kalpurush,sans-serif;font-size:16px;',
-    'font-weight:700;color:#fff;background:#0d6e4c;border:0;border-radius:99px;',
-    'padding:12px 38px;min-height:48px;cursor:pointer;transition:all .25s ease;',
-    'box-shadow:0 6px 18px rgba(13,110,76,.22)}',
-    '.bk141-btn:hover:not(:disabled){background:#0a5c3f;transform:translateY(-1px)}',
-    '.bk141-btn:disabled{opacity:.65;cursor:wait;transform:none}',
-    '.bk141-end{font-family:SolaimanLipi,Kalpurush,sans-serif;font-size:14px;',
+    '.bk142-hidden{display:none!important}',
+    '.bk142-older-off{pointer-events:none!important;opacity:.65!important}',
+    '.bk142-end{font-family:SolaimanLipi,Kalpurush,sans-serif;font-size:14px;',
     'color:#94a3b8}',
-    '.bk141-err{font-family:SolaimanLipi,Kalpurush,sans-serif;font-size:14px;',
+    '.bk142-err{font-family:SolaimanLipi,Kalpurush,sans-serif;font-size:14px;',
     'color:#b91c1c}',
-    '.bk141-skel{border-radius:10px;min-height:260px;background:linear-gradient(',
+    '.bk142-skel{border-radius:10px;min-height:260px;background:linear-gradient(',
     '100deg,#eef2f0 40%,#f7faf8 50%,#eef2f0 60%);background-size:200% 100%;',
-    'animation:bk141shim 1.3s ease-in-out infinite}',
-    '@keyframes bk141shim{to{background-position:-200% 0}}',
-    '@media(max-width:560px){.bk141-btn{width:calc(100% - 32px);padding:12px 20px}',
-    '.bk141-skel{min-height:200px}}',
-    '@media(prefers-reduced-motion:reduce){.bk141-skel{animation:none}',
-    '.bk141-btn{transition:none}}'
+    'animation:bk142shim 1.3s ease-in-out infinite}',
+    '@keyframes bk142shim{to{background-position:-200% 0}}',
+    '@media(max-width:560px){.bk142-skel{min-height:200px}}',
+    '@media(prefers-reduced-motion:reduce){.bk142-skel{animation:none}}'
   ].join('');
   var st = document.createElement('style');
-  st.id = 'bk141-css'; st.textContent = CSS;
+  st.id = 'bk142-css'; st.textContent = CSS;
   (document.head || document.documentElement).appendChild(st);
 
   function esc(s) {
@@ -3601,7 +3594,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     var ph = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">' +
       '<rect width="200" height="200" fill="#EEF2F7"/></svg>');
-    return '<article class="eco-product-card bk141-new">' +
+    return '<article class="eco-product-card bk142-new">' +
       '<a class="eco-img-wrap" href="' + esc(p.url) + '">' +
       '<img src="' + esc(p.img || ph) + '" alt="' + esc(p.title) +
       '" loading="lazy" decoding="async" onerror="this.onerror=null;' +
@@ -3662,7 +3655,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     return bestN >= 1 ? best : null;
   }
 
-  var grid = null, wrap = null, btn = null, note = null;
+  var grid = null, btn = null, note = null, btnHtml = '';
   var seen = {}, startIndex = 1, exhausted = false, loading = false;
   var FEED_PAGE = 50;
 
@@ -3672,7 +3665,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
   }
   function hiddenCards() {
     return cards().filter(function (c) {
-      return c.classList.contains('bk141-hidden'); });
+      return c.classList.contains('bk142-hidden'); });
   }
   function refreshSeen() {
     cards().forEach(function (c) {
@@ -3683,20 +3676,24 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
   function setBtn(mode) {
     if (!btn) return;
     if (mode === 'loading') {
-      btn.disabled = true; btn.textContent = 'লোড হচ্ছে…';
-      btn.style.display = ''; note.textContent = '';
+      btn.classList.add('bk142-older-off');
+      btn.setAttribute('aria-disabled', 'true');
+      btn.textContent = 'লোড হচ্ছে…'; if (note) note.textContent = '';
     } else if (mode === 'end') {
       btn.style.display = 'none';
-      note.className = 'bk141-end';
-      note.textContent = 'সব প্রোডাক্ট দেখানো হয়েছে';
+      if (note) { note.className = 'bk142-end';
+        note.textContent = 'সব প্রোডাক্ট দেখানো হয়েছে'; }
     } else if (mode === 'error') {
-      btn.disabled = false; btn.style.display = '';
-      btn.textContent = 'আবার চেষ্টা করুন';
-      note.className = 'bk141-err';
-      note.textContent = 'প্রোডাক্ট লোড করা যায়নি।';
+      btn.classList.remove('bk142-older-off');
+      btn.removeAttribute('aria-disabled');
+      btn.style.display = ''; btn.innerHTML = btnHtml;
+      if (note) { note.className = 'bk142-err';
+        note.textContent = 'প্রোডাক্ট লোড করা যায়নি, আবার চেষ্টা করুন।'; }
     } else {
-      btn.disabled = false; btn.style.display = '';
-      btn.textContent = 'আরো দেখুন'; note.textContent = '';
+      btn.classList.remove('bk142-older-off');
+      btn.removeAttribute('aria-disabled');
+      btn.style.display = ''; btn.innerHTML = btnHtml;
+      if (note) note.textContent = '';
     }
   }
   function appendProducts(list) {
@@ -3706,13 +3703,14 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     while (tmp.firstChild) grid.appendChild(tmp.firstChild);
     if (window.updateWishlistCount) window.updateWishlistCount();
   }
-  function fetchMore() {
+  function fetchMore(need) {
+    need = need || PAGE;
     if (loading || exhausted) return;
     loading = true; setBtn('loading');
     var skels = [];
     for (var i = 0; i < 4; i++) {
       var s = document.createElement('div');
-      s.className = 'bk141-skel'; grid.appendChild(s); skels.push(s);
+      s.className = 'bk142-skel'; grid.appendChild(s); skels.push(s);
     }
     var collected = [];
     function cleanup() { skels.forEach(function (s) { s.remove(); }); }
@@ -3729,19 +3727,19 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
           var parsed = entries.map(parseEntry).filter(Boolean);
           collected = collected.concat(dedupeNew(parsed, seen));
           if (entries.length < FEED_PAGE) exhausted = true;
-          if (collected.length < PAGE && !exhausted) return page();
+          if (collected.length < need && !exhausted) return page();
         });
     }
     page().then(function () {
       cleanup(); loading = false;
-      var show = collected.slice(0, PAGE);
-      var extra = collected.slice(PAGE);
+      var show = collected.slice(0, need);
+      var extra = collected.slice(need);
       appendProducts(show);
       /* keep surplus for next click without refetch: append hidden */
       if (extra.length) {
         appendProducts(extra);
         cards().slice(-extra.length).forEach(function (c) {
-          c.classList.add('bk141-hidden'); });
+          c.classList.add('bk142-hidden'); });
       }
       if (!show.length && exhausted) setBtn('end');
       else if (exhausted && !hiddenCards().length) setBtn('end');
@@ -3755,39 +3753,60 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     var hidden = hiddenCards();
     if (hidden.length) {
       hidden.slice(0, revealCount(0, hidden.length))
-        .forEach(function (c) { c.classList.remove('bk141-hidden'); });
+        .forEach(function (c) { c.classList.remove('bk142-hidden'); });
       if (!hiddenCards().length && exhausted) setBtn('end');
       else setBtn('more');
       return;
     }
     fetchMore();
   }
+  var OLDER_SEL = '[id$="_blog-pager-older-link"],' +
+    '#blog-pager-older-link,.blog-pager-older-link,' +
+    '#blog-pager a[href*="updated-max"],.pagination-flex a[href*="updated-max"]';
+  function findOlder() {
+    var el = document.querySelector(OLDER_SEL);
+    if (el) return el;
+    var links = document.querySelectorAll('#blog-pager a,.pagination-flex a');
+    for (var i = 0; i < links.length; i++) {
+      if (/older posts/i.test(links[i].textContent || '')) return links[i];
+    }
+    return null;
+  }
+  window.__bk142.OLDER_SEL = OLDER_SEL;
   function init() {
     grid = findGrid();
-    if (!grid || document.getElementById('bk141More')) return false;
+    btn = findOlder();
+    if (!grid || !btn) return false;
     var list = cards();
     if (!list.length) return false;
     list.forEach(function (c, i) {
-      if (i >= PAGE) c.classList.add('bk141-hidden'); });
+      if (i >= PAGE) c.classList.add('bk142-hidden'); });
     refreshSeen();
-    wrap = document.createElement('div');
-    wrap.className = 'bk141-wrap'; wrap.id = 'bk141More';
-    btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'bk141-btn';
-    btn.textContent = 'আরো দেখুন';
-    btn.addEventListener('click', onClick);
-    note = document.createElement('div');
-    wrap.appendChild(btn); wrap.appendChild(note);
-    grid.parentNode.insertBefore(wrap, grid.nextSibling);
+    btnHtml = btn.innerHTML;
+    btn.setAttribute('data-bk142-older', '1');
+    note = document.createElement('span');
+    note.setAttribute('aria-live', 'polite');
+    btn.parentNode.insertBefore(note, btn.nextSibling);
+    /* Blogger may render only 10 initially: fill to exactly 12 from feed */
+    if (list.length < PAGE) fetchMore(PAGE - list.length);
     return true;
   }
+  /* hijack existing Older Posts: load next 12 in place, no navigation */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest('[data-bk142-older="1"]') : null;
+    if (!a) return;
+    e.preventDefault(); e.stopPropagation();
+    if (a.classList.contains('bk142-older-off')) return;
+    onClick();
+  }, true);
   /* wait for homepage render/personalization to settle, then cap 12 */
   var tries = 0;
   var iv = setInterval(function () {
     tries++;
     var g = findGrid();
     var n = g ? g.querySelectorAll(':scope > .eco-product-card').length : 0;
-    if ((n >= PAGE && tries >= 3) || tries >= 20) {
+    if ((n >= 1 && tries >= 5 && findOlder()) || tries >= 40) {
       clearInterval(iv);
       if (n >= 1) init();
     }
