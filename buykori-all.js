@@ -2657,11 +2657,15 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
   else init122();
 })();
 
-/* ===== Buykori v13.2: Track Order page (?page=track), no-flicker,
-   security-hardened: POST only, shows ONLY masked name + product +
-   status/timeline. Extra API fields are dropped, never displayed.
-   Phone/name are never stored (no local/session storage, no URL),
-   never logged, and are cleared when leaving the page. ===== */
+/* ===== Buykori v13.3: Track Order page (?page=track), no-flicker.
+   Owner-directed: FULL customer name, order time + delivery time
+   fill the card, receipt downloadable as a PNG image.
+   Security otherwise preserved: POST only, max 3, exact phone,
+   generic errors; only name/product/status/orderTime/deliveryTime
+   are kept — amount/payment/TrxID/email/phone are dropped even if
+   an API returns them, and never appear on the receipt. Phone/name
+   are never stored (no local/session storage, no URL), never
+   logged, and are cleared when leaving the page. ===== */
 (function () {
   'use strict';
   var API = 'https://script.google.com/macros/s/AKfycbwQFu6IlAguC_Gubx9aktIrkpQdN-ltgozhH4GETs_6_z38VOupkxuEl7Lqrzd4AxUp/exec';
@@ -2705,22 +2709,58 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     else if (pick(data, ['Status', 'status', 'ProductName', 'product']))
       list = [data];
     if (!list) return null;
-    /* Defense in depth: keep ONLY masked name/product/status, max 3.
-       Any other field an API might return is dropped here and can
-       never reach the DOM. Name is re-masked idempotently, so even
-       a full name from an old API is never shown in full. */
+    /* Defense in depth: keep ONLY full name/product/status/
+       orderTime/deliveryTime, max 3. Any other field an API might
+       return (amount, payment, TrxID, email, phone...) is dropped
+       here and can never reach the DOM or the receipt image. */
     return list.slice(0, 3).map(function (o) {
       return {
-        name: maskName(pick(o, ['Name', 'name', 'customerName', 'CustomerName'])),
-        product: String(pick(o, ['ProductName', 'product', 'Product', 'productName'])),
-        status: String(pick(o, ['Status', 'status']))
+        name: String(pick(o, ['Name', 'name', 'customerName', 'CustomerName'])).trim().slice(0, 80),
+        product: String(pick(o, ['ProductName', 'product', 'Product', 'productName'])).slice(0, 200),
+        status: String(pick(o, ['Status', 'status'])).slice(0, 80),
+        orderTime: String(pick(o, ['orderTime', 'OrderTime', 'Timestamp', 'timestamp']) || '').slice(0, 64),
+        deliveryTime: String(pick(o, ['deliveryTime', 'DeliveryTime', 'deliveredAt', 'DeliveredAt']) || '').slice(0, 64)
       };
     }).filter(function (o) { return o.product || o.status || o.name; });
   }
-  function maskName(raw) {
-    var first = String(raw == null ? '' : raw).trim().split(/\s+/)[0] || '';
-    first = first.replace(/\*+$/, '');
-    return first ? first + '***' : '';
+  /* Bangla date/time in Asia/Dhaka. Invalid/empty -> '' so callers
+     can show status-based text; a date is NEVER invented. */
+  function formatTimeBn(raw) {
+    if (raw === null || raw === undefined || String(raw).trim() === '') return '';
+    var d = new Date(raw);
+    if (isNaN(d.getTime())) return '';
+    try {
+      return new Intl.DateTimeFormat('bn-BD', {
+        timeZone: 'Asia/Dhaka', day: 'numeric', month: 'long',
+        year: 'numeric', hour: 'numeric', minute: '2-digit',
+        hour12: true
+      }).format(d);
+    } catch (e) {
+      var bn = '০১২৩৪৫৬৭৮৯';
+      var num = function (n) {
+        return String(n).replace(/[0-9]/g, function (c) { return bn[+c]; });
+      };
+      var months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+        'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+      var parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Dhaka', day: 'numeric', month: 'numeric',
+        year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: false
+      }).formatToParts(d);
+      var m = {};
+      parts.forEach(function (x) { m[x.type] = x.value; });
+      var hh = parseInt(m.hour, 10) % 24;
+      var ap = hh < 12 ? 'সকাল' : (hh < 18 ? 'দুপুর' : 'রাত');
+      var h12 = hh % 12 === 0 ? 12 : hh % 12;
+      return num(m.day) + ' ' + months[parseInt(m.month, 10) - 1] + ' ' +
+        num(m.year) + ', ' + ap + ' ' + num(h12) + ':' + num(m.minute);
+    }
+  }
+  function deliveryText(o, st) {
+    var t = formatTimeBn(o && o.deliveryTime);
+    if (t) return t;
+    if (st && st.step === 3) return 'ডেলিভারি সম্পন্ন';
+    if (st && st.step < 0) return 'প্রযোজ্য নয়';
+    return 'ডেলিভারি বাকি আছে';
   }
 
   if (typeof document === 'undefined') return;
@@ -2729,6 +2769,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
      Original main children are detached (listeners/state preserved)
      and re-attached on Back via popstate. */
   var savedMain = null, savedTitle = '', savedScroll = 0, trackShown = false;
+  var currentOrders = [];
   function isTrackUrl() { return /[?&]page=track(&|$)/.test(location.search); }
   function mainEl() {
     return document.querySelector('main.main-wrapper') ||
@@ -2752,6 +2793,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     window.scrollTo(0, 0);
   }
   function clearTrackSensitive() {
+    currentOrders = [];
     var input = document.getElementById('bk13Phone');
     var out = document.getElementById('bk13Out');
     if (input) input.value = '';
@@ -2829,6 +2871,9 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     '.bk13-cell small{display:block;color:#94a3b8;font-size:12px;font-weight:700;margin-bottom:3px}',
     '.bk13-cell b{font-size:15.5px;overflow-wrap:anywhere}',
     '.bk13-wide{grid-column:1/-1}',
+    '.bk13-receipt{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;margin-top:16px;border:1.5px solid #0D6E4C;border-radius:12px;background:#ECFDF5;color:#0D6E4C;font-size:15.5px;font-weight:700;font-family:inherit;cursor:pointer;touch-action:manipulation}',
+    '.bk13-receipt:active{background:#D1FAE5}',
+    '.bk13-cell .bk13-time{font-size:14.5px;line-height:1.45}',
     '.bk13-help{text-align:center;color:#64748b;font-size:14px;margin-top:22px}',
     '.bk13-help a{color:#0D6E4C;font-weight:700;text-decoration:none}',
     '@media(max-width:560px){.bk13-row{flex-direction:column}.bk13-btn{width:100%}.bk13-grid{grid-template-columns:1fr}.bk13-hero h1{font-size:24px}.bk13-status{font-size:21px}}',
@@ -2846,7 +2891,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     '@media(prefers-reduced-motion:reduce){.bk13-wrap{animation:none}.bk13-skel div,.bk13-shell div{animation:none}}'
   ].join('');
 
-  function orderCard(o) {
+  function orderCard(o, idx) {
     var st = mapStatus(o.status);
     var steps = [
       ['fa-receipt', 'অর্ডার গৃহীত'], ['fa-circle-check', 'কনফার্ম'],
@@ -2875,9 +2920,155 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
         : '<div class="bk13-status-sub"></div>') +
       stepsHtml +
       '<div class="bk13-grid">' +
-      cell('গ্রাহকের নাম', o.name, true) +
+      cell('গ্রাহকের নাম', o.name, false) +
+      cell('অর্ডারের সময়', formatTimeBn(o.orderTime) || '—', false) +
       cell('প্রোডাক্ট', o.product, true) +
-      '</div></section>';
+      cell('ডেলিভারির সময়', deliveryText(o, st), false) +
+      cell('স্ট্যাটাস', st.label || st.bn, false) +
+      '</div>' +
+      '<button class="bk13-receipt" type="button" data-bk13-receipt="' +
+      (idx || 0) + '"><i class="fas fa-download"></i>' +
+      'রিসিট ডাউনলোড করুন (ছবি)</button></section>';
+  }
+
+
+  /* --- Receipt image: client-side canvas PNG, no server round-trip.
+     Contains ONLY name/product/status/order+delivery time. --- */
+  function wrapLines(ctx, text, maxWidth) {
+    var words = String(text || '').split(/\s+/).filter(Boolean);
+    var lines = [], line = '';
+    words.forEach(function (w) {
+      var test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line); line = w;
+      } else line = test;
+      while (ctx.measureText(line).width > maxWidth && line.length > 1) {
+        var cut = line.length - 1;
+        while (cut > 1 && ctx.measureText(line.slice(0, cut)).width > maxWidth) cut--;
+        lines.push(line.slice(0, cut));
+        line = line.slice(cut);
+      }
+    });
+    if (line) lines.push(line);
+    return lines.length ? lines : [''];
+  }
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function drawReceipt(o) {
+    var W = 1080, H = 1350;
+    var canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    var st = mapStatus(o.status);
+    var FONT = "'SolaimanLipi','Kalpurush',sans-serif";
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+    /* header band */
+    ctx.fillStyle = '#0D6E4C'; ctx.fillRect(0, 0, W, 240);
+    ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center';
+    ctx.font = '800 76px ' + FONT;
+    ctx.fillText('BuyKori', W / 2, 108);
+    ctx.font = '400 38px ' + FONT;
+    ctx.fillText('অর্ডার রিসিট', W / 2, 176);
+    ctx.font = '400 30px ' + FONT; ctx.fillStyle = '#A7F3D0';
+    ctx.fillText('buykori.com', W / 2, 220);
+    /* status pill */
+    var pillText = st.bn;
+    ctx.font = '700 40px ' + FONT;
+    var pillW = Math.min(W - 160, ctx.measureText(pillText).width + 90);
+    ctx.fillStyle = st.step < 0 ? '#FEF2F2' : '#ECFDF5';
+    roundRectPath(ctx, (W - pillW) / 2, 292, pillW, 84, 42); ctx.fill();
+    ctx.fillStyle = st.step < 0 ? '#B91C1C' : '#0D6E4C';
+    ctx.fillText(pillText, W / 2, 348);
+    /* timeline dots */
+    var labels = ['গৃহীত', 'কনফার্ম', 'পাঠানো', 'ডেলিভারি'];
+    var x0 = 150, x1 = W - 150, ty = 470;
+    if (st.step >= 0) {
+      ctx.strokeStyle = '#E5E7EB'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(x0, ty); ctx.lineTo(x1, ty); ctx.stroke();
+      if (st.step > 0) {
+        ctx.strokeStyle = '#0D6E4C';
+        ctx.beginPath(); ctx.moveTo(x0, ty);
+        ctx.lineTo(x0 + (x1 - x0) * (st.step / 3), ty); ctx.stroke();
+      }
+      labels.forEach(function (lb, i) {
+        var x = x0 + (x1 - x0) * (i / 3);
+        var done = i <= st.step;
+        ctx.beginPath(); ctx.arc(x, ty, 26, 0, Math.PI * 2);
+        ctx.fillStyle = done ? '#0D6E4C' : '#F1F5F9'; ctx.fill();
+        ctx.strokeStyle = done ? '#0D6E4C' : '#E5E7EB'; ctx.lineWidth = 4;
+        ctx.stroke();
+        if (done) {
+          ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.moveTo(x - 11, ty); ctx.lineTo(x - 3, ty + 9);
+          ctx.lineTo(x + 12, ty - 10); ctx.stroke();
+        }
+        ctx.font = (done ? '700 ' : '400 ') + '30px ' + FONT;
+        ctx.fillStyle = done ? '#0f172a' : '#94A3B8';
+        ctx.fillText(lb, x, ty + 66);
+      });
+    }
+    /* info rows */
+    var rows = [
+      ['গ্রাহকের নাম', o.name || '—'],
+      ['প্রোডাক্ট', o.product || '—'],
+      ['স্ট্যাটাস', st.label || st.bn],
+      ['অর্ডারের সময়', formatTimeBn(o.orderTime) || '—'],
+      ['ডেলিভারির সময়', deliveryText(o, st)]
+    ];
+    var y = st.step >= 0 ? 620 : 470;
+    ctx.textAlign = 'left';
+    rows.forEach(function (row) {
+      ctx.font = '700 30px ' + FONT; ctx.fillStyle = '#94A3B8';
+      ctx.fillText(row[0], 90, y);
+      ctx.font = '700 40px ' + FONT; ctx.fillStyle = '#0f172a';
+      var lines = wrapLines(ctx, row[1], W - 180).slice(0, 3);
+      lines.forEach(function (ln, i) { ctx.fillText(ln, 90, y + 52 + i * 50); });
+      y += 52 + lines.length * 50 + 34;
+      ctx.strokeStyle = '#EEF2F7'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(90, y - 18); ctx.lineTo(W - 90, y - 18);
+      ctx.stroke();
+    });
+    /* footer */
+    ctx.textAlign = 'center';
+    ctx.font = '400 30px ' + FONT; ctx.fillStyle = '#64748b';
+    ctx.fillText('অর্ডারের অবস্থা জানতে buykori.com-এ Track Order ব্যবহার করুন', W / 2, H - 92);
+    ctx.font = '700 30px ' + FONT; ctx.fillStyle = '#0D6E4C';
+    ctx.fillText('ধন্যবাদ — BuyKori', W / 2, H - 44);
+    return canvas;
+  }
+  function downloadReceipt(o) {
+    var ready = (document.fonts && document.fonts.ready)
+      ? document.fonts.ready : Promise.resolve();
+    return ready.then(function () {
+      var canvas = drawReceipt(o);
+      var done = function (url) {
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'buykori-order-receipt.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (url.indexOf('blob:') === 0) {
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        }
+      };
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (blob) done(URL.createObjectURL(blob));
+          else done(canvas.toDataURL('image/png'));
+        }, 'image/png');
+      } else {
+        done(canvas.toDataURL('image/png'));
+      }
+    });
   }
 
   function renderPage(mainArg) {
@@ -2979,6 +3170,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
           showMsg('bk13-none', 'এই নম্বরে কোনো অর্ডার পাওয়া যায়নি। নম্বরটি ঠিক আছে কিনা দেখে আবার চেষ্টা করুন।');
           return;
         }
+        currentOrders = orders;
         out.innerHTML = orders.map(orderCard).join('');
       })
       .catch(function () {
@@ -2990,6 +3182,13 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
         busy = false; btn.disabled = false; btn.textContent = 'খুঁজুন';
       });
     }
+    out.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest
+        ? e.target.closest('[data-bk13-receipt]') : null;
+      if (!b) return;
+      var o = currentOrders[parseInt(b.getAttribute('data-bk13-receipt'), 10)];
+      if (o) downloadReceipt(o);
+    });
     btn.addEventListener('click', search);
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') search();
