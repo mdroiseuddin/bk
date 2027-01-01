@@ -3985,3 +3985,85 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
   mo.observe(document.documentElement, { childList: true, subtree: true });
   setTimeout(function () { mo.disconnect(); }, 15000);
 })();
+
+/* bk144 skeleton / no-flicker reserve */
+(function(){
+'use strict';
+var css=[
+'@keyframes bk144sh{0%{background-position:200% 0}100%{background-position:-200% 0}}',
+'.bk144-sh{background:linear-gradient(90deg,#eef2f7 25%,#f8fafc 50%,#eef2f7 75%);background-size:200% 100%;animation:bk144sh 1.4s ease-in-out infinite}',
+/* FOMO discount box: reserve exact shape from first paint */
+'#fomoOfferBox{display:flex!important;min-height:106px;box-sizing:border-box;position:relative;overflow:hidden;transition:opacity .35s ease}',
+'#fomoOfferBox:not(.bk144-ready)>*{opacity:0}',
+'#fomoOfferBox:not(.bk144-ready)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fdf6e3 25%,#fffdf7 50%,#fdf6e3 75%);background-size:200% 100%;animation:bk144sh 1.4s ease-in-out infinite}',
+'#fomoOfferBox.bk144-ready>*{opacity:1;transition:opacity .35s ease}',
+'@media(max-width:900px){#fomoOfferBox{min-height:128px}}',
+/* price / variant area */
+'.eco-price-wrap,.product-price-wrap,#priceWrap{min-height:44px}',
+'.variant-wrap,.eco-variant-wrap,#variantWrap{min-height:52px}',
+/* related: reserve 2 rows PC / cards mobile */
+'#relatedProducts,.related-products-wrap,.bk-related-wrap{min-height:560px}',
+'@media(max-width:900px){#relatedProducts,.related-products-wrap,.bk-related-wrap{min-height:640px}}',
+/* hero + offer boxes (bk14/bk143) already aspect-reserved; ensure shimmer bg */
+'.bk14-hero,.bk143-hero{background:#eef2f7}',
+'.bk143-offer{min-height:120px}',
+/* homepage grid cards */
+'.eco-grid-layout .eco-product-card{min-height:320px}',
+'@media(max-width:900px){.eco-grid-layout .eco-product-card{min-height:280px}}',
+'.eco-img-wrap{aspect-ratio:1/1;background:linear-gradient(90deg,#eef2f7 25%,#f8fafc 50%,#eef2f7 75%);background-size:200% 100%;animation:bk144sh 1.4s ease-in-out infinite}',
+'.eco-img-wrap img{opacity:0;transition:opacity .35s ease}',
+'.eco-img-wrap img.bk144-loaded,.eco-img-wrap img[src][complete]{opacity:1}',
+/* track page shell reserved in bk13 (560px) - keep */
+'@media(prefers-reduced-motion:reduce){.bk144-sh,#fomoOfferBox:not(.bk144-ready)::after,.eco-img-wrap{animation:none!important}#fomoOfferBox,.eco-img-wrap img{transition:none!important}}'
+].join('\n');
+try{var st=document.createElement('style');st.id='bk144-skeleton';st.textContent=css;(document.head||document.documentElement).appendChild(st);}catch(e){}
+function ready(){
+  var box=document.getElementById('fomoOfferBox');
+  if(box&&!box.classList.contains('bk144-ready')){
+    var t=box.textContent||'';
+    if(t.indexOf('ফ্ল্যাট')>-1||t.indexOf('ডিসকাউন্ট')>-1){box.classList.add('bk144-ready');}
+  }
+  var imgs=document.querySelectorAll('.eco-img-wrap img:not(.bk144-loaded)');
+  for(var i=0;i<imgs.length;i++){var im=imgs[i];
+    if(im.complete&&im.naturalWidth>0){im.classList.add('bk144-loaded');}
+    else if(!im.__bk144){im.__bk144=1;(function(x){x.addEventListener('load',function(){x.classList.add('bk144-loaded');});x.addEventListener('error',function(){x.classList.add('bk144-loaded');});})(im);}
+  }
+  /* related loaded -> drop reserve */
+  var rel=document.querySelector('#relatedProducts,.related-products-wrap,.bk-related-wrap');
+  if(rel&&rel.querySelector('.eco-product-card')){rel.style.minHeight='0';}
+}
+var tries=0;var iv=setInterval(function(){ready();tries++;var b=document.getElementById('fomoOfferBox');if(tries>16&&b&&!b.classList.contains('bk144-ready')){b.style.setProperty('display','none','important');}if(tries>40)clearInterval(iv);},250);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
+try{new MutationObserver(function(){ready();}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});}catch(e){}
+window.__bk144={ready:ready};
+})();
+
+/* ===== v14.5: hero container width = other homepage sections =====
+   Sections live in .container.max-w-1440 {max-width:1360px;padding:0 12px}
+   @media(min-width:768px){padding:0 20px}. Hero mounts as direct child of
+   #home-view (outside that container) so it ran edge-to-edge. Mirror the
+   container exactly on the hero wrap; slider+offer boxes stay inside. */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  if (!((location.pathname === '/' || location.pathname === '/index.html') &&
+        !/[?&]page=/.test(location.search || ''))) return;
+  if (document.getElementById('bk145Css')) return;
+  var CSS = [
+    /* wrap = same max-width + side padding as জনপ্রিয়/section container */
+    '.bk143-wrap{width:100%;max-width:1360px;box-sizing:border-box;',
+    'margin:10px auto 16px;padding:0 12px}',
+    '@media(min-width:768px){.bk143-wrap{padding:0 20px}}',
+    /* before bk143 restructure, lone slider obeys same container (no wide flash) */
+    '#home-view>.bk14-hero{width:100%;max-width:1360px;box-sizing:border-box;',
+    'margin:10px auto 16px}',
+    /* inside wrap: slider fills its 69% column, no extra inset */
+    '.bk143-wrap .bk14-hero{width:100%;max-width:100%;margin:0;padding:0;',
+    'aspect-ratio:16/9;max-height:420px}',
+    '@media(max-width:900px){.bk143-wrap{margin:8px auto 14px}',
+    '.bk143-wrap .bk14-hero{aspect-ratio:16/9;max-height:320px;height:auto}}'
+  ].join('');
+  var st = document.createElement('style');
+  st.id = 'bk145Css'; st.textContent = CSS;
+  (document.head || document.documentElement).appendChild(st);
+})();
