@@ -1787,7 +1787,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
         window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
-    window.downloadReceipt=function(){};
+    
 
     // ================= 7. RELATED & CATEGORY FEED CALLBACKS =================
     window.processAdvancedRelated = function (data) {
@@ -4784,9 +4784,9 @@ function rebuildReceipt(){
     +'<div class="bk8-qr-text"><strong>QR স্ক্যান করে অর্ডার ট্র্যাক করুন</strong>ইনভয়েসটি সেভ করে রাখুন। যেকোনো প্রয়োজনে Order ID দিয়ে Track Order পেজে অর্ডারের অবস্থা দেখতে পারবেন।</div></div>'
     +'</div>'
     +'<div class="bk9-actions">'
-    +'<button type="button" class="bk9-btn bk9-btn-img" onclick="downloadReceipt(this)"><i class="fas fa-file-download"></i> Download Image (HD)</button>'
-    +'<button type="button" class="bk9-btn" onclick="printReceipt()"><i class="fas fa-print"></i> Print Receipt</button>'
-    +'<button type="button" class="bk9-btn" onclick="downloadReceiptPdf()"><i class="fas fa-file-pdf"></i> Download PDF</button>'
+    +'<button type="button" class="bk9-btn bk9-btn-img"><i class="fas fa-file-download"></i> Download Image (HD)</button>'
+    +'<button type="button" class="bk9-btn bk9-btn-print"><i class="fas fa-print"></i> Print Receipt</button>'
+    +'<button type="button" class="bk9-btn bk9-btn-pdf"><i class="fas fa-file-pdf"></i> Download PDF</button>'
     +'<button type="button" class="bk9-btn" onclick="trackThisOrder()"><i class="fas fa-truck-fast"></i> Track Order</button>'
     +'</div>'
     +'<button type="button" class="bk9-btn bk9-btn-wa" onclick="contactAdminWA()"><i class="fab fa-whatsapp"></i> অ্যাক্সেস নিন (WhatsApp)</button>'
@@ -4813,123 +4813,12 @@ function renderQr(){
   img.src='https://api.qrserver.com/v1/create-qr-code/?size=160x160&data='+encodeURIComponent(url);
   box.appendChild(img);
 }
-function buildCanvas(done){
-  var name=val('rcptName'),date=val('rcptDate'),oid=val('rcptOrderId'),
-      prod=val('rcptProducts'),total=val('rcptTotal');
-  var W=1240,H=1754,c=document.createElement('canvas');
-  c.width=W;c.height=H;
-  var x=c.getContext('2d');
-  var F='"Hind Siliguri","SolaimanLipi","Noto Sans Bengali",Arial,sans-serif';
-  x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
-  x.fillStyle='#111111';x.fillRect(0,0,W,150);
-  x.fillStyle='#ffffff';x.font='900 62px '+F;x.textAlign='left';x.fillText('BUYKORI.COM',80,95);
-  x.textAlign='right';x.font='800 30px '+F;x.fillText('INVOICE',W-80,72);
-  x.font='700 22px '+F;x.fillStyle='#d4d4d4';x.fillText('ORDER RECEIPT',W-80,108);
-  x.textAlign='left';
-  var y=230;
-  [['Customer',name],['Date & Time',date],['Order ID',oid]].forEach(function(r){
-    x.fillStyle='#737373';x.font='600 26px '+F;x.fillText(r[0],80,y);
-    x.fillStyle='#111111';x.font='700 28px '+F;x.fillText(r[1]||'-',380,y);y+=62;
-  });
-  var tx=80,tw=W-160,ty=y+30;
-  x.fillStyle='#111111';x.fillRect(tx,ty,tw,64);
-  x.fillStyle='#fff';x.font='800 26px '+F;x.fillText('#',tx+24,ty+42);x.fillText('Product / Service',tx+90,ty+42);
-  x.textAlign='right';x.fillText('Amount',tx+tw-24,ty+42);x.textAlign='left';
-  var ry=ty+64;
-  x.fillStyle='#fafafa';x.fillRect(tx,ry,tw,120);
-  x.strokeStyle='#d4d4d4';x.lineWidth=2;x.strokeRect(tx,ty,tw,184);
-  x.fillStyle='#111111';x.font='700 28px '+F;x.fillText('01',tx+24,ry+52);
-  var words=(prod||'-').split(/\s+/),line='',ly=ry+52,lines=0;
-  words.forEach(function(w){
-    if(x.measureText(line+w+' ').width>tw-260&&lines<2){x.fillText(line,tx+90,ly);ly+=42;line='';lines++;}
-    line+=w+' ';
-  });
-  x.fillText(line.trim(),tx+90,ly);
-  x.fillStyle='#111111';x.font='800 30px '+F;x.textAlign='right';x.fillText(total||'',tx+tw-24,ry+52);x.textAlign='left';
-  var fy=ry+120;
-  x.fillStyle='#f5f5f5';x.fillRect(tx,fy,tw,72);x.strokeStyle='#d4d4d4';x.strokeRect(tx,fy,tw,72);
-  x.fillStyle='#111111';x.font='800 28px '+F;x.fillText('TOTAL PAID',tx+24,fy+47);
-  x.fillStyle='#111111';x.font='900 40px '+F;x.textAlign='right';x.fillText(total||'',tx+tw-24,fy+50);x.textAlign='left';
-  function finish(){
-    x.fillStyle='#737373';x.font='400 24px '+F;x.textAlign='center';
-    x.fillText('Scan QR to track your order  \u2022  www.buykori.com',W/2,H-90);
-    x.fillText('Thank you for shopping with BuyKori.',W/2,H-52);
-    done(c,oid);
-  }
-  try{
-    if(window.QRCode){
-      var holder=document.createElement('div');holder.style.cssText='position:fixed;left:-9999px;top:0';
-      document.body.appendChild(holder);
-      new window.QRCode(holder,{text:'https://www.buykori.com/?page=track&order='+encodeURIComponent(oid),width:220,height:220});
-      var qc=holder.querySelector('canvas');if(qc)x.drawImage(qc,W/2-110,H-360,220,220);
-      holder.remove();
-    }
-  }catch(e){}
-  finish();
-}
-function saveCanvas(c,filename){
-  function fallback(){
-    try{
-      var a=document.createElement('a');
-      a.href=c.toDataURL('image/png');a.download=filename;
-      document.body.appendChild(a);a.click();a.remove();
-    }catch(e){window.print();}
-  }
-  if(c.toBlob){
-    c.toBlob(function(blob){
-      if(!blob){fallback();return;}
-      var url=URL.createObjectURL(blob);
-      var a=document.createElement('a');
-      a.href=url;a.download=filename;
-      document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(url);},5000);
-    },'image/png');
-  }else fallback();
-}
-function renderReceiptImage(done){
-  var card=document.getElementById('receiptCard');
-  if(!card){done(null);return;}
-  if(typeof html2canvas==='undefined'){buildCanvas(function(c){done(c);});return;}
-  var clone=card.cloneNode(true);
-  clone.style.cssText='position:fixed!important;left:-9999px!important;top:0!important;width:680px!important;max-width:680px!important;background:#ffffff!important;overflow:visible!important;';
-  clone.querySelectorAll('*').forEach(function(x){x.style.animation='none';});
-  var srcC=card.querySelectorAll('canvas'),dstC=clone.querySelectorAll('canvas');
-  for(var i=0;i<srcC.length&&i<dstC.length;i++){try{dstC[i].width=srcC[i].width;dstC[i].height=srcC[i].height;dstC[i].getContext('2d').drawImage(srcC[i],0,0);}catch(e){}}
-  document.body.appendChild(clone);
-  html2canvas(clone,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false}).then(function(c){clone.remove();done(c);}).catch(function(){clone.remove();buildCanvas(function(c){done(c);});});
-}
-window.downloadReceipt=function(btn){
-  var b=btn&&btn.tagName?btn:document.querySelector('.bk9-btn-img');
-  var old=b?b.innerHTML:'';
-  if(b){b.disabled=true;b.style.opacity='.75';b.innerHTML='<i class="fas fa-spinner fa-spin"></i> Generating HD Image...';}
-  function go(){renderReceiptImage(function(c){if(c)saveCanvas(c,'Buykori-Receipt'+(val('rcptOrderId')?'-'+val('rcptOrderId'):'')+'.png');if(b){b.disabled=false;b.style.opacity='';b.innerHTML=old;}});}
-  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(go,50);}).catch(go);}else{go();}
-};
-window.downloadReceiptPdf=function(){
-  renderReceiptImage(function(c){
-    if(!c)return;
-    if(window.jspdf&&window.jspdf.jsPDF){
-      var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
-      var imgW=190,imgH=c.height*imgW/c.width;
-      if(imgH>277){imgH=277;imgW=c.width*imgH/c.height;}
-      pdf.addImage(c.toDataURL('image/png'),'PNG',(210-imgW)/2,10,imgW,imgH);
-      pdf.save('Buykori-Receipt'+(val('rcptOrderId')?'-'+val('rcptOrderId'):'')+'.pdf');
-    }else{saveCanvas(c,'Buykori-Receipt'+(val('rcptOrderId')?'-'+val('rcptOrderId'):'')+'.png');}
-  });
-};
-window.printReceipt=function(){
-  renderReceiptImage(function(c){
-    if(!c){window.print();return;}
-    var iframe=document.createElement('iframe');
-    iframe.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
-    document.body.appendChild(iframe);
-    var doc=iframe.contentWindow.document;
-    doc.open();
-    doc.write('<html><head><title>Buykori Receipt</title><style>@page{size:A4;margin:10mm}body{margin:0;text-align:center}img{width:190mm;max-width:100%}</style></head><body><img src="'+c.toDataURL('image/png')+'"/></body></html>');
-    doc.close();
-    setTimeout(function(){try{iframe.contentWindow.focus();iframe.contentWindow.print();}catch(e){window.print();}setTimeout(function(){iframe.remove();},1500);},400);
-  });
-};
+
+
+
+
+
+
 window.trackThisOrder=function(){
   var oid=val('rcptOrderId'),phone=val('chkPhone');
   location.href='/?page=track'+(oid?('&order='+encodeURIComponent(oid)):'')+(phone?('&phone='+encodeURIComponent(phone)):'');
@@ -4979,3 +4868,227 @@ var n=0,t=setInterval(function(){init();if(++n>20)clearInterval(t);},600);
 /* v9: MutationObserver removed - it looped with QR rendering and froze the page */
 })();
 
+/* ===== BK12 Receipt Export - rebuilt from scratch (single owner) =====
+   Image / PDF / Print are owned by ONE small module. It installs once
+   (loading both the theme script and buykori-all.js cannot double-install
+   it), it reads order data straight from the receipt DOM, and buttons work
+   through document-level click delegation, so re-rendering the receipt
+   can never detach the handlers. Primary render captures the real receipt
+   card with html2canvas at a fixed 680px PC width (so the file matches
+   the on-screen preview exactly, on PC and on mobile). If that fails, a
+   hand-drawn black/white canvas with the same layout is used instead.
+*/
+(function(){
+'use strict';
+if(window.__bkReceiptExportInstalled)return;
+window.__bkReceiptExportInstalled=true;
+
+function el(id){return document.getElementById(id);}
+function txt(id){var e=el(id);return e?(e.textContent||'').trim():'';}
+function oid(){return txt('rcptOrderId');}
+function fileBase(){var o=oid();return 'Buykori-Receipt'+(o?'-'+o:'');}
+
+function bkToast(msg){
+  try{
+    var t=document.createElement('div');
+    t.textContent=msg;
+    t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:999999;background:#111111;color:#ffffff;font:600 14px Arial,sans-serif;padding:12px 18px;border-radius:8px;max-width:92vw;text-align:center;';
+    document.body.appendChild(t);
+    setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t);},4200);
+  }catch(e){try{alert(msg);}catch(e2){}}
+}
+
+function renderDomImage(done){
+  var card=el('receiptCard');
+  if(!card){done(null);return;}
+  if(typeof html2canvas==='undefined'){done(null);return;}
+  var clone=card.cloneNode(true);
+  clone.style.cssText='position:fixed!important;left:-9999px!important;top:0!important;width:680px!important;max-width:680px!important;background:#ffffff!important;overflow:visible!important;';
+  var nodes=clone.querySelectorAll('*');
+  for(var k=0;k<nodes.length;k++){nodes[k].style.animation='none';}
+  var srcC=card.querySelectorAll('canvas'),dstC=clone.querySelectorAll('canvas');
+  for(var i=0;i<srcC.length&&i<dstC.length;i++){
+    try{dstC[i].width=srcC[i].width;dstC[i].height=srcC[i].height;dstC[i].getContext('2d').drawImage(srcC[i],0,0);}catch(e){}
+  }
+  document.body.appendChild(clone);
+  var settled=false;
+  function cleanup(){if(clone.parentNode)clone.parentNode.removeChild(clone);}
+  var timer=setTimeout(function(){if(!settled){settled=true;cleanup();done(null);}},8000);
+  try{
+    html2canvas(clone,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false}).then(function(c){
+      if(settled)return;settled=true;clearTimeout(timer);cleanup();done(c);
+    }).catch(function(){
+      if(settled)return;settled=true;clearTimeout(timer);cleanup();done(null);
+    });
+  }catch(e){
+    if(!settled){settled=true;clearTimeout(timer);cleanup();done(null);}
+  }
+}
+
+function paintReceiptCanvas(done){
+  try{
+    var name=txt('rcptName'),date=txt('rcptDate'),o=oid(),prod=txt('rcptProducts'),total=txt('rcptTotal');
+    var W=1240,H=1754,c=document.createElement('canvas');
+    c.width=W;c.height=H;
+    var x=c.getContext('2d');
+    var F='"Hind Siliguri","SolaimanLipi","Noto Sans Bengali",Arial,sans-serif';
+    x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+    x.fillStyle='#111111';x.fillRect(0,0,W,150);
+    x.fillStyle='#ffffff';x.font='900 62px '+F;x.textAlign='left';x.fillText('BUYKORI.COM',80,95);
+    x.textAlign='right';x.font='800 30px '+F;x.fillText('INVOICE',W-80,72);
+    x.font='700 22px '+F;x.fillStyle='#d4d4d4';x.fillText('ORDER RECEIPT',W-80,108);
+    x.textAlign='left';
+    var y=230;
+    [['Customer',name],['Date & Time',date],['Order ID',o]].forEach(function(r){
+      x.fillStyle='#737373';x.font='600 26px '+F;x.fillText(r[0],80,y);
+      x.fillStyle='#111111';x.font='700 28px '+F;x.fillText(r[1]||'-',380,y);y+=62;
+    });
+    var tx=80,tw=W-160,ty=y+30;
+    x.fillStyle='#111111';x.fillRect(tx,ty,tw,64);
+    x.fillStyle='#ffffff';x.font='800 26px '+F;x.fillText('#',tx+24,ty+42);x.fillText('Product / Service',tx+90,ty+42);
+    x.textAlign='right';x.fillText('Amount',tx+tw-24,ty+42);x.textAlign='left';
+    var ry=ty+64;
+    x.fillStyle='#fafafa';x.fillRect(tx,ry,tw,120);
+    x.strokeStyle='#d4d4d4';x.lineWidth=2;x.strokeRect(tx,ty,tw,184);
+    x.fillStyle='#111111';x.font='700 28px '+F;x.fillText('01',tx+24,ry+52);
+    var words=(prod||'-').split(/\s+/),line='',ly=ry+52,ln=0;
+    words.forEach(function(w){
+      if(x.measureText(line+w+' ').width>tw-260&&ln<2){x.fillText(line,tx+90,ly);ly+=42;line='';ln++;}
+      line+=w+' ';
+    });
+    x.fillText(line.trim(),tx+90,ly);
+    x.fillStyle='#111111';x.font='800 30px '+F;x.textAlign='right';x.fillText(total||'',tx+tw-24,ry+52);x.textAlign='left';
+    var fy=ry+120;
+    x.fillStyle='#f5f5f5';x.fillRect(tx,fy,tw,72);x.strokeStyle='#d4d4d4';x.strokeRect(tx,fy,tw,72);
+    x.fillStyle='#111111';x.font='800 28px '+F;x.fillText('TOTAL PAID',tx+24,fy+47);
+    x.font='900 40px '+F;x.textAlign='right';x.fillText(total||'',tx+tw-24,fy+50);x.textAlign='left';
+    function finish(){
+      x.fillStyle='#737373';x.font='400 24px '+F;x.textAlign='center';
+      x.fillText('Scan QR to track your order  -  www.buykori.com',W/2,H-90);
+      x.fillText('Thank you for shopping with BuyKori.',W/2,H-52);
+      done(c);
+    }
+    try{
+      if(window.QRCode){
+        var holder=document.createElement('div');
+        holder.style.cssText='position:fixed;left:-9999px;top:0';
+        document.body.appendChild(holder);
+        new window.QRCode(holder,{text:'https://www.buykori.com/?page=track&order='+encodeURIComponent(o),width:220,height:220});
+        var qc=holder.querySelector('canvas');
+        if(qc)x.drawImage(qc,W/2-110,H-360,220,220);
+        holder.remove();
+      }
+    }catch(e){}
+    finish();
+  }catch(e){done(null);}
+}
+
+function renderReceipt(done){
+  function go(){
+    renderDomImage(function(c){if(c){done(c);return;}paintReceiptCanvas(done);});
+  }
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(go,50);}).catch(go);}
+  else{go();}
+}
+
+function saveImageCanvas(c,filename){
+  function viaDataUrl(){
+    try{
+      var a=document.createElement('a');a.download=filename;a.href=c.toDataURL('image/png');
+      document.body.appendChild(a);a.click();a.remove();return true;
+    }catch(e){return false;}
+  }
+  function openTab(){
+    try{
+      var w=window.open('','_blank');
+      if(!w)return false;
+      w.document.write('<img src="'+c.toDataURL('image/png')+'" style="max-width:100%"/>');
+      return true;
+    }catch(e){return false;}
+  }
+  if(c.toBlob){
+    try{
+      c.toBlob(function(blob){
+        if(!blob){if(!viaDataUrl())openTab();return;}
+        var url=URL.createObjectURL(blob);
+        var a=document.createElement('a');a.href=url;a.download=filename;
+        document.body.appendChild(a);a.click();a.remove();
+        setTimeout(function(){URL.revokeObjectURL(url);},5000);
+      },'image/png');
+    }catch(e){if(!viaDataUrl())openTab();}
+  }else if(!viaDataUrl()){openTab();}
+}
+
+function busy(btn,on,label){
+  if(!btn)return '';
+  if(on){
+    var old=btn.innerHTML||'';
+    btn.disabled=true;btn.style.opacity='.75';btn.innerHTML=label;
+    return old;
+  }
+  btn.disabled=false;btn.style.opacity='';btn.innerHTML=label||'';
+  return '';
+}
+
+function downloadImage(btn){
+  var b=(btn&&btn.tagName)?btn:document.querySelector('.bk9-btn-img');
+  var old=busy(b,true,'<i class="fas fa-spinner fa-spin"></i> Generating HD Image...');
+  renderReceipt(function(c){
+    if(c){saveImageCanvas(c,fileBase()+'.png');}
+    else{bkToast('Receipt image could not be generated. Please try Print instead.');}
+    if(b)busy(b,false,old);
+  });
+}
+
+function downloadPdf(btn){
+  var b=(btn&&btn.tagName)?btn:document.querySelector('.bk9-btn-pdf');
+  var old=busy(b,true,'<i class="fas fa-spinner fa-spin"></i> Generating PDF...');
+  renderReceipt(function(c){
+    if(!c){bkToast('Receipt PDF could not be generated.');if(b)busy(b,false,old);return;}
+    if(window.jspdf&&window.jspdf.jsPDF){
+      try{
+        var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+        var imgW=190,imgH=c.height*imgW/c.width;
+        if(imgH>277){imgH=277;imgW=c.width*imgH/c.height;}
+        pdf.addImage(c.toDataURL('image/png'),'PNG',(210-imgW)/2,10,imgW,imgH);
+        pdf.save(fileBase()+'.pdf');
+      }catch(e){saveImageCanvas(c,fileBase()+'.png');}
+    }else{saveImageCanvas(c,fileBase()+'.png');}
+    if(b)busy(b,false,old);
+  });
+}
+
+function printReceipt(){
+  renderReceipt(function(c){
+    if(!c){window.print();return;}
+    try{
+      var iframe=document.createElement('iframe');
+      iframe.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+      document.body.appendChild(iframe);
+      var doc=iframe.contentWindow.document;
+      doc.open();
+      doc.write('<html><head><title>Buykori Receipt</title><style>@page{size:A4;margin:10mm}body{margin:0;text-align:center}img{width:190mm;max-width:100%}</style></head><body><img src="'+c.toDataURL('image/png')+'"/></body></html>');
+      doc.close();
+      setTimeout(function(){
+        try{iframe.contentWindow.focus();iframe.contentWindow.print();}catch(e){window.print();}
+        setTimeout(function(){iframe.remove();},1500);
+      },400);
+    }catch(e){window.print();}
+  });
+}
+
+window.downloadReceipt=downloadImage;
+window.downloadReceiptPdf=downloadPdf;
+window.printReceipt=printReceipt;
+window.BKReceipt={downloadImage:downloadImage,downloadPdf:downloadPdf,printReceipt:printReceipt,render:renderReceipt};
+
+/* Delegated clicks: the receipt is re-rendered after every order, so the
+   handlers live on the document, not on the buttons themselves. */
+document.addEventListener('click',function(ev){
+  var t=ev.target&&ev.target.closest?ev.target.closest('.bk9-btn-img,.bk9-btn-pdf,.bk9-btn-print'):null;
+  if(!t)return;
+  if(t.classList.contains('bk9-btn-img'))downloadImage(t);
+  else if(t.classList.contains('bk9-btn-pdf'))downloadPdf(t);
+  else if(t.classList.contains('bk9-btn-print'))printReceipt();
+});
+})();
