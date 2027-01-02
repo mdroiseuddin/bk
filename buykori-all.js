@@ -1789,19 +1789,7 @@ window.googleTranslateElementInit=googleTranslateElementInit;window.translatePag
         window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
     };
 
-    window.downloadReceipt = function () {
-        const element = document.getElementById('receiptCard');
-        if (typeof html2canvas !== 'undefined' && element) {
-            html2canvas(element, { scale: 2, backgroundColor: '#ffffff' }).then(canvas => {
-                const link = document.createElement('a');
-                link.download = `Invoice_${currentTrxId}.png`;
-                link.href = canvas.toDataURL('image/png');
-                link.click();
-            });
-        } else {
-            alert("Download failed. Please take a screenshot.");
-        }
-    };
+    window.downloadReceipt=function(btn){if(window.__bk10DownloadReceipt)return window.__bk10DownloadReceipt(btn);};
 
     // ================= 7. RELATED & CATEGORY FEED CALLBACKS =================
     window.processAdvancedRelated = function (data) {
@@ -3050,7 +3038,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     ctx.fillText('ধন্যবাদ — BuyKori', W / 2, H - 44);
     return canvas;
   }
-  function downloadReceipt(o) {
+  function downloadTrackReceipt(o) {
     var ready = (document.fonts && document.fonts.ready)
       ? document.fonts.ready : Promise.resolve();
     return ready.then(function () {
@@ -3193,7 +3181,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
         ? e.target.closest('[data-bk13-receipt]') : null;
       if (!b) return;
       var o = currentOrders[parseInt(b.getAttribute('data-bk13-receipt'), 10)];
-      if (o) downloadReceipt(o);
+      if (o) downloadTrackReceipt(o);
     });
     btn.addEventListener('click', search);
     input.addEventListener('keydown', function (e) {
@@ -4799,8 +4787,8 @@ function rebuildReceipt(){
     +'</div>'
     +'<div class="bk9-actions">'
     +'<button type="button" class="bk9-btn bk9-btn-img" onclick="downloadReceipt(this)"><i class="fas fa-file-download"></i> Download Image (HD)</button>'
-    +'<button type="button" class="bk9-btn" onclick="downloadReceiptPdf()"><i class="fas fa-file-pdf"></i> Download PDF</button>'
     +'<button type="button" class="bk9-btn" onclick="printReceipt()"><i class="fas fa-print"></i> Print Receipt</button>'
+    +'<button type="button" class="bk9-btn" onclick="downloadReceiptPdf()"><i class="fas fa-file-pdf"></i> Download PDF</button>'
     +'<button type="button" class="bk9-btn" onclick="trackThisOrder()"><i class="fas fa-truck-fast"></i> Track Order</button>'
     +'</div>'
     +'<button type="button" class="bk9-btn bk9-btn-wa" onclick="contactAdminWA()"><i class="fab fa-whatsapp"></i> অ্যাক্সেস নিন (WhatsApp)</button>'
@@ -4833,38 +4821,39 @@ function buildCanvas(done){
   var W=1240,H=1754,c=document.createElement('canvas');
   c.width=W;c.height=H;
   var x=c.getContext('2d');
+  var F='"Hind Siliguri","SolaimanLipi","Noto Sans Bengali",Arial,sans-serif';
   x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
-  x.fillStyle='#0B3D2E';x.fillRect(0,0,W,150);
-  x.fillStyle='#ffffff';x.font='900 62px Arial';x.textAlign='left';x.fillText('BUYKORI.COM',80,95);
-  x.textAlign='right';x.font='800 30px Arial';x.fillText('INVOICE',W-80,72);
-  x.font='700 22px Arial';x.fillStyle='#A7F3D0';x.fillText('ORDER RECEIPT',W-80,108);
+  x.fillStyle='#111111';x.fillRect(0,0,W,150);
+  x.fillStyle='#ffffff';x.font='900 62px '+F;x.textAlign='left';x.fillText('BUYKORI.COM',80,95);
+  x.textAlign='right';x.font='800 30px '+F;x.fillText('INVOICE',W-80,72);
+  x.font='700 22px '+F;x.fillStyle='#d4d4d4';x.fillText('ORDER RECEIPT',W-80,108);
   x.textAlign='left';
   var y=230;
   [['Customer',name],['Date & Time',date],['Order ID',oid]].forEach(function(r){
-    x.fillStyle='#64748B';x.font='600 26px Arial';x.fillText(r[0],80,y);
-    x.fillStyle='#0F172A';x.font='700 28px Arial';x.fillText(r[1]||'-',380,y);y+=62;
+    x.fillStyle='#737373';x.font='600 26px '+F;x.fillText(r[0],80,y);
+    x.fillStyle='#111111';x.font='700 28px '+F;x.fillText(r[1]||'-',380,y);y+=62;
   });
   var tx=80,tw=W-160,ty=y+30;
-  x.fillStyle='#0B3D2E';x.fillRect(tx,ty,tw,64);
-  x.fillStyle='#fff';x.font='800 26px Arial';x.fillText('#',tx+24,ty+42);x.fillText('Product / Service',tx+90,ty+42);
+  x.fillStyle='#111111';x.fillRect(tx,ty,tw,64);
+  x.fillStyle='#fff';x.font='800 26px '+F;x.fillText('#',tx+24,ty+42);x.fillText('Product / Service',tx+90,ty+42);
   x.textAlign='right';x.fillText('Amount',tx+tw-24,ty+42);x.textAlign='left';
   var ry=ty+64;
-  x.fillStyle='#F8FAFC';x.fillRect(tx,ry,tw,120);
-  x.strokeStyle='#E2E8F0';x.lineWidth=2;x.strokeRect(tx,ty,tw,184);
-  x.fillStyle='#0F172A';x.font='700 28px Arial';x.fillText('01',tx+24,ry+52);
+  x.fillStyle='#fafafa';x.fillRect(tx,ry,tw,120);
+  x.strokeStyle='#d4d4d4';x.lineWidth=2;x.strokeRect(tx,ty,tw,184);
+  x.fillStyle='#111111';x.font='700 28px '+F;x.fillText('01',tx+24,ry+52);
   var words=(prod||'-').split(/\s+/),line='',ly=ry+52,lines=0;
   words.forEach(function(w){
     if(x.measureText(line+w+' ').width>tw-260&&lines<2){x.fillText(line,tx+90,ly);ly+=42;line='';lines++;}
     line+=w+' ';
   });
   x.fillText(line.trim(),tx+90,ly);
-  x.fillStyle='#0F172A';x.font='800 30px Arial';x.textAlign='right';x.fillText(total||'',tx+tw-24,ry+52);x.textAlign='left';
+  x.fillStyle='#111111';x.font='800 30px '+F;x.textAlign='right';x.fillText(total||'',tx+tw-24,ry+52);x.textAlign='left';
   var fy=ry+120;
-  x.fillStyle='#ECFDF5';x.fillRect(tx,fy,tw,72);x.strokeStyle='#BBF7D0';x.strokeRect(tx,fy,tw,72);
-  x.fillStyle='#14532D';x.font='800 28px Arial';x.fillText('TOTAL PAID',tx+24,fy+47);
-  x.fillStyle='#15803D';x.font='900 40px Arial';x.textAlign='right';x.fillText(total||'',tx+tw-24,fy+50);x.textAlign='left';
+  x.fillStyle='#f5f5f5';x.fillRect(tx,fy,tw,72);x.strokeStyle='#d4d4d4';x.strokeRect(tx,fy,tw,72);
+  x.fillStyle='#111111';x.font='800 28px '+F;x.fillText('TOTAL PAID',tx+24,fy+47);
+  x.fillStyle='#111111';x.font='900 40px '+F;x.textAlign='right';x.fillText(total||'',tx+tw-24,fy+50);x.textAlign='left';
   function finish(){
-    x.fillStyle='#475569';x.font='400 24px Arial';x.textAlign='center';
+    x.fillStyle='#737373';x.font='400 24px '+F;x.textAlign='center';
     x.fillText('Scan QR to track your order  \u2022  www.buykori.com',W/2,H-90);
     x.fillText('Thank you for shopping with BuyKori.',W/2,H-52);
     done(c,oid);
@@ -4903,10 +4892,14 @@ window.downloadReceipt=function(btn){
   var b=btn&&btn.tagName?btn:document.querySelector('.bk9-btn-img');
   var old=b?b.innerHTML:'';
   if(b){b.disabled=true;b.style.opacity='.75';b.innerHTML='<i class="fas fa-spinner fa-spin"></i> Generating HD Image...';}
-  buildCanvas(function(c,oid){
-    saveCanvas(c,'Buykori-Receipt'+(oid?'-'+oid:'')+'.png');
-    if(b){b.disabled=false;b.style.opacity='';b.innerHTML=old;}
-  });
+  function go(){
+    buildCanvas(function(c,oid){
+      saveCanvas(c,'Buykori-Receipt'+(oid?'-'+oid:'')+'.png');
+      if(b){b.disabled=false;b.style.opacity='';b.innerHTML=old;}
+    });
+  }
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){setTimeout(go,50);}).catch(go);}
+  else{go();}
 };
 window.downloadReceiptPdf=function(){
   buildCanvas(function(c,oid){
@@ -4975,6 +4968,9 @@ function init(){
   rebuildReceipt();
   initValidation();
   renderQr();
+  window.__bk10DownloadReceipt=window.downloadReceipt;
+  window.__bk10DownloadReceiptPdf=window.downloadReceiptPdf;
+  window.__bk10PrintReceipt=window.printReceipt;
 }
 init();
 document.addEventListener('DOMContentLoaded',init);
