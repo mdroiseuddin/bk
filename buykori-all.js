@@ -4911,12 +4911,16 @@ function renderDomImage(done){
     try{dstC[i].width=srcC[i].width;dstC[i].height=srcC[i].height;dstC[i].getContext('2d').drawImage(srcC[i],0,0);}catch(e){}
   }
   document.body.appendChild(clone);
+  var rr=clone.getBoundingClientRect();
+  if(!rr.width||rr.height<100){cleanup();done(null);return;}
   var settled=false;
   function cleanup(){if(clone.parentNode)clone.parentNode.removeChild(clone);}
   var timer=setTimeout(function(){if(!settled){settled=true;cleanup();done(null);}},8000);
   try{
     html2canvas(clone,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false}).then(function(c){
-      if(settled)return;settled=true;clearTimeout(timer);cleanup();done(c);
+      if(settled)return;settled=true;clearTimeout(timer);cleanup();
+      if(!c||!c.width||!c.height||c.height<100){done(null);return;}
+      done(c);
     }).catch(function(){
       if(settled)return;settled=true;clearTimeout(timer);cleanup();done(null);
     });
@@ -4992,6 +4996,7 @@ function renderReceipt(done){
 }
 
 function saveImageCanvas(c,filename){
+  if(!c||!c.width||!c.height){bkToast('Receipt image is empty. Please try again.');return;}
   function viaDataUrl(){
     try{
       var a=document.createElement('a');a.download=filename;a.href=c.toDataURL('image/png');
@@ -5044,7 +5049,7 @@ function downloadPdf(btn){
   var b=(btn&&btn.tagName)?btn:document.querySelector('.bk9-btn-pdf');
   var old=busy(b,true,'<i class="fas fa-spinner fa-spin"></i> Generating PDF...');
   renderReceipt(function(c){
-    if(!c){bkToast('Receipt PDF could not be generated.');if(b)busy(b,false,old);return;}
+    if(!c||!c.width||!c.height){bkToast('Receipt PDF could not be generated.');if(b)busy(b,false,old);return;}
     if(window.jspdf&&window.jspdf.jsPDF){
       try{
         var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
@@ -5060,7 +5065,7 @@ function downloadPdf(btn){
 
 function printReceipt(){
   renderReceipt(function(c){
-    if(!c){window.print();return;}
+    if(!c||!c.width||!c.height){bkToast('Receipt could not be rendered for printing. Please try Download Image.');return;}
     try{
       var iframe=document.createElement('iframe');
       iframe.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
